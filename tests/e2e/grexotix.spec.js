@@ -1,0 +1,339 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { test, expect } from '@playwright/test';
+import { MOCK_ADMIN_USER, MOCK_DASHBOARD_STATS, MOCK_ENQUIRIES } from '../fixtures/mockData.js';
+
+const SCREENSHOT_DIR = path.resolve('tests/reports/screenshots');
+
+test.beforeAll(() => {
+  fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+});
+
+async function assertNoBrokenImages(page) {
+  // Force eager fetch of below-the-fold lazy images to verify every image actually loads
+  const broken = await page.evaluate(async () => {
+    const imgs = Array.from(document.querySelectorAll('img')).filter((img) => img.offsetParent !== null);
+    await Promise.all(
+      imgs.map((img) => {
+        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+        img.loading = 'eager';
+        const src = img.getAttribute('src');
+        if (src && !img.complete) img.src = src;
+        return new Promise((resolve) => {
+          img.addEventListener('load', resolve, { once: true });
+          img.addEventListener('error', resolve, { once: true });
+          setTimeout(resolve, 4000);
+        });
+      }),
+    );
+    return imgs
+      .filter((img) => !img.complete || img.naturalWidth === 0)
+      .map((img) => img.getAttribute('src') || img.alt || 'unknown');
+  });
+  expect(broken, `Broken images found: ${broken.join(', ')}`).toEqual([]);
+}
+
+test('Workflow 1: Website visitor explores hero, Services, Campus to Corporate, and submits enquiry', async ({ page }) => {
+  const consoleErrors = [];
+  page.on('console', (msg) => {
+    if (msg.type() === 'error' && !msg.text().includes('ERR_NAME_NOT_RESOLVED')) {
+      consoleErrors.push(msg.text());
+    }
+  });
+  page.on('pageerror', (err) => consoleErrors.push(err.message));
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+
+  // Header logo enlarged & loaded
+  const headerLogo = page.locator('header img').first();
+  await expect(headerLogo).toBeVisible();
+  const logoBox = await headerLogo.boundingBox();
+  expect(logoBox?.height).toBeGreaterThanOrEqual(42);
+  await assertNoBrokenImages(page);
+
+  // Hero has no 01/07 counter and no play/pause buttons
+  const hero = page.locator('section').first();
+  await expect(hero.getByRole('heading', { level: 1 })).toContainText(/building digital experiences/i);
+  await expect(hero.getByText(/\b0[1-7]\s*\/\s*07\b/)).toHaveCount(0);
+  await expect(hero.getByRole('button', { name: /play|pause|resume/i })).toHaveCount(0);
+
+  // Capture desktop hero + header screenshot for visual verification
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'home-desktop-1440.png') });
+
+  // Scene tab switching
+  await hero.getByRole('tab', { name: 'SEO' }).click();
+  await expect(hero.getByText(/seo & search visibility/i).first()).toBeVisible();
+  await hero.getByRole('button', { name: /next studio scene/i }).click();
+  await expect(hero.getByText(/ai agents & automation/i).first()).toBeVisible();
+
+  // Services dropdown click stays open (verifies hover/click UX fix)
+  const servicesBtn = page.getByRole('navigation', { name: /primary navigation/i }).getByRole('button', { name: /services/i });
+  await servicesBtn.click();
+  await expect(servicesBtn).toHaveAttribute('aria-expanded', 'true');
+  await page.getByRole('menuitem', { name: /web development/i }).click();
+  await expect(page).toHaveURL(/\/services\/web-development/);
+  await expect(page.getByRole('navigation', { name: /breadcrumb/i })).toBeVisible();
+
+  // Navigate to Campus to Corporate and verify all 15 programs exist + accordion works
+  await page.goto('/campus-to-corporate');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/campus to/i);
+  const programSection = page.locator('#programs');
+  await expect(programSection.locator('button[aria-expanded]')).toHaveCount(15);
+  const firstToggle = programSection.locator('button[aria-expanded]').first();
+  await firstToggle.click();
+  await expect(firstToggle).toHaveAttribute('aria-expanded', 'true');
+  await assertNoBrokenImages(page);
+
+  // Navigate to Contact Us and submit mocked enquiry
+  await page.route('**/api/enquiries/contact', async (route) => {
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        data: { id: 901, referenceCode: 'CNT-261215-E2E101', enquiryType: 'CONTACT', notificationSent: false },
+        message: 'Thank you for contacting Grexotix. Your reference number is CNT-261215-E2E101.',
+      }),
+    });
+  });
+
+  await page.goto('/contact-us');
+  await expect(page.locator('iframe[title*="Grexotix"]')).toBeVisible();
+  await expect(page.getByRole('link', { name: /open in google maps/i })).toBeVisible();
+
+  await page.getByLabel(/full name/i).fill('Arjun Kumar');
+  await page.getByLabel(/organisation/i).fill('Nilgiris Tech');
+  await page.getByLabel(/email address/i).fill('arjun@example.com');
+  await page.getByLabel(/phone number/i).fill('+91 98765 43210');
+  await page.getByLabel(/interested service/i).selectOption('Web Development');
+  await page.getByLabel(/message/i).fill('We need a complete corporate website redesign with enquiry tracking.');
+  // Wait > 800ms client-side human pacing if needed
+  await page.waitForTimeout(900);
+  await page.getByRole('button', { name: /submit enquiry/i }).click();
+
+  await expect(page.getByText(/enquiry submitted successfully/i)).toBeVisible();
+  await expect(page.getByText(/Ref:\s*CNT-261215-E2E101/)).toBeVisible();
+
+  // Verify Our Network has no Global Presence / Regional Presence sections
+  await page.goto('/our-network');
+  await expect(page.getByText(/global presence/i)).toHaveCount(0);
+  await expect(page.getByText(/regional presence across india/i)).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/global collaboration/i);
+
+  // Get a Quote route must render 404 (removed)
+  await page.goto('/get-a-quote');
+  await expect(page.getByText(/404/)).toBeVisible();
+
+  expect(consoleErrors, `Unexpected console errors: ${consoleErrors.join(' | ')}`).toEqual([]);
+});
+
+test('Workflow 2: Product visitor opens Our Products and follows Contact CTA', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.getByRole('navigation', { name: /primary navigation/i }).getByRole('link', { name: 'Our Products' }).click();
+  await expect(page).toHaveURL(/\/our-products/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/our products/i);
+  await expect(page.getByText('Coming Soon', { exact: true })).toBeVisible();
+  await expect(page.getByText(/exciting solutions are coming soon/i)).toBeVisible();
+  await page.getByRole('link', { name: /enquire \/ contact us/i }).click();
+  await expect(page).toHaveURL(/\/contact-us/);
+});
+
+test('Workflow 3: Mobile visitor navigates drawer and submits contact enquiry with zero overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/building digital experiences/i);
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'home-mobile-390.png') });
+
+  const homeOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+  expect(homeOverflow).toBe(false);
+
+  await page.getByRole('button', { name: /open navigation menu/i }).click();
+  const mobileNav = page.getByRole('navigation', { name: /mobile navigation/i });
+  await mobileNav.getByRole('button', { name: /education & training/i }).click();
+  await mobileNav.getByRole('link', { name: /campus to corporate/i }).click();
+  await expect(page).toHaveURL(/\/campus-to-corporate/);
+
+  const c2cOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+  expect(c2cOverflow).toBe(false);
+
+  await page.route('**/api/enquiries/contact', async (route) => {
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        data: { id: 902, referenceCode: 'CNT-261215-MOB202', enquiryType: 'CONTACT' },
+        message: 'Thank you for contacting Grexotix. Your reference number is CNT-261215-MOB202.',
+      }),
+    });
+  });
+
+  await page.goto('/contact-us');
+  await page.getByLabel(/full name/i).fill('Mobile Visitor');
+  await page.getByLabel(/email address/i).fill('mobile@example.com');
+  await page.getByLabel(/phone number/i).fill('9876543210');
+  await page.getByLabel(/message/i).fill('Testing mobile enquiry submission flow end to end.');
+  await page.waitForTimeout(900);
+  await page.getByRole('button', { name: /submit enquiry/i }).click();
+  await expect(page.getByText(/Ref:\s*CNT-261215-MOB202/)).toBeVisible();
+});
+
+test('Workflow 4: Admin signs in, reviews enquiries, updates status, and logs out', async ({ page }) => {
+  let authenticated = false;
+  let enquiriesState = MOCK_ENQUIRIES.map((e) => ({ ...e }));
+
+  await page.route('**/api/auth/me', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ data: { user: authenticated ? MOCK_ADMIN_USER : null } }),
+    });
+  });
+
+  await page.route('**/api/auth/login', async (route) => {
+    const body = JSON.parse(route.request().postData() || '{}');
+    if (body.email === 'admin@grexotix.test' && body.password === 'TestPass123!') {
+      authenticated = true;
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ data: { user: MOCK_ADMIN_USER } }),
+      });
+    } else {
+      await route.fulfill({
+        status: 401,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: { code: 'INVALID_CREDENTIALS', message: 'Invalid email or password.' } }),
+      });
+    }
+  });
+
+  await page.route('**/api/auth/logout', async (route) => {
+    authenticated = false;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ data: { loggedOut: true } }),
+    });
+  });
+
+  await page.route('**/api/admin/dashboard', async (route) => {
+    if (!authenticated) {
+      await route.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ error: { code: 'UNAUTHORIZED', message: 'Unauthorized' } }) });
+      return;
+    }
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ data: MOCK_DASHBOARD_STATS }) });
+  });
+
+  await page.route('**/api/admin/enquiries?*', async (route) => {
+    if (!authenticated) {
+      await route.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ error: { code: 'UNAUTHORIZED', message: 'Unauthorized' } }) });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        data: enquiriesState,
+        pagination: { page: 1, pageSize: 20, totalItems: enquiriesState.length, totalPages: 1 },
+      }),
+    });
+  });
+
+  await page.route('**/api/admin/enquiries/101', async (route) => {
+    if (route.request().method() === 'PATCH') {
+      const updates = JSON.parse(route.request().postData() || '{}');
+      enquiriesState = enquiriesState.map((row) => (row.id === 101 ? { ...row, ...updates } : row));
+      const updated = enquiriesState.find((row) => row.id === 101);
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ data: updated, message: 'Enquiry updated.' }),
+      });
+    }
+  });
+
+  await page.goto('/admin');
+  await expect(page.getByRole('heading', { name: /admin enquiry portal/i })).toBeVisible();
+
+  // Invalid login first
+  await page.getByLabel(/email address/i).fill('admin@grexotix.test');
+  await page.getByLabel(/password/i).fill('WrongPassword');
+  await page.getByRole('button', { name: /sign in securely/i }).click();
+  await expect(page.getByRole('alert')).toContainText(/invalid email or password/i);
+
+  // Valid login
+  await page.getByLabel(/password/i).fill('TestPass123!');
+  await page.getByRole('button', { name: /sign in securely/i }).click();
+  await expect(page.getByRole('heading', { name: /enquiry management dashboard/i })).toBeVisible();
+  await expect(page.getByText('CNT-261215-A1B2C3')).toBeVisible();
+
+  // Open detail modal and update status
+  await page.getByRole('button', { name: 'View CNT-261215-A1B2C3' }).click();
+  await page.getByLabel(/enquiry status/i).selectOption('RESOLVED');
+  await page.getByLabel(/internal admin notes/i).fill('Proposal sent and approved.');
+  await page.getByRole('button', { name: /save changes/i }).click();
+  await expect(page.getByText(/saved changes/i)).toBeVisible();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(page.locator('tr', { hasText: 'CNT-261215-A1B2C3' })).toContainText('RESOLVED');
+
+  // Logout
+  await page.getByRole('button', { name: /sign out/i }).click();
+  await expect(page.getByRole('heading', { name: /admin enquiry portal/i })).toBeVisible();
+});
+
+test('Workflow 5: Error handling covers validation, API 503, network failure, and 404 route', async ({ page }) => {
+  await page.goto('/contact-us');
+  await page.getByRole('button', { name: /submit enquiry/i }).click();
+  await expect(page.getByText(/please enter your full name/i)).toBeVisible();
+
+  // API 503
+  await page.route('**/api/enquiries/contact', async (route) => {
+    await route.fulfill({
+      status: 503,
+      contentType: 'application/json',
+      body: JSON.stringify({ error: { code: 'SERVICE_UNAVAILABLE', message: 'Database service is temporarily unavailable.' } }),
+    });
+  });
+  await page.getByLabel(/full name/i).fill('Error Test');
+  await page.getByLabel(/email address/i).fill('error@example.com');
+  await page.getByLabel(/phone number/i).fill('9876543210');
+  await page.getByLabel(/message/i).fill('Testing graceful 503 failure handling in browser.');
+  await page.waitForTimeout(900);
+  await page.getByRole('button', { name: /submit enquiry/i }).click();
+  await expect(page.getByRole('alert')).toContainText(/temporarily unavailable/i);
+
+  // Network abort
+  await page.unroute('**/api/enquiries/contact');
+  await page.route('**/api/enquiries/contact', (route) => route.abort('failed'));
+  await page.getByRole('button', { name: /submit enquiry/i }).click();
+  await expect(page.getByRole('alert')).toBeVisible();
+
+  // Invalid URL -> 404
+  await page.goto('/this-page-definitely-does-not-exist');
+  await expect(page.getByText(/404/)).toBeVisible();
+});
+
+test('Responsive sweep: zero horizontal overflow across 8 target viewports', async ({ page }) => {
+  const viewports = [
+    [1920, 1080],
+    [1440, 900],
+    [1366, 768],
+    [1024, 768],
+    [768, 1024],
+    [430, 932],
+    [390, 844],
+    [360, 800],
+  ];
+
+  await page.goto('/');
+  for (const [width, height] of viewports) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(150);
+    const metrics = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    expect(metrics.scrollWidth, `Horizontal overflow at ${width}x${height}`).toBeLessThanOrEqual(metrics.clientWidth + 1);
+  }
+});

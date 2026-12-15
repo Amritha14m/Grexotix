@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import Button from '../ui/Button';
 import { SITE } from '../../data/site';
 import {
@@ -14,65 +14,58 @@ import {
 const SCENES = [
   {
     id: 'web-dev',
-    num: '01',
     shortLabel: 'Web Dev',
     title: 'Website & Mobile Development',
     caption: 'Live HTML, CSS & React engineering paired with responsive web and mobile previews.',
-    cam: { x: 0, y: 0, ry: -6, rx: 3, s: 1 },
+    cam: { ry: -6, rx: 3, s: 1 },
     Component: WebDevMonitor,
   },
   {
     id: 'design',
-    num: '02',
     shortLabel: 'Design',
     title: 'Graphic Design & Creative Production',
     caption: 'Brand identity systems, typography grids, product advertisements, and social creatives.',
-    cam: { x: 0, y: 0, ry: 6, rx: 2, s: 1 },
+    cam: { ry: 6, rx: 2, s: 1 },
     Component: GraphicDesignMonitor,
   },
   {
     id: 'meta-ads',
-    num: '03',
     shortLabel: 'Meta Ads',
     title: 'Meta Ads & Digital Marketing',
     caption: 'Structured Facebook & Instagram campaigns, targeting workflows, and creative testing.',
-    cam: { x: 0, y: 0, ry: -5, rx: 2.5, s: 1 },
+    cam: { ry: -5, rx: 2.5, s: 1 },
     Component: MetaAdsMonitor,
   },
   {
     id: 'seo',
-    num: '04',
     shortLabel: 'SEO',
     title: 'SEO & Search Visibility',
     caption: 'Technical site audits, keyword intent mapping, Core Web Vitals, and organic growth structure.',
-    cam: { x: 0, y: 0, ry: 5, rx: 2.5, s: 1 },
+    cam: { ry: 5, rx: 2.5, s: 1 },
     Component: SeoMonitor,
   },
   {
     id: 'ai-agents',
-    num: '05',
     shortLabel: 'AI Agents',
     title: 'AI Agents & Automation',
     caption: 'Practical business workflows connecting triggers, AI assistants, databases, and responses.',
-    cam: { x: 0, y: 0, ry: -4, rx: 2, s: 1 },
+    cam: { ry: -4, rx: 2, s: 1 },
     Component: AiAgentsMonitor,
   },
   {
     id: 'product',
-    num: '06',
     shortLabel: 'Products',
     title: 'Digital Product Development',
     caption: 'Complete SaaS web applications, REST APIs, MySQL databases, and companion mobile interfaces.',
-    cam: { x: 0, y: 0, ry: 4, rx: 2, s: 1 },
+    cam: { ry: 4, rx: 2, s: 1 },
     Component: ProductMonitor,
   },
   {
     id: 'brand',
-    num: '07',
     shortLabel: 'Grexotix',
     title: 'Connected Digital Studio',
     caption: 'All six disciplines united under one roof — turning ideas into meaningful digital solutions.',
-    cam: { x: 0, y: 0, ry: 0, rx: 8, s: 0.92 },
+    cam: { ry: 0, rx: 8, s: 0.94 },
     Component: null,
   },
 ];
@@ -81,8 +74,7 @@ const SCENE_DURATION_MS = 5200;
 
 export default function DigitalStudioHero() {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const touchStartX = useRef(null);
   const touchEndX = useRef(null);
 
@@ -95,7 +87,7 @@ export default function DigitalStudioHero() {
   const prev = useCallback(() => goTo(active - 1), [active, goTo]);
 
   useEffect(() => {
-    if (paused || userPaused) return undefined;
+    if (hovered) return undefined;
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return undefined;
 
@@ -104,12 +96,12 @@ export default function DigitalStudioHero() {
     }, SCENE_DURATION_MS);
 
     return () => window.clearInterval(timer);
-  }, [paused, userPaused, count]);
+  }, [hovered, count]);
 
   const handleTouchStart = (e) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
     touchEndX.current = null;
-    setPaused(true);
+    setHovered(true);
   };
 
   const handleTouchMove = (e) => {
@@ -126,7 +118,7 @@ export default function DigitalStudioHero() {
     }
     touchStartX.current = null;
     touchEndX.current = null;
-    setPaused(false);
+    setHovered(false);
   };
 
   const handleKeyDown = (e) => {
@@ -145,8 +137,8 @@ export default function DigitalStudioHero() {
       aria-label="Grexotix 3D Digital Studio showcase"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -161,43 +153,42 @@ export default function DigitalStudioHero() {
 
       <div className="gx-container relative py-10 sm:py-12 lg:py-14">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* LEFT: Always-Readable Brand Headline + CTAs */}
-          <div className="relative z-20 lg:col-span-5">
-            <div className="inline-flex items-center gap-2.5 rounded-md border border-cyan/35 bg-navy-deep/80 px-3 py-1.5 text-xs font-bold tracking-[0.14em] text-cyan uppercase">
-              <span>{current.num} / 07</span>
-              <span className="h-3 w-px bg-cyan/40" aria-hidden="true" />
-              <span>{current.title}</span>
-            </div>
+          {/* LEFT: Balanced Brand Headline + CTAs */}
+          <div className="relative z-20 lg:col-span-6">
+            <p className="inline-flex items-center gap-2 rounded-md border border-cyan/35 bg-navy-deep/80 px-3 py-1.5 text-xs font-bold tracking-[0.14em] text-cyan uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan" aria-hidden="true" />
+              {current.title}
+            </p>
 
-            <h1 className="mt-4 font-heading text-[32px] leading-[1.09] font-extrabold tracking-tight text-white sm:text-[42px] lg:text-[46px] xl:text-[52px]">
+            <h1 className="mt-4 font-heading text-[30px] leading-[1.14] font-extrabold tracking-tight text-white sm:text-[36px] lg:text-[44px] xl:text-[46px]">
               BUILDING DIGITAL EXPERIENCES.{' '}
               <span className="text-cyan">EMPOWERING BUSINESSES.</span>{' '}
               CREATING THE FUTURE.
             </h1>
 
-            <p className="mt-4 text-[15.5px] leading-relaxed text-slate-200 sm:text-[17px]">
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-slate-200 sm:text-[17px] lg:text-[18px]">
               From web development and creative design to digital marketing, AI automation and product innovation,
               Grexotix transforms ideas into meaningful digital solutions.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
-              <Button to="/services" variant="primary" size="lg">
+              <Button to="/services" variant="primary" size="md" className="px-6 py-3 text-[15px] sm:text-[16px]">
                 Explore Our Services
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
-              <Button to="/contact-us" variant="outlineLight" size="lg">
+              <Button to="/contact-us" variant="outlineLight" size="md" className="px-6 py-3 text-[15px] sm:text-[16px]">
                 Contact Grexotix
               </Button>
             </div>
 
-            <p className="mt-5 text-sm text-slate-300">
-              <span className="font-semibold text-white">Now Viewing:</span> {current.caption}
+            <p className="mt-4 text-sm text-slate-300">
+              {current.caption}
             </p>
           </div>
 
           {/* RIGHT: 3D Virtual Drone Camera Stage */}
-          <div className="relative z-10 lg:col-span-7">
-            <div className="gx-studio-stage relative mx-auto h-[310px] w-full sm:h-[360px] lg:h-[400px]">
+          <div className="relative z-10 lg:col-span-6">
+            <div className="gx-studio-stage relative mx-auto h-[300px] w-full sm:h-[350px] lg:h-[390px]">
               {!isFinal ? (
                 <div
                   className="h-full w-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -230,7 +221,6 @@ export default function DigitalStudioHero() {
                   })}
                 </div>
               ) : (
-                /* Scene 7: Pullback panoramic view revealing all 6 connected studio workstations + official Grexotix logo */
                 <div className="relative flex h-full w-full flex-col items-center justify-center rounded-2xl border border-cyan/30 bg-[#0A162B]/92 p-6 shadow-2xl">
                   <div className="pointer-events-none absolute inset-4 grid grid-cols-3 grid-rows-2 gap-3 opacity-35" aria-hidden="true">
                     {SCENES.slice(0, 6).map((s) => (
@@ -238,7 +228,6 @@ export default function DigitalStudioHero() {
                         key={s.id}
                         className="flex flex-col items-center justify-center rounded-lg border border-cyan/40 bg-[#0F2347] p-2 text-center"
                       >
-                        <span className="font-mono text-[10px] font-bold text-cyan">{s.num}</span>
                         <span className="text-[11px] font-semibold text-white">{s.shortLabel}</span>
                       </div>
                     ))}
@@ -257,24 +246,23 @@ export default function DigitalStudioHero() {
               )}
             </div>
 
-            {/* Studio Chapter Bar & Controls */}
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-1.5">
+            {/* Clean Scene Navigation Indicators (no slide counters, no play/pause buttons) */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Studio scenes">
                 {SCENES.map((s, idx) => (
                   <button
                     key={s.id}
                     type="button"
+                    role="tab"
                     onClick={() => goTo(idx)}
-                    aria-label={`View scene ${s.num}: ${s.title}`}
-                    aria-current={idx === active ? 'true' : undefined}
+                    aria-selected={idx === active}
                     className={`cursor-pointer rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                       idx === active
                         ? 'border-cyan bg-cyan text-navy-deep'
                         : 'border-white/15 bg-white/5 text-slate-200 hover:border-cyan/60 hover:text-white'
                     }`}
                   >
-                    <span className="font-mono">{s.num}</span>{' '}
-                    <span className="hidden sm:inline">{s.shortLabel}</span>
+                    {s.shortLabel}
                   </button>
                 ))}
               </div>
@@ -290,18 +278,6 @@ export default function DigitalStudioHero() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setUserPaused((p) => !p)}
-                  aria-label={userPaused ? 'Resume animation' : 'Pause animation'}
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-white/5 text-white hover:border-cyan hover:text-cyan"
-                >
-                  {userPaused ? (
-                    <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  ) : (
-                    <Pause className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  )}
-                </button>
-                <button
-                  type="button"
                   onClick={next}
                   aria-label="Next studio scene"
                   className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-white/5 text-white hover:border-cyan hover:text-cyan"
@@ -314,7 +290,7 @@ export default function DigitalStudioHero() {
         </div>
       </div>
 
-      {/* Clean Verified Metrics Strip */}
+      {/* Verified Metrics Strip */}
       <div className="relative border-t border-white/10 bg-navy/95">
         <div className="gx-container grid grid-cols-2 divide-y divide-white/10 py-3.5 text-center sm:grid-cols-4 sm:divide-x sm:divide-y-0">
           {[

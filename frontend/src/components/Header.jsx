@@ -11,6 +11,7 @@ export default function Header() {
   const [mobileExpanded, setMobileExpanded] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef(null);
+  const hoverOpenedRef = useRef({ label: null, at: 0 });
 
   useEffect(() => {
     setOpenDropdown(null);
@@ -60,13 +61,13 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-[78px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex shrink-0 items-center" aria-label="Grexotix Edutech LLP Home">
+        <Link to="/" className="flex shrink-0 items-center pr-2" aria-label="Grexotix Edutech LLP Home">
           <img
             src={SITE.logo}
             alt="Grexotix — Enhancing Innovation"
-            className="h-9 w-auto object-contain sm:h-10"
-            width="160"
-            height="58"
+            className="h-11 w-auto object-contain sm:h-[48px]"
+            width="192"
+            height="70"
           />
         </Link>
 
@@ -81,14 +82,33 @@ export default function Header() {
                 <div
                   key={item.label}
                   className="relative"
-                  onMouseEnter={() => setOpenDropdown(item.label)}
-                  onMouseLeave={() => setOpenDropdown(null)}
+                  onMouseEnter={() => {
+                    if (openDropdown !== item.label) {
+                      hoverOpenedRef.current = { label: item.label, at: Date.now() };
+                      setOpenDropdown(item.label);
+                    }
+                  }}
+                  onMouseLeave={() => {
+                    hoverOpenedRef.current = { label: null, at: 0 };
+                    setOpenDropdown(null);
+                  }}
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-haspopup="menu"
-                    onClick={() => setOpenDropdown(isOpen ? null : item.label)}
+                    onClick={() => {
+                      const justOpenedByHover =
+                        isOpen &&
+                        hoverOpenedRef.current.label === item.label &&
+                        Date.now() - hoverOpenedRef.current.at < 350;
+                      if (justOpenedByHover) {
+                        hoverOpenedRef.current = { label: null, at: 0 };
+                        return;
+                      }
+                      hoverOpenedRef.current = { label: null, at: 0 };
+                      setOpenDropdown(isOpen ? null : item.label);
+                    }}
                     className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors 2xl:px-2.5 2xl:text-[15px] ${
                       active ? 'text-brand-blue' : 'text-navy hover:text-brand-blue'
                     }`}

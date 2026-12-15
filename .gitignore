@@ -3,8 +3,11 @@ node_modules/
 frontend/node_modules/
 backend/node_modules/
 
-# Build outputs
+# Build outputs & test reports
 frontend/dist/
+tests/reports/
+playwright-report/
+test-results/
 *.log
 
 # Environment files & secrets (NEVER commit)
