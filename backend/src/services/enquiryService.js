@@ -1,0 +1,359 @@
+const { query } = require('../database/pool');
+const { AppError } = require('../utils/errors');
+const { generateReferenceCode, sanitizeCsvCell } = require('../utils/security');
+const { sendEnquiryNotification } = require('./mailService');
+
+function mapEnquiryRow(row) {
+  let metadata = null;
+  if (row.metadata_json) {
+    if (typeof row.metadata_json === 'string') {
+      try {
+        metadata = JSON.parse(row.metadata_json);
+      } catch {
+        metadata = null;
+      }
+    } else {
+      metadata = row.metadata_json;
+    }
+  }
+
+  return {
+    id: row.id,
+    referenceCode: row.reference_code,
+    enquiryType: row.enquiry_type,
+    fullName: row.full_name,
+    organization: row.organization,
+    email: row.email,
+    phone: row.phone,
+    whatsapp: row.whatsapp,
+    country: row.country,
+    interestedService: row.interested_service,
+    trainingProgram: row.training_program,
+    participantsCount: row.participants_count,
+    trainingFormat: row.training_format,
+    preferredDuration: row.preferred_duration,
+    preferredDate: row.preferred_date,
+    message: row.message,
+    metadata,
+    sourcePage: row.source_page,
+    status: row.status,
+    adminNotes: row.admin_notes,
+    notificationSent: Boolean(row.notification_sent),
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+async function createEnquiry(record, { idempotencyKey, ipHash }) {
+  const cleanKey =
+    idempotencyKey && /^[a-zA-Z0-9._:-]{8,128}$/.test(String(idempotencyKey))
+      ? String(idempotencyKey)
+      : null;
+
+  const prefixMap = {
+    CONTACT: 'CNT',
+    QUOTE: 'QTE',
+    TRAINING: 'TRN',
+    EVENT: 'EVT',
+    CAREER: 'JOB',
+    INTERNSHIP: 'INT',
+  };
+  const referenceCode = generateReferenceCode(prefixMap[record.enquiryType] || 'GX');
+
+  try {
+    const result = await query(
+      `INSERT INTO enquiries (
+        reference_code, enquiry_type, full_name, organization, email, phone, whatsapp,
+        country, interested_service, training_program, participants_count,
+        training_format, preferred_duration, preferred_date, message,
+        metadata_json, source_page, status, idempotency_key, ip_hash
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'NEW', ?, ?)`,
+      [
+        referenceCode,
+        record.enquiryType,
+        record.fullName,
+        record.organization || null,
+        record.email,
+        record.phone,
+        record.whatsapp || null,
+        record.country || 'India',
+        record.interestedService || null,
+        record.trainingProgram || null,
+        record.participantsCount ?? null,
+        record.trainingFormat || 'Not Applicable',
+        record.preferredDuration || null,
+        record.preferredDate || null,
+        record.message || '',
+        record.metadata ? JSON.stringify(record.metadata) : null,
+        record.sourcePage || null,
+        cleanKey,
+        ipHash || null,
+      ],
+    );
+
+    const saved = {
+      id: result.insertId,
+      referenceCode,
+      ...record,
+    };
+
+    const mailResult = await sendEnquiryNotification(saved);
+    if (mailResult.sent) {
+      await query('UPDATE enquiries SET notification_sent = 1 WHERE id = ?', [result.insertId]);
+    }
+
+    return {
+      id: result.insertId,
+      referenceCode,
+      enquiryType: record.enquiryType,
+      notificationSent: mailResult.sent,
+    };
+  } catch (err) {
+    if (err.code === 'ER_DUP_ENTRY' && cleanKey) {
+      const existing = await query(
+        'SELECT id, reference_code, enquiry_type, email, notification_sent FROM enquiries WHERE idempotency_key = ? LIMIT 1',
+        [cleanKey],
+      );
+      if (existing.length > 0 && existing[0].email === record.email && existing[0].enquiry_type === record.enquiryType) {
+        return {
+          id: existing[0].id,
+          referenceCode: existing[0].reference_code,
+          enquiryType: existing[0].enquiry_type,
+          notificationSent: Boolean(existing[0].notification_sent),
+          deduplicated: true,
+        };
+      }
+      throw new AppError(409, 'IDEMPOTENCY_CONFLICT', 'This submission key was already used with different details.');
+    }
+    throw err;
+  }
+}
+
+async function subscribeNewsletter({ email, source, ipHash }) {
+  await query(
+    `INSERT INTO newsletter_subscribers (email, status, source, ip_hash)
+     VALUES (?, 'ACTIVE', ?, ?)
+     ON DUPLICATE KEY UPDATE status = 'ACTIVE', updated_at = CURRENT_TIMESTAMP`,
+    [email, source || 'footer', ipHash || null],
+  );
+  return { email, status: 'ACTIVE' };
+}
+
+async function getDashboardStats() {
+  const [counts] = await query(`
+    SELECT
+      COUNT(*) AS totalEnquiries,
+      SUM(status = 'NEW') AS newEnquiries,
+      SUM(status IN ('IN_PROGRESS', 'CONTACTED')) AS pendingEnquiries,
+      SUM(status = 'RESOLVED') AS resolvedEnquiries,
+      SUM(enquiry_type = 'CONTACT') AS contactCount,
+      SUM(enquiry_type = 'QUOTE') AS quoteCount,
+      SUM(enquiry_type = 'TRAINING') AS trainingCount,
+      SUM(enquiry_type = 'EVENT') AS eventCount,
+      SUM(enquiry_type IN ('CAREER', 'INTERNSHIP')) AS talentCount,
+      SUM(created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)) AS last7Days
+    FROM enquiries
+  `);
+  const [subs] = await query("SELECT COUNT(*) AS activeSubscribers FROM newsletter_subscribers WHERE status = 'ACTIVE'");
+
+  return {
+    totalEnquiries: Number(counts.totalEnquiries || 0),
+    newEnquiries: Number(counts.newEnquiries || 0),
+    pendingEnquiries: Number(counts.pendingEnquiries || 0),
+    resolvedEnquiries: Number(counts.resolvedEnquiries || 0),
+    contactCount: Number(counts.contactCount || 0),
+    quoteCount: Number(counts.quoteCount || 0),
+    trainingCount: Number(counts.trainingCount || 0),
+    eventCount: Number(counts.eventCount || 0),
+    talentCount: Number(counts.talentCount || 0),
+    last7Days: Number(counts.last7Days || 0),
+    activeSubscribers: Number(subs.activeSubscribers || 0),
+  };
+}
+
+function buildFilterWhere({ search, type, status }) {
+  const clauses = [];
+  const params = [];
+
+  if (type && type !== 'ALL') {
+    clauses.push('enquiry_type = ?');
+    params.push(type);
+  }
+  if (status && status !== 'ALL') {
+    clauses.push('status = ?');
+    params.push(status);
+  }
+  if (search) {
+    const like = `%${search}%`;
+    clauses.push(
+      '(full_name LIKE ? OR email LIKE ? OR organization LIKE ? OR reference_code LIKE ? OR interested_service LIKE ? OR training_program LIKE ?)',
+    );
+    params.push(like, like, like, like, like, like);
+  }
+
+  return {
+    whereSql: clauses.length > 0 ? `WHERE ${clauses.join(' AND ')}` : '',
+    params,
+  };
+}
+
+async function listEnquiries(filters) {
+  const { page, pageSize } = filters;
+  const offset = (page - 1) * pageSize;
+  const { whereSql, params } = buildFilterWhere(filters);
+
+  const [countRow] = await query(`SELECT COUNT(*) AS total FROM enquiries ${whereSql}`, params);
+  const totalItems = Number(countRow.total || 0);
+
+  const rows = await query(
+    `SELECT * FROM enquiries ${whereSql} ORDER BY created_at DESC LIMIT ${Number(pageSize)} OFFSET ${Number(offset)}`,
+    params,
+  );
+
+  return {
+    data: rows.map(mapEnquiryRow),
+    pagination: {
+      page,
+      pageSize,
+      totalItems,
+      totalPages: Math.max(1, Math.ceil(totalItems / pageSize)),
+    },
+  };
+}
+
+async function getEnquiryById(id) {
+  const rows = await query('SELECT * FROM enquiries WHERE id = ? LIMIT 1', [id]);
+  if (rows.length === 0) {
+    throw new AppError(404, 'NOT_FOUND', 'Enquiry not found.');
+  }
+  return mapEnquiryRow(rows[0]);
+}
+
+async function updateEnquiry(id, updates, adminUserId, ipHash) {
+  const existing = await getEnquiryById(id);
+
+  const fields = [];
+  const params = [];
+
+  if (updates.status !== undefined) {
+    fields.push('status = ?');
+    params.push(updates.status);
+  }
+  if (updates.adminNotes !== undefined) {
+    fields.push('admin_notes = ?');
+    params.push(updates.adminNotes);
+  }
+
+  params.push(id);
+  await query(`UPDATE enquiries SET ${fields.join(', ')} WHERE id = ?`, params);
+
+  await query(
+    `INSERT INTO audit_logs (admin_user_id, action, entity_type, entity_id, details_json, ip_hash)
+     VALUES (?, 'ENQUIRY_UPDATED', 'enquiries', ?, ?, ?)`,
+    [
+      adminUserId,
+      String(id),
+      JSON.stringify({ previousStatus: existing.status, updates }),
+      ipHash || null,
+    ],
+  );
+
+  return getEnquiryById(id);
+}
+
+async function deleteEnquiry(id, adminUserId, ipHash) {
+  const existing = await getEnquiryById(id);
+  await query('DELETE FROM enquiries WHERE id = ?', [id]);
+  await query(
+    `INSERT INTO audit_logs (admin_user_id, action, entity_type, entity_id, details_json, ip_hash)
+     VALUES (?, 'ENQUIRY_DELETED', 'enquiries', ?, ?, ?)`,
+    [
+      adminUserId,
+      String(id),
+      JSON.stringify({ referenceCode: existing.referenceCode, enquiryType: existing.enquiryType }),
+      ipHash || null,
+    ],
+  );
+}
+
+async function exportEnquiriesCsv(filters) {
+  const { whereSql, params } = buildFilterWhere(filters);
+  const rows = await query(`SELECT * FROM enquiries ${whereSql} ORDER BY created_at DESC LIMIT 5000`, params);
+
+  const headers = [
+    'Reference Code',
+    'Enquiry Type',
+    'Status',
+    'Full Name',
+    'Organisation',
+    'Email',
+    'Phone',
+    'WhatsApp',
+    'Country',
+    'Interested Service',
+    'Training Program',
+    'Participants',
+    'Format',
+    'Preferred Duration',
+    'Preferred Date',
+    'Message',
+    'Admin Notes',
+    'Source Page',
+    'Created At',
+  ];
+
+  const lines = [headers.map(sanitizeCsvCell).join(',')];
+  for (const row of rows) {
+    lines.push(
+      [
+        row.reference_code,
+        row.enquiry_type,
+        row.status,
+        row.full_name,
+        row.organization,
+        row.email,
+        row.phone,
+        row.whatsapp,
+        row.country,
+        row.interested_service,
+        row.training_program,
+        row.participants_count,
+        row.training_format,
+        row.preferred_duration,
+        row.preferred_date,
+        row.message,
+        row.admin_notes,
+        row.source_page,
+        row.created_at instanceof Date ? row.created_at.toISOString() : row.created_at,
+      ]
+        .map(sanitizeCsvCell)
+        .join(','),
+    );
+  }
+  return `\uFEFF${lines.join('\r\n')}`;
+}
+
+async function listSubscribers() {
+  const rows = await query(
+    'SELECT id, email, status, source, created_at FROM newsletter_subscribers ORDER BY created_at DESC LIMIT 500',
+  );
+  return rows.map((r) => ({
+    id: r.id,
+    email: r.email,
+    status: r.status,
+    source: r.source,
+    createdAt: r.created_at,
+  }));
+}
+
+module.exports = {
+  createEnquiry,
+  subscribeNewsletter,
+  getDashboardStats,
+  listEnquiries,
+  getEnquiryById,
+  updateEnquiry,
+  deleteEnquiry,
+  exportEnquiriesCsv,
+  listSubscribers,
+};

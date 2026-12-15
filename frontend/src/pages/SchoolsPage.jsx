@@ -1,0 +1,145 @@
+import { useState } from 'react';
+import { ArrowRight, CheckCircle2, Target } from 'lucide-react';
+import Seo from '../components/Seo';
+import PageHero from '../components/ui/PageHero';
+import Button from '../components/ui/Button';
+import CtaBanner from '../components/CtaBanner';
+import { SCHOOL_GRADES } from '../data/educationAndLab';
+
+export default function SchoolsPage() {
+  const [activeId, setActiveId] = useState(SCHOOL_GRADES[0].id);
+  const current = SCHOOL_GRADES.find((g) => g.id === activeId) || SCHOOL_GRADES[0];
+
+  return (
+    <>
+      <Seo
+        title="Schools Program — Pre-KG to Grade 12 Holistic Curriculum"
+        description="Empowering every child to think, create, innovate, and lead through Grexotix's Pre-KG to Grade 12 curriculum integrating academics, coding, AI, life skills, and wellness."
+        path="/schools"
+        image="/images/photos/schools-holistic.jpg"
+      />
+      <PageHero
+        eyebrow="Grexotix School Education"
+        title="Grexotix School"
+        highlight="Revolution Curriculum"
+        description="Empowering every child from Pre-KG to Grade 12 to think, create, innovate, and lead — blending academics, digital skills, life skills, health, emotional intelligence, and leadership."
+        breadcrumbs={[
+          { label: 'Education & Training', to: '/education' },
+          { label: 'Schools' },
+        ]}
+        actions={
+          <Button to="/campus-to-corporate?program=School+Curriculum+%2F+Student+Workshop#proposal-form" variant="primary" size="lg">
+            Partner With Us
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        }
+      />
+
+      <section className="bg-white py-14 sm:py-18">
+        <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <img
+              src="/images/photos/schools-holistic.jpg"
+              alt="Teacher guiding Indian school students on a hands-on STEM and digital learning project"
+              className="aspect-[16/10] w-full rounded-2xl border border-border-subtle object-cover shadow-[var(--shadow-card)]"
+            />
+          </div>
+          <div className="lg:col-span-6">
+            <p className="text-xs font-bold tracking-[0.14em] text-brand-blue uppercase">Whole-Child Development</p>
+            <h2 className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl">
+              Skills Beyond Textbooks, Starting at the Right Age
+            </h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-body-muted">
+              Our grade-wise learning pathway balances strong foundational academics with age-appropriate coding, AI
+              literacy, design thinking, public speaking, emotional awareness, yoga/fitness, and civic integrity.
+            </p>
+            <div className="mt-5 grid grid-cols-2 gap-3 text-sm font-semibold text-navy">
+              {[
+                'STEM & Coding Labs',
+                'AI & Robotics Basics',
+                'Communication & EI',
+                'Leadership & Ethics',
+              ].map((tag) => (
+                <div key={tag} className="flex items-center gap-2 rounded-lg border border-border-subtle bg-surface-light px-3.5 py-2.5">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-dark" aria-hidden="true" />
+                  <span>{tag}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border-subtle bg-surface-light py-16 sm:py-20">
+        <div className="gx-container">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">Grade-Wise Learning Journey</h2>
+            <p className="mt-2 text-sm text-body-muted">Select a grade band to explore focus areas, key modules, and student outcomes.</p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="School grade bands"
+            className="mt-8 flex flex-wrap justify-center gap-2.5"
+          >
+            {SCHOOL_GRADES.map((g) => {
+              const selected = g.id === current.id;
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveId(g.id)}
+                  className={`cursor-pointer rounded-lg border px-4 py-2.5 text-sm font-bold transition-all ${
+                    selected
+                      ? 'border-navy bg-navy text-white shadow-sm'
+                      : 'border-border-subtle bg-white text-navy hover:border-cyan'
+                  }`}
+                >
+                  {g.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div role="tabpanel" className="mx-auto mt-8 max-w-4xl rounded-2xl border border-border-subtle bg-white p-7 shadow-[var(--shadow-card)] sm:p-9">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="rounded-full bg-cyan/15 px-3 py-1 text-xs font-bold text-navy">{current.label}</span>
+              <span className="text-xs font-semibold tracking-wider text-brand-blue uppercase">{current.stage}</span>
+            </div>
+            <h3 className="mt-3 text-2xl font-extrabold text-navy">{current.stage}</h3>
+            <p className="mt-2 text-[15px] text-body-muted">
+              <strong className="text-navy">Focus:</strong> {current.focus}
+            </p>
+
+            <h4 className="mt-6 text-xs font-bold tracking-wider text-brand-blue uppercase">What Students Learn</h4>
+            <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {current.learnings.map((l) => (
+                <li key={l} className="flex items-start gap-2.5 rounded-lg border border-border-subtle bg-surface-light p-3 text-sm text-navy">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-dark" aria-hidden="true" />
+                  <span>{l}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-6 flex items-start gap-3 rounded-xl border border-cyan/35 bg-cyan/5 p-4 text-sm text-navy">
+              <Target className="mt-0.5 h-5 w-5 shrink-0 text-cyan-dark" aria-hidden="true" />
+              <div>
+                <span className="font-bold">Outcome: </span>
+                {current.outcome}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CtaBanner
+        title="Transform Learning Outcomes at Your School"
+        description="Speak with our academic innovation team to pilot Grexotix workshops, coding labs, or faculty development programs."
+        primaryLabel="Request a School Proposal"
+        primaryTo="/campus-to-corporate?program=School+Curriculum+%2F+Student+Workshop#proposal-form"
+      />
+    </>
+  );
+}
