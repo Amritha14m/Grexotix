@@ -21,6 +21,7 @@ import CtaBanner from '../components/CtaBanner';
 import { CLIENTS, GOOGLE_REVIEWS_SUMMARY, SITE, TESTIMONIALS } from '../data/site';
 import { SERVICES_LIST } from '../data/services';
 import { BLOG_POSTS } from '../data/blog';
+import { assetUrl } from '../utils/assetUrl';
 
 const EXPERTISE = [
   {
@@ -134,7 +135,7 @@ export default function HomePage() {
             <div className="relative">
               <div className="overflow-hidden rounded-2xl border border-white/15 bg-navy-deep shadow-2xl">
                 <img
-                  src="/images/photos/hero-corporate.jpg"
+                  src={assetUrl('/images/photos/hero-corporate.jpg')}
                   alt="Grexotix technology and consulting specialists collaborating around laptops in a modern office"
                   className="aspect-[16/10] w-full object-cover object-center"
                   loading="eager"
@@ -166,7 +167,7 @@ export default function HomePage() {
           <Reveal className="lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-border-subtle shadow-[var(--shadow-card)]">
               <img
-                src="/images/photos/about-team.jpg"
+                src={assetUrl('/images/photos/about-team.jpg')}
                 alt="Grexotix Edutech LLP multidisciplinary team collaborating around a project whiteboard"
                 className="aspect-[16/10] w-full object-cover"
                 loading="lazy"
@@ -335,7 +336,7 @@ export default function HomePage() {
           <Reveal delay={80} className="lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-white/15 shadow-2xl">
               <img
-                src="/images/photos/c2c-hero-mentor.jpg"
+                src={assetUrl('/images/photos/c2c-hero-mentor.jpg')}
                 alt="Corporate mentor guiding college students during a Campus to Corporate session"
                 className="aspect-[4/3] w-full object-cover"
                 loading="lazy"
@@ -389,7 +390,7 @@ export default function HomePage() {
           {/* Innovation Lab */}
           <Reveal delay={80} className="flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[var(--shadow-card)]">
             <img
-              src="/images/photos/innovation-lab.jpg"
+              src={assetUrl('/images/photos/innovation-lab.jpg')}
               alt="Students and researchers prototyping in the Grexotix Innovation Lab"
               className="aspect-[16/8.5] w-full object-cover"
               loading="lazy"

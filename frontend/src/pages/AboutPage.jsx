@@ -5,6 +5,7 @@ import Button from '../components/ui/Button';
 import Reveal from '../components/ui/Reveal';
 import CtaBanner from '../components/CtaBanner';
 import { SITE } from '../data/site';
+import { assetUrl } from '../utils/assetUrl';
 
 const WHAT_WE_DO = [
   { title: 'Website Designing & Development', desc: 'Professional, responsive, and scalable websites tailored for businesses of all sizes.' },
@@ -48,7 +49,7 @@ export default function AboutPage() {
         <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-6">
             <img
-              src="/images/photos/about-team.jpg"
+              src={assetUrl('/images/photos/about-team.jpg')}
               alt="Grexotix Edutech LLP leadership and engineering team collaborating"
               className="aspect-[16/10] w-full rounded-2xl border border-border-subtle object-cover shadow-[var(--shadow-card)]"
             />

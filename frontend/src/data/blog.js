@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/assetUrl';
+
 export const BLOG_POSTS = [
   {
     slug: 'meta-ads-500-rupees-experiment',
@@ -5,7 +7,7 @@ export const BLOG_POSTS = [
     category: 'Digital SEO',
     date: 'July 20, 2026',
     readTime: '4 min read',
-    image: '/images/photos/c2c-ai-future.jpg',
+    image: assetUrl('/images/photos/c2c-ai-future.jpg'),
     excerpt:
       'Most marketing playbooks dismiss micro-budgets. We loaded exactly ₹500 into a hyper-local Meta Ads campaign and documented the raw reach, clicks, CPC, and real business enquiries.',
     sections: [
@@ -49,7 +51,7 @@ export const BLOG_POSTS = [
     category: 'Digital SEO',
     date: 'July 20, 2026',
     readTime: '5 min read',
-    image: '/images/photos/hero-corporate.jpg',
+    image: assetUrl('/images/photos/hero-corporate.jpg'),
     excerpt:
       'A polished visual layout gets visitors to look — not automatically to enquire. Here are the three strategy disconnects that silently kill website conversions and how to fix them.',
     sections: [
@@ -93,7 +95,7 @@ export const BLOG_POSTS = [
     category: 'Digital SEO',
     date: 'July 20, 2026',
     readTime: '4 min read',
-    image: '/images/photos/about-team.jpg',
+    image: assetUrl('/images/photos/about-team.jpg'),
     excerpt:
       'Skip the fairy tales: no agency can guarantee high-competition first-page dominance in 30 days. Here is what a fresh domain can realistically win during its first month online.',
     sections: [

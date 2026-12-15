@@ -5,6 +5,7 @@ import PageHero from '../components/ui/PageHero';
 import Button from '../components/ui/Button';
 import CtaBanner from '../components/CtaBanner';
 import { SCHOOL_GRADES } from '../data/educationAndLab';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function SchoolsPage() {
   const [activeId, setActiveId] = useState(SCHOOL_GRADES[0].id);
@@ -39,7 +40,7 @@ export default function SchoolsPage() {
         <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <img
-              src="/images/photos/schools-holistic.jpg"
+              src={assetUrl('/images/photos/schools-holistic.jpg')}
               alt="Teacher guiding Indian school students on a hands-on STEM and digital learning project"
               className="aspect-[16/10] w-full rounded-2xl border border-border-subtle object-cover shadow-[var(--shadow-card)]"
             />

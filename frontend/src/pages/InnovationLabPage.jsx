@@ -3,6 +3,7 @@ import { ArrowRight, BookOpenCheck, ChevronRight, Cpu } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/ui/PageHero';
 import CtaBanner from '../components/CtaBanner';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function InnovationLabPage() {
   return (
@@ -25,7 +26,7 @@ export default function InnovationLabPage() {
         <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <img
-              src="/images/photos/innovation-lab.jpg"
+              src={assetUrl('/images/photos/innovation-lab.jpg')}
               alt="Students and researchers prototyping in the Grexotix Innovation Lab"
               className="aspect-[16/10] w-full rounded-2xl border border-border-subtle object-cover shadow-[var(--shadow-card)]"
             />

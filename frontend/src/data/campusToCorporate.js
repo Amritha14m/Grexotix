@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/assetUrl';
+
 export const C2C_AUDIENCES = [
   {
     title: 'Colleges & Universities',
@@ -512,21 +514,21 @@ export const C2C_FORMATS = [
   {
     title: 'On-Campus & Offline',
     description: 'High-energy workshops, seminars, mock drives, and structured campus training delivered right at your institution or office.',
-    image: '/images/photos/format-oncampus.jpg',
+    image: assetUrl('/images/photos/format-oncampus.jpg'),
     alt: 'Corporate trainer delivering an on-campus interactive workshop to college students in a sunlit lecture hall',
     tag: 'In-Person Delivery',
   },
   {
     title: 'Online Learning',
     description: 'Instructor-led virtual sessions featuring interactive breakout discussions, live tool demos, and practical assignments.',
-    image: '/images/photos/format-online.jpg',
+    image: assetUrl('/images/photos/format-online.jpg'),
     alt: 'Learner wearing headphones participating in a live instructor-led online workshop on a laptop',
     tag: 'Virtual Cohorts',
   },
   {
     title: 'Hybrid Programs',
     description: 'A smart blend of flexible online learning and high-impact in-person mentoring for maximum reach and measurable outcomes.',
-    image: '/images/photos/format-hybrid.jpg',
+    image: assetUrl('/images/photos/format-hybrid.jpg'),
     alt: 'Hybrid training session combining in-person team collaboration with a live remote instructor on display',
     tag: 'Blended Model',
   },

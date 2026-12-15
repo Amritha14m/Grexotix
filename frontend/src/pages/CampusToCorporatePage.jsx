@@ -19,6 +19,7 @@ import DynamicIcon from '../components/DynamicIcon';
 import ProgramQuickModal from '../components/ProgramQuickModal';
 import TrainingEnquiryForm from '../components/TrainingEnquiryForm';
 import CtaBanner from '../components/CtaBanner';
+import { assetUrl } from '../utils/assetUrl';
 import {
   C2C_AUDIENCES,
   C2C_BENEFITS,
@@ -171,7 +172,7 @@ export default function CampusToCorporatePage() {
             <div className="relative">
               <div className="overflow-hidden rounded-2xl border border-white/15 bg-navy-deep shadow-2xl">
                 <img
-                  src="/images/photos/c2c-hero-mentor.jpg"
+                  src={assetUrl('/images/photos/c2c-hero-mentor.jpg')}
                   alt="Experienced corporate mentor interacting with college students in a modern learning room"
                   className="aspect-[4/3] w-full object-cover object-center"
                   loading="eager"
@@ -313,7 +314,7 @@ export default function CampusToCorporatePage() {
           <Reveal className="lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-border-subtle shadow-[var(--shadow-card)]">
               <img
-                src="/images/photos/c2c-placement.jpg"
+                src={assetUrl('/images/photos/c2c-placement.jpg')}
                 alt="University students practicing mock interviews and group discussions in a placement training workshop"
                 className="aspect-[4/3] w-full object-cover"
                 loading="lazy"
@@ -426,7 +427,7 @@ export default function CampusToCorporatePage() {
           <Reveal delay={70} className="order-1 lg:order-2 lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-border-subtle shadow-[var(--shadow-card)]">
               <img
-                src="/images/photos/c2c-ai-future.jpg"
+                src={assetUrl('/images/photos/c2c-ai-future.jpg')}
                 alt="Young professionals analyzing data dashboards and modern digital productivity workflows"
                 className="aspect-[4/3] w-full object-cover"
                 loading="lazy"
