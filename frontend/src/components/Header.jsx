@@ -59,7 +59,7 @@ export default function Header() {
         scrolled ? 'border-border-subtle shadow-[var(--shadow-header)]' : 'border-slate-100 shadow-[0_1px_8px_rgba(8,23,47,0.05)]'
       }`}
     >
-      <div className="gx-container flex h-[74px] items-center justify-between gap-4">
+      <div className="mx-auto flex h-[78px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex shrink-0 items-center" aria-label="Grexotix Edutech LLP Home">
           <img
             src={SITE.logo}
@@ -71,7 +71,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 xl:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 xl:flex 2xl:gap-1">
           {NAVIGATION.map((item) => {
             const active = isGroupActive(item);
             if (item.dropdown) {
@@ -89,7 +89,7 @@ export default function Header() {
                     aria-expanded={isOpen}
                     aria-haspopup="menu"
                     onClick={() => setOpenDropdown(isOpen ? null : item.label)}
-                    className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors ${
+                    className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors 2xl:px-2.5 2xl:text-[15px] ${
                       active ? 'text-brand-blue' : 'text-navy hover:text-brand-blue'
                     }`}
                   >
@@ -155,7 +155,7 @@ export default function Header() {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `relative rounded-md px-2.5 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors ${
+                  `relative rounded-md px-2 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors 2xl:px-2.5 2xl:text-[15px] ${
                     isActive ? 'text-brand-blue' : 'text-navy hover:text-brand-blue'
                   }`
                 }
@@ -172,8 +172,8 @@ export default function Header() {
             );
           })}
 
-          <div className="ml-2 pl-2 border-l border-border-subtle">
-            <Button to="/register-for-events" variant="primary" size="sm" className="text-[13px]">
+          <div className="ml-1.5 pl-2 border-l border-border-subtle 2xl:ml-2 2xl:pl-3">
+            <Button to="/register-for-events" variant="primary" size="sm" className="text-[13.5px] 2xl:text-[15px]">
               Register for Events
             </Button>
           </div>

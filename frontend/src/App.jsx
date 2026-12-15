@@ -12,6 +12,7 @@ const SchoolsPage = lazy(() => import('./pages/SchoolsPage'));
 const CampusToCorporatePage = lazy(() => import('./pages/CampusToCorporatePage'));
 const C2CProgramDetailPage = lazy(() => import('./pages/C2CProgramDetailPage'));
 const InnovationLabPage = lazy(() => import('./pages/InnovationLabPage'));
+const OurProductsPage = lazy(() => import('./pages/OurProductsPage'));
 const EducationResearchPage = lazy(() => import('./pages/EducationResearchPage'));
 const TechnologyResearchPage = lazy(() => import('./pages/TechnologyResearchPage'));
 const SkillHubPage = lazy(() => import('./pages/SkillHubPage'));
@@ -54,6 +55,7 @@ export default function App() {
             <Route path="/campus-to-corporate" element={<CampusToCorporatePage />} />
             <Route path="/campus-to-corporate/:slug" element={<C2CProgramDetailPage />} />
             <Route path="/innovation-lab" element={<InnovationLabPage />} />
+            <Route path="/our-products" element={<OurProductsPage />} />
             <Route path="/education-research" element={<EducationResearchPage />} />
             <Route path="/technology-research" element={<TechnologyResearchPage />} />
             <Route path="/skill-hub" element={<SkillHubPage />} />

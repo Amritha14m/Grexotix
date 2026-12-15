@@ -16,9 +16,9 @@ const VARIANTS = {
 };
 
 const SIZES = {
-  sm: 'px-4 py-2 text-sm',
-  md: 'px-5 py-2.5 text-sm sm:text-[15px]',
-  lg: 'px-6 py-3.5 text-[15px]',
+  sm: 'px-4 py-2 text-[14px] sm:text-[15px]',
+  md: 'px-5 py-2.5 text-[15px] sm:text-[16px]',
+  lg: 'px-6 py-3.5 text-[15.5px] sm:text-[17px]',
 };
 
 export default function Button({

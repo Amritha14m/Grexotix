@@ -76,6 +76,7 @@ export default function Footer() {
                 ['Home', '/'],
                 ['About Us', '/about-us'],
                 ['Innovation Lab', '/innovation-lab'],
+                ['Our Products', '/our-products'],
                 ['Our Network', '/our-network'],
                 ['Careers & Internships', '/opportunities'],
                 ['Insights & Blog', '/blog'],

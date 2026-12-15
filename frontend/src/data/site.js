@@ -212,6 +212,7 @@ export const NAVIGATION = [
     ],
   },
   { label: 'Innovation Lab', to: '/innovation-lab' },
+  { label: 'Our Products', to: '/our-products' },
   { label: 'Skill Hub', to: '/skill-hub' },
   { label: 'Careers & Internships', to: '/opportunities' },
   { label: 'Our Network', to: '/our-network' },
