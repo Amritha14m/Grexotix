@@ -31,7 +31,7 @@ export default function BlogPostPage() {
         ]}
       />
 
-      <article className="bg-white py-14 sm:py-18">
+      <article className="bg-white py-11 sm:py-14">
         <div className="gx-container max-w-4xl">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4 text-xs text-body-muted">
             <div className="flex items-center gap-4">

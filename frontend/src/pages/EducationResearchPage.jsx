@@ -23,7 +23,7 @@ export default function EducationResearchPage() {
         ]}
       />
 
-      <section className="bg-surface-light py-16 sm:py-20">
+      <section className="bg-surface-light py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-6 lg:grid-cols-2">
           {EDUCATION_RESEARCH_TRACKS.map((track, idx) => (
             <article key={track.title} className="rounded-2xl border border-border-subtle bg-white p-7 shadow-[var(--shadow-card)]">

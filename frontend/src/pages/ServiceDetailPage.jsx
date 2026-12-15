@@ -34,7 +34,7 @@ export default function ServiceDetailPage() {
         actions={
           <>
             <Button href="#service-enquiry" variant="primary" size="lg">
-              Get a Free Quote
+              Enquire Now
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
             <Button to="/services" variant="outlineLight" size="lg">
@@ -44,7 +44,7 @@ export default function ServiceDetailPage() {
         }
       />
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-white py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <h2 className="text-2xl font-extrabold text-navy">What We Deliver</h2>
@@ -100,10 +100,10 @@ export default function ServiceDetailPage() {
       <section id="service-enquiry" className="scroll-mt-20 border-t border-border-subtle bg-surface-light py-16">
         <div className="gx-container max-w-3xl">
           <EnquiryForm
-            mode="quote"
+            defaultEnquiryType="Technology Services"
             defaultService={service.title}
             sourcePage={`/services/${service.slug}`}
-            title={`Request a Quote for ${service.title}`}
+            title={`Enquire About ${service.title}`}
             subtitle="Tell us about your project goals, timeline, and scope to receive a tailored proposal."
           />
         </div>

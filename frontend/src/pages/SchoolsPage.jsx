@@ -36,7 +36,7 @@ export default function SchoolsPage() {
         }
       />
 
-      <section className="bg-white py-14 sm:py-18">
+      <section className="bg-white py-11 sm:py-14">
         <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <img
@@ -47,10 +47,10 @@ export default function SchoolsPage() {
           </div>
           <div className="lg:col-span-6">
             <p className="text-xs font-bold tracking-[0.14em] text-brand-blue uppercase">Whole-Child Development</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl">
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[34px]">
               Skills Beyond Textbooks, Starting at the Right Age
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-body-muted">
+            <p className="mt-3 text-[16px] leading-relaxed text-body-muted">
               Our grade-wise learning pathway balances strong foundational academics with age-appropriate coding, AI
               literacy, design thinking, public speaking, emotional awareness, yoga/fitness, and civic integrity.
             </p>
@@ -71,10 +71,10 @@ export default function SchoolsPage() {
         </div>
       </section>
 
-      <section className="border-t border-border-subtle bg-surface-light py-16 sm:py-20">
+      <section className="border-t border-border-subtle bg-surface-light py-12 sm:py-14">
         <div className="gx-container">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">Grade-Wise Learning Journey</h2>
+            <h2 className="text-[26px] leading-tight font-extrabold text-navy sm:text-[34px]">Grade-Wise Learning Journey</h2>
             <p className="mt-2 text-sm text-body-muted">Select a grade band to explore focus areas, key modules, and student outcomes.</p>
           </div>
 

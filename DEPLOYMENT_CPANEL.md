@@ -91,7 +91,6 @@ npm run build
 2. Verify `https://grexotix.com/api/health` returns `{ "status": "ok", "database": "connected" }`.
 3. Submit one test enquiry via:
    - Contact Us form
-   - Get a Quote form
    - Campus to Corporate training proposal form
    - Register for Events form
    - Footer newsletter form

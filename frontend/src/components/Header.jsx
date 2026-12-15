@@ -257,8 +257,8 @@ export default function Header() {
             <Button to="/register-for-events" variant="primary" className="w-full">
               Register for Events
             </Button>
-            <Button to="/get-a-quote" variant="navy" className="w-full">
-              Get a Quote
+            <Button to="/contact-us" variant="navy" className="w-full">
+              Contact Us
             </Button>
           </div>
         </nav>

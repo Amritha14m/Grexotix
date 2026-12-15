@@ -48,7 +48,7 @@ export default function SkillHubPage() {
         }
       />
 
-      <section className="bg-surface-light py-14 sm:py-18">
+      <section className="bg-surface-light py-11 sm:py-14">
         <div className="gx-container">
           {/* Controls */}
           <div className="flex flex-col gap-4 rounded-2xl border border-border-subtle bg-white p-4 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between sm:p-5">

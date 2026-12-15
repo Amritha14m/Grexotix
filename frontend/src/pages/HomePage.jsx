@@ -2,67 +2,55 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Award,
-  BookOpen,
-  Calendar,
+  ArrowUpRight,
   CheckCircle2,
   ChevronRight,
-  Cpu,
-  FlaskConical,
-  GraduationCap,
-  Layers,
+  ExternalLink,
   Star,
 } from 'lucide-react';
 import Seo from '../components/Seo';
-import HeroSlider from '../components/HeroSlider';
+import DigitalStudioHero from '../components/studio/DigitalStudioHero';
 import Button from '../components/ui/Button';
 import Reveal from '../components/ui/Reveal';
-import DynamicIcon from '../components/DynamicIcon';
 import CtaBanner from '../components/CtaBanner';
-import { CLIENTS, GOOGLE_REVIEWS_SUMMARY, SITE, TESTIMONIALS } from '../data/site';
+import { ASSOCIATE_PARTNERS, CLIENTS, GOOGLE_REVIEWS_SUMMARY, SITE, TESTIMONIALS } from '../data/site';
 import { SERVICES_LIST } from '../data/services';
-import { BLOG_POSTS } from '../data/blog';
+import { C2C_CATEGORIES } from '../data/campusToCorporate';
 import { assetUrl } from '../utils/assetUrl';
 
-const EXPERTISE = [
+const CORE_SERVICES = [
+  'web-development',
+  'mobile-apps',
+  'digital-marketing',
+  'branding',
+  'saas-development',
+  'software-development',
+  'ui-ux-designing',
+  'e-commerce-development',
+].map((slug) => SERVICES_LIST.find((s) => s.slug === slug)).filter(Boolean);
+
+const WHY_CHOOSE = [
   {
     num: '01',
-    title: 'Technology',
-    description: 'Web platforms, custom software, SaaS, mobile apps, e-commerce, UI/UX, and digital marketing built for leads and scale.',
-    icon: 'Code2',
-    to: '/services/it-services',
+    title: 'Proven Multi-Domain Experience',
+    desc: 'Founded in 2024 on 16+ years of combined leadership expertise across web engineering, digital marketing, education, and consulting.',
   },
   {
     num: '02',
-    title: 'Education',
-    description: 'Holistic school curricula (Pre-KG to Grade 12), 15 Campus to Corporate programs, and 45 Skill Hub courses.',
-    icon: 'GraduationCap',
-    to: '/education',
+    title: 'Conversion & Outcome Focus',
+    desc: 'Websites, campaigns, and software engineered to generate genuine enquiries — not decorative brochures.',
   },
   {
     num: '03',
-    title: 'Consulting',
-    description: 'Actionable business, educational, corporate, and technology consulting turning strategy into measurable growth.',
-    icon: 'Briefcase',
-    to: '/consulting',
+    title: 'Industry-Aligned Training',
+    desc: 'Practical workshops, mock drives, and live project mentoring across schools, colleges, and corporate teams.',
   },
   {
     num: '04',
-    title: 'Research',
-    description: 'Evidence-based pedagogy and emerging tech R&D across AI, SaaS, automation, IoT, robotics, and EdTech.',
-    icon: 'Cpu',
-    to: '/innovation-lab',
+    title: 'End-to-End Partnership',
+    desc: 'From ideation and architecture through launch, SEO, upskilling, and long-term maintenance under one roof.',
   },
 ];
-
-const FEATURED_SERVICES = [
-  'web-development',
-  'wordpress-development',
-  'e-commerce-development',
-  'mobile-apps',
-  'saas-development',
-  'digital-marketing',
-].map((slug) => SERVICES_LIST.find((s) => s.slug === slug)).filter(Boolean);
 
 const ORG_SCHEMA = {
   '@context': 'https://schema.org',
@@ -84,378 +72,412 @@ const ORG_SCHEMA = {
 
 export default function HomePage() {
   const [showAllReviews, setShowAllReviews] = useState(false);
-  const visibleTestimonials = showAllReviews ? TESTIMONIALS : TESTIMONIALS.slice(0, 6);
+  const visibleTestimonials = showAllReviews ? TESTIMONIALS : TESTIMONIALS.slice(0, 3);
 
   return (
     <>
       <Seo
-        title="Grexotix — Empowering Your Business With Technology, Training & Consulting"
-        description="Grexotix Edutech LLP delivers IT & Software Services, Digital Marketing, Campus to Corporate Training, Skill Hub courses, Consulting, and Innovation Lab R&D across India and 8+ countries."
+        title="Grexotix Edutech LLP — Web Development, Digital Marketing, AI & Education"
+        description="Grexotix Edutech LLP delivers Web Development, Mobile App Development, Digital Marketing, Graphic Design, SEO Services, AI Development, Consulting, and Education & Training."
         path="/"
         schema={ORG_SCHEMA}
       />
 
-      {/* 1. ORIGINAL HOMEPAGE IMAGE SLIDER */}
-      <HeroSlider />
+      {/* 1. 3D CINEMATIC DIGITAL STUDIO HERO */}
+      <DigitalStudioHero />
 
-      {/* 2. ABOUT GREXOTIX */}
-      <section className="bg-white py-16 sm:py-20 lg:py-24">
-        <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      {/* 2. COMPANY INTRODUCTION */}
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <div className="gx-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-border-subtle shadow-[var(--shadow-card)]">
+            <div className="overflow-hidden rounded-2xl border border-border-subtle">
               <img
                 src={assetUrl('/images/photos/about-team.jpg')}
-                alt="Grexotix Edutech LLP multidisciplinary team collaborating around a project whiteboard"
+                alt="Grexotix Edutech LLP team collaborating around a project whiteboard"
                 className="aspect-[16/10] w-full object-cover"
                 loading="lazy"
               />
             </div>
           </Reveal>
-          <Reveal delay={80} className="lg:col-span-6">
-            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">About Grexotix</p>
-            <h2 className="mt-2.5 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px] xl:text-[42px]">
-              Blending Technology, Creativity &amp; Education for Real Growth
+          <Reveal delay={60} className="lg:col-span-6">
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Who We Are</p>
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
+              Technology, Training &amp; Consulting Built for Real Impact
             </h2>
-            <p className="mt-4 text-[15.5px] leading-relaxed text-body sm:text-[17px]">
-              Headquartered in Udhagamandalam (Ooty), The Nilgiris, Tamil Nadu, <strong>{SITE.legalName}</strong> is a
-              modern IT and Edutech organization serving startups, SMEs, enterprises, schools, colleges, and individual
-              learners across India and 8+ countries — including the UK, USA, New Zealand, Australia, Rwanda, Sri Lanka,
-              Oman, and Dubai.
+            <p className="mt-3.5 text-[15.5px] leading-relaxed text-body sm:text-[17px]">
+              Headquartered in Udhagamandalam (Ooty), The Nilgiris, <strong>{SITE.legalName}</strong> partners with
+              businesses, startups, schools, colleges, and entrepreneurs across India and international markets —
+              delivering Web Development, Mobile App Development, Graphic Design, Digital Marketing, SEO Services, AI
+              Automation, and structured Education &amp; Training.
             </p>
             <p className="mt-3 text-[15.5px] leading-relaxed text-body-muted sm:text-[17px]">
-              Founded in 2024 on over 16 years of combined leadership expertise in web engineering, digital marketing,
-              training, cybersecurity, and consulting, we partner end-to-end — from ideation to execution and scale.
+              Built on 16+ years of combined team experience, we blend practical engineering with clear business
+              strategy from ideation to execution.
             </p>
-            <ul className="mt-6 grid grid-cols-1 gap-3 text-[15.5px] font-medium text-navy sm:grid-cols-2 sm:text-[16px]">
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button to="/about-us" variant="navy">
+                About Grexotix
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+              <Button to="/consulting" variant="outline">
+                Consulting Practice
+              </Button>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 3. OUR CORE SERVICES — Editorial Split Index */}
+      <section className="border-y border-border-subtle bg-surface-light py-12 sm:py-14 lg:py-16">
+        <div className="gx-container grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Our Core Services</p>
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
+              End-to-End Digital Capabilities
+            </h2>
+            <p className="mt-3 text-[15.5px] leading-relaxed text-body-muted sm:text-[17px]">
+              Every engagement focuses on clarity, speed, security, and measurable business growth — never bloated
+              templates.
+            </p>
+            <div className="mt-6">
+              <Button to="/services" variant="primary">
+                View All 13 Services
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
+
+          <div className="divide-y divide-border-subtle border-y border-border-subtle bg-white lg:col-span-8 lg:rounded-2xl lg:border">
+            {CORE_SERVICES.map((svc, idx) => (
+              <Link
+                key={svc.slug}
+                to={`/services/${svc.slug}`}
+                className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-surface-light sm:px-6"
+              >
+                <div className="flex items-start gap-4 sm:items-center">
+                  <span className="font-mono text-sm font-bold text-cyan-dark">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3 className="text-[19px] font-bold text-navy group-hover:text-brand-blue sm:text-[21px]">
+                      {svc.title}
+                    </h3>
+                    <p className="mt-0.5 text-[15px] text-body-muted">{svc.shortDesc}</p>
+                  </div>
+                </div>
+                <ArrowUpRight
+                  className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-blue"
+                  aria-hidden="true"
+                />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. TECHNOLOGY & DEVELOPMENT SOLUTIONS */}
+      <section className="bg-navy py-12 text-white sm:py-14 lg:py-16">
+        <div className="gx-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="lg:col-span-6">
+            <p className="text-sm font-bold tracking-[0.14em] text-cyan uppercase">Technology &amp; Development</p>
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[38px]">
+              Engineered Platforms Ready to Scale
+            </h2>
+            <p className="mt-3.5 text-[15.5px] leading-relaxed text-slate-200 sm:text-[17px]">
+              We architect responsive corporate websites, WooCommerce &amp; Shopify stores, custom APIs, multi-tenant SaaS
+              applications, Flutter/React Native mobile apps, and practical AI workflow integrations.
+            </p>
+            <ul className="mt-5 grid grid-cols-1 gap-2.5 text-[15.5px] text-slate-100 sm:grid-cols-2">
               {[
-                'Web, Mobile, SaaS & Software Systems',
-                'Campus & Corporate Skill Development',
-                'ROI-Driven Digital Marketing & SEO',
-                'Business, Education & Tech Consulting',
+                'Web, WordPress & E-Commerce',
+                'Android, iOS & Cross-Platform Apps',
+                'SaaS, REST APIs & MySQL Systems',
+                'SEO, Meta Ads & AI Automation',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-dark" aria-hidden="true" />
+                  <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
-            <div className="mt-8 flex flex-wrap gap-3.5">
-              <Button to="/about-us" variant="navy">
-                More About Us
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button to="/services/it-services" variant="cyan">
+                Explore IT Services
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
-              <Button to="/our-network" variant="outline">
-                Our Global Network
+              <Button to="/contact-us?type=Technology+Services" variant="outlineLight">
+                Discuss a Project
               </Button>
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      {/* 3. OUR EXPERTISE */}
-      <section className="border-y border-border-subtle bg-surface-light py-16 sm:py-20">
-        <div className="gx-container">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Core Pillars</p>
-            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px] xl:text-[42px]">
-              Our Expertise
-            </h2>
-            <p className="mt-3 text-[15.5px] text-body-muted sm:text-[17px]">
-              Four integrated practices engineered to move businesses, institutions, and learners forward.
-            </p>
-          </div>
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {EXPERTISE.map((pillar, idx) => (
-              <Reveal key={pillar.num} delay={idx * 60}>
-                <Link
-                  to={pillar.to}
-                  className="group flex h-full flex-col rounded-xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-1 hover:border-cyan/60 hover:shadow-[var(--shadow-card-hover)]"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-navy text-cyan transition-colors group-hover:bg-cyan group-hover:text-navy-deep">
-                      <DynamicIcon name={pillar.icon} className="h-6 w-6" />
-                    </span>
-                    <span className="font-heading text-2xl font-extrabold text-slate-200 transition-colors group-hover:text-cyan/60">
-                      {pillar.num}
-                    </span>
-                  </div>
-                  <h3 className="mt-5 text-[20px] font-bold text-navy group-hover:text-brand-blue sm:text-[22px]">{pillar.title}</h3>
-                  <p className="mt-2.5 flex-1 text-[15.5px] leading-relaxed text-body-muted sm:text-[16px]">{pillar.description}</p>
-                  <span className="mt-5 inline-flex items-center gap-1 text-[15px] font-semibold text-brand-blue">
-                    Know More
-                    <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. OUR SERVICES */}
-      <section className="bg-white py-16 sm:py-20">
-        <div className="gx-container">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Technology Services</p>
-              <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px] xl:text-[42px]">
-                Digital Solutions Built for Leads &amp; Scale
-              </h2>
-            </div>
-            <Button to="/services" variant="outline" size="md">
-              View All 13 Services
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </div>
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURED_SERVICES.map((svc, idx) => (
-              <Reveal key={svc.slug} delay={idx * 45}>
-                <Link
-                  to={`/services/${svc.slug}`}
-                  className="group flex h-full flex-col rounded-xl border border-border-subtle bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-brand-blue/40 hover:shadow-[var(--shadow-card-hover)]"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-surface-muted text-brand-blue transition-colors group-hover:bg-navy group-hover:text-cyan">
-                      <DynamicIcon name={svc.icon} className="h-5 w-5" />
-                    </span>
-                    <span className="rounded-full bg-surface-light px-3 py-1 text-xs font-semibold text-body-muted">
-                      {svc.category}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 text-[20px] font-bold text-navy group-hover:text-brand-blue sm:text-[22px]">{svc.title}</h3>
-                  <p className="mt-2 flex-1 text-[15.5px] leading-relaxed text-body-muted sm:text-[16px]">{svc.shortDesc}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-[15px] font-semibold text-brand-blue">
-                    Explore Service
-                    <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. EDUCATION & TRAINING + 6. CAMPUS TO CORPORATE INTRO */}
-      <section className="gx-hero-surface relative overflow-hidden py-16 text-white sm:py-20">
-        <div className="gx-grid-dots pointer-events-none absolute inset-0 opacity-20" aria-hidden="true" />
-        <div className="gx-container relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <Reveal className="lg:col-span-6">
-            <p className="text-sm font-bold tracking-[0.14em] text-cyan uppercase">
-              Flagship Education &amp; Training Initiative
-            </p>
-            <h2 className="mt-2.5 text-[28px] leading-tight font-extrabold tracking-tight text-white sm:text-[34px] lg:text-[40px] xl:text-[44px]">
-              Campus to <span className="text-cyan">Corporate</span> (C2C)
-            </h2>
-            <p className="mt-4 text-[15.5px] leading-relaxed text-slate-200 sm:text-[17px]">
-              Bridging education, skills, and industry through 15 structured training programs across Career &amp;
-              Employability, Corporate Upskilling, Digital &amp; AI Skills, Entrepreneurship, and Community Empowerment.
-            </p>
-            <div className="mt-6 grid grid-cols-3 gap-3">
-              {[
-                ['15', 'Training Programs'],
-                ['5', 'Focused Tracks'],
-                ['3 Modes', 'Offline · Online · Hybrid'],
-              ].map(([big, sub]) => (
-                <div key={sub} className="rounded-xl border border-white/15 bg-white/5 p-3.5">
-                  <p className="font-heading text-xl font-extrabold text-cyan sm:text-2xl">{big}</p>
-                  <p className="mt-0.5 text-xs text-slate-300 sm:text-[13px]">{sub}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-7 flex flex-wrap gap-3.5">
-              <Button to="/campus-to-corporate" variant="cyan" size="lg">
-                Explore Campus to Corporate
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-              <Button to="/schools" variant="outlineLight" size="lg">
-                Schools Curriculum (Pre-KG–12)
-              </Button>
-            </div>
-          </Reveal>
-          <Reveal delay={80} className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-white/15 shadow-2xl">
-              <img
-                src={assetUrl('/images/photos/c2c-hero-mentor.jpg')}
-                alt="Corporate mentor guiding college students during a Campus to Corporate session"
-                className="aspect-[4/3] w-full object-cover"
-                loading="lazy"
-              />
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 7. SKILL HUB & 8. INNOVATION LAB */}
-      <section className="bg-surface-light py-16 sm:py-20">
-        <div className="gx-container grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {/* Skill Hub */}
-          <Reveal className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-white p-7 shadow-[var(--shadow-card)] sm:p-9">
-            <div>
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-orange-50 text-orange-cta">
-                <BookOpen className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <p className="mt-4 text-sm font-bold tracking-[0.14em] text-orange-cta uppercase">Grexotix Skill Hub</p>
-              <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[36px]">
-                45 Industry-Ready Courses
-              </h2>
-              <p className="mt-3 text-[15.5px] leading-relaxed text-body-muted sm:text-[17px]">
-                Hands-on mentoring with real-life projects spanning web development, Python, AI &amp; automation,
-                cybersecurity, digital marketing, communicative English, design thinking, and management.
-              </p>
-              <div className="mt-6 grid grid-cols-3 gap-3 text-center">
-                {[
-                  ['15', 'Technical'],
-                  ['15', 'Non-Technical'],
-                  ['15', 'Management'],
-                ].map(([n, label]) => (
-                  <div key={label} className="rounded-lg border border-border-subtle bg-surface-light py-3.5">
-                    <p className="font-heading text-xl font-extrabold text-navy sm:text-2xl">{n}</p>
-                    <p className="text-xs font-medium text-body-muted sm:text-sm">{label}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button to="/skill-hub" variant="primary" size="md">
-                Browse Skill Hub
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-              <Button to="/internship" variant="outline" size="md">
-                Internship Tracks
-              </Button>
-            </div>
-          </Reveal>
-
-          {/* Innovation Lab */}
-          <Reveal delay={80} className="flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[var(--shadow-card)]">
+          <Reveal delay={60} className="lg:col-span-6">
             <img
-              src={assetUrl('/images/photos/innovation-lab.jpg')}
-              alt="Students and researchers prototyping in the Grexotix Innovation Lab"
-              className="aspect-[16/8.5] w-full object-cover"
+              src={assetUrl('/images/photos/hero-corporate.jpg')}
+              alt="Grexotix engineering and consulting team reviewing software architecture"
+              className="aspect-[16/10] w-full rounded-2xl border border-white/15 object-cover"
               loading="lazy"
             />
-            <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
-              <div>
-                <p className="inline-flex items-center gap-1.5 text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">
-                  <FlaskConical className="h-4 w-4" aria-hidden="true" />
-                  Grexotix Innovation Lab
-                </p>
-                <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px]">
-                  Education &amp; Technology R&amp;D
-                </h2>
-                <p className="mt-2.5 text-[15.5px] leading-relaxed text-body-muted sm:text-[17px]">
-                  6 Education Research tracks redefining Pre-KG–12 learning plus 15 Technology Research domains covering
-                  AI, SaaS, RPA automation, IoT, robotics, data science, cybersecurity, and AR/VR.
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Button to="/innovation-lab" variant="navy" size="md">
-                  Explore Innovation Lab
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Button>
-                <Button to="/technology-research" variant="outline" size="md">
-                  Tech Research
-                </Button>
-              </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 5. EDUCATION & TRAINING */}
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <div className="gx-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="order-2 lg:order-1 lg:col-span-6">
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Education &amp; Training</p>
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
+              Holistic Skill Development From Pre-KG to Corporate Teams
+            </h2>
+            <p className="mt-3.5 text-[15.5px] leading-relaxed text-body-muted sm:text-[17px]">
+              Grexotix equips schools, colleges, educators, and working teams with structured programs blending academics,
+              coding, AI literacy, emotional intelligence, communication, and leadership.
+            </p>
+            <div className="mt-5 space-y-2.5 border-l-2 border-cyan pl-4 text-[15.5px] text-navy">
+              <p><strong>Schools (Pre-KG to Grade 12):</strong> Grade-wise STEM, coding, life skills &amp; leadership.</p>
+              <p><strong>Faculty Empowerment (FDP):</strong> Digital classroom tools, NEP alignment &amp; pedagogy.</p>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button to="/schools" variant="navy">
+                Schools Curriculum
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+              <Button to="/education" variant="outline">
+                Education Overview
+              </Button>
+            </div>
+          </Reveal>
+          <Reveal delay={60} className="order-1 lg:order-2 lg:col-span-6">
+            <img
+              src={assetUrl('/images/photos/schools-holistic.jpg')}
+              alt="Educator guiding young school students in a modern classroom"
+              className="aspect-[16/10] w-full rounded-2xl border border-border-subtle object-cover"
+              loading="lazy"
+            />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 6. CAMPUS TO CORPORATE */}
+      <section className="border-y border-border-subtle bg-surface-light py-12 sm:py-14 lg:py-16">
+        <div className="gx-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="lg:col-span-5">
+            <img
+              src={assetUrl('/images/photos/c2c-hero-mentor.jpg')}
+              alt="Trainer mentoring college students during a Campus to Corporate workshop"
+              className="aspect-[4/3] w-full rounded-2xl border border-border-subtle object-cover"
+              loading="lazy"
+            />
+          </Reveal>
+          <Reveal delay={60} className="lg:col-span-7">
+            <p className="text-sm font-bold tracking-[0.14em] text-orange-cta uppercase">Flagship Program</p>
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
+              Campus to Corporate (C2C)
+            </h2>
+            <p className="mt-3 text-[15.5px] leading-relaxed text-body sm:text-[17px]">
+              15 practical, industry-oriented training programs organized across five focused tracks — available
+              on-campus, online, or hybrid for colleges, corporates, schools, and communities.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {C2C_CATEGORIES.map((cat) => (
+                <span
+                  key={cat.id}
+                  className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold ${cat.badgeClass}`}
+                >
+                  {cat.title}
+                </span>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button to="/campus-to-corporate" variant="primary" size="lg">
+                Explore All 15 Programs
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+              <Button to="/campus-to-corporate#proposal-form" variant="outline" size="lg">
+                Request Proposal
+              </Button>
             </div>
           </Reveal>
         </div>
+      </section>
 
-        {/* Schools Highlight Strip */}
-        <div className="gx-container mt-6">
-          <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-border-subtle bg-navy px-6 py-6 text-white sm:flex-row sm:items-center sm:px-8">
-            <div className="flex items-start gap-3.5 sm:items-center">
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-cyan/15 text-cyan">
-                <GraduationCap className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="font-heading text-lg font-bold sm:text-xl">Grexotix School Revolution Curriculum</p>
-                <p className="text-sm text-slate-300 sm:text-[15.5px]">
-                  Holistic learning from Pre-KG to Grade 12 blending academics, coding, AI basics, life skills &amp; leadership.
-                </p>
-              </div>
+      {/* 7. INNOVATION LAB */}
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <div className="gx-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="lg:col-span-6">
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Research &amp; Development</p>
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
+              Grexotix Innovation Lab
+            </h2>
+            <p className="mt-3 text-[15.5px] leading-relaxed text-body-muted sm:text-[17px]">
+              Where evidence-based pedagogy meets applied emerging technology research.
+            </p>
+            <div className="mt-5 divide-y divide-border-subtle border-y border-border-subtle">
+              <Link to="/education-research" className="group flex items-center justify-between py-4">
+                <div>
+                  <h3 className="text-[19px] font-bold text-navy group-hover:text-brand-blue">Education Research (6 Tracks)</h3>
+                  <p className="text-[15px] text-body-muted">Curriculum design, experiential pedagogy, assessment &amp; global benchmarks.</p>
+                </div>
+                <ChevronRight className="h-5 w-5 shrink-0 text-slate-400 group-hover:text-brand-blue" aria-hidden="true" />
+              </Link>
+              <Link to="/technology-research" className="group flex items-center justify-between py-4">
+                <div>
+                  <h3 className="text-[19px] font-bold text-navy group-hover:text-brand-blue">Technology Research (15 Domains)</h3>
+                  <p className="text-[15px] text-body-muted">AI, SaaS, RPA automation, IoT, robotics, data science, cybersecurity &amp; AR/VR.</p>
+                </div>
+                <ChevronRight className="h-5 w-5 shrink-0 text-slate-400 group-hover:text-brand-blue" aria-hidden="true" />
+              </Link>
             </div>
-            <Button to="/schools" variant="cyan" size="md">
-              Explore Schools
+          </Reveal>
+          <Reveal delay={60} className="lg:col-span-6">
+            <img
+              src={assetUrl('/images/photos/innovation-lab.jpg')}
+              alt="Students and researchers prototyping in Grexotix Innovation Lab"
+              className="aspect-[16/10] w-full rounded-2xl border border-border-subtle object-cover"
+              loading="lazy"
+            />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 8. OUR PRODUCTS (Coming Soon Banner — NO invented products) */}
+      <section className="gx-cta-gradient py-10 text-white sm:py-12">
+        <div className="gx-container flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold tracking-[0.16em] text-cyan uppercase">Our Products · Coming Soon</p>
+            <h2 className="mt-1.5 text-[24px] font-extrabold sm:text-[30px]">
+              Innovative Digital Products Under Development
+            </h2>
+            <p className="mt-2 text-[15.5px] text-slate-200 sm:text-[17px]">
+              We are building digital solutions to simplify business operations, improve productivity and create better
+              digital experiences.
+            </p>
+          </div>
+          <Button to="/our-products" variant="cyan" size="lg">
+            View Our Products
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </div>
+      </section>
+
+      {/* 9. SKILL HUB */}
+      <section className="bg-surface-light py-12 sm:py-14">
+        <div className="gx-container flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-sm font-bold tracking-[0.14em] text-orange-cta uppercase">Grexotix Skill Hub</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
+              45 Industry-Ready Courses
+            </h2>
+            <p className="mt-2.5 text-[15.5px] text-body-muted sm:text-[17px]">
+              Practical mentoring in Python, Web Apps, Digital Marketing, AI, Communicative English, Design Thinking,
+              Agile, and Leadership.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-6">
+            {[
+              ['15', 'Technical'],
+              ['15', 'Non-Technical'],
+              ['15', 'Management'],
+            ].map(([n, label]) => (
+              <div key={label} className="text-left">
+                <p className="font-heading text-3xl font-extrabold text-navy">{n}</p>
+                <p className="text-sm font-semibold text-body-muted">{label}</p>
+              </div>
+            ))}
+            <Button to="/skill-hub" variant="primary" size="lg">
+              Browse Courses
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
         </div>
       </section>
 
-      {/* 9. OUR IMPACT (VERIFIED STATS ONLY) */}
-      <section className="border-y border-border-subtle bg-white py-16 sm:py-18">
+      {/* 10. WHY CHOOSE GREXOTIX — Clean Numbered Editorial Rows */}
+      <section className="border-t border-border-subtle bg-white py-12 sm:py-14 lg:py-16">
         <div className="gx-container">
-          <div className="text-center">
-            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Verified Achievements</p>
-            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px] xl:text-[42px]">
-              Our Impact
+          <div className="max-w-2xl">
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Why Choose Grexotix</p>
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
+              Practical Execution Over Promises
             </h2>
           </div>
-          <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-            {SITE.stats.map((stat, idx) => (
-              <Reveal
-                key={stat.label}
-                delay={idx * 50}
-                className="rounded-xl border border-border-subtle bg-surface-light p-6 text-center"
-              >
-                <p className="font-heading text-3xl font-extrabold text-navy sm:text-4xl lg:text-[42px]">{stat.value}</p>
-                <p className="mt-1.5 text-[16px] font-bold text-brand-blue sm:text-[17px]">{stat.label}</p>
-                <p className="mt-1 text-sm leading-snug text-body-muted">{stat.detail}</p>
-              </Reveal>
+
+          <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-6 border-t border-border-subtle pt-8 md:grid-cols-2">
+            {WHY_CHOOSE.map((w) => (
+              <div key={w.num} className="flex items-start gap-4 border-b border-slate-100 pb-6">
+                <span className="font-heading text-2xl font-extrabold text-cyan-dark sm:text-3xl">{w.num}</span>
+                <div>
+                  <h3 className="text-[20px] font-bold text-navy sm:text-[22px]">{w.title}</h3>
+                  <p className="mt-1.5 text-[15.5px] leading-relaxed text-body-muted sm:text-[16.5px]">{w.desc}</p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 10. BRANDS THAT TRUST US */}
-      <section className="bg-surface-light py-16 sm:py-20">
+      {/* 11. OUR NETWORK */}
+      <section className="border-t border-border-subtle bg-surface-light py-12 sm:py-14 lg:py-16">
         <div className="gx-container">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Trusted Collaborations</p>
-            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px] xl:text-[42px]">
-              Brands That Trust Us
-            </h2>
-            <p className="mt-2.5 text-[15.5px] text-body-muted sm:text-[17px]">
-              Businesses, educational institutes, foundations, and hospitality brands partnering with Grexotix.
-            </p>
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Our Network</p>
+              <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
+                Brands &amp; Associate Partners
+              </h2>
+            </div>
+            <Button to="/our-network" variant="outline" size="md">
+              View Full Network
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
           </div>
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-            {CLIENTS.slice(0, 18).map((client) => (
+
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
+            {CLIENTS.slice(0, 12).map((client) => (
               <div
                 key={client.name}
                 title={client.name}
-                className="flex h-22 items-center justify-center rounded-xl border border-border-subtle bg-white p-3.5 transition-all hover:border-cyan/60 hover:shadow-sm"
+                className="flex h-20 items-center justify-center rounded-xl border border-border-subtle bg-white p-3"
               >
                 <img
                   src={client.logo}
                   alt={client.name}
-                  className="max-h-14 max-w-full object-contain opacity-90 transition-opacity hover:opacity-100"
+                  className="max-h-12 max-w-full object-contain"
                   loading="lazy"
                 />
               </div>
             ))}
           </div>
-          <div className="mt-8 text-center">
-            <Button to="/our-network" variant="outline" size="md">
-              View All {CLIENTS.length} Clients &amp; Associate Partners
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border-subtle pt-5 text-sm">
+            <span className="font-bold text-navy uppercase tracking-wider text-xs">Associate Partners:</span>
+            {ASSOCIATE_PARTNERS.map((p) => (
+              <a
+                key={p.name}
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-body-muted transition-colors hover:text-brand-blue"
+              >
+                {p.name}
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 11. GENUINE TESTIMONIALS */}
-      <section className="bg-white py-16 sm:py-20">
+      {/* 12. VERIFIED CLIENT TESTIMONIALS */}
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
         <div className="gx-container">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Client &amp; Learner Voices</p>
-              <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px] xl:text-[42px]">
+              <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Verified Reviews</p>
+              <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
                 Trusted by People
               </h2>
             </div>
-            <div className="inline-flex items-center gap-3 rounded-xl border border-border-subtle bg-surface-light px-4 py-3">
+            <div className="inline-flex items-center gap-3 rounded-xl border border-border-subtle bg-surface-light px-4 py-2.5">
               <div className="flex items-center gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-4 w-4 fill-amber-400" aria-hidden="true" />
@@ -468,11 +490,11 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
             {visibleTestimonials.map((item) => (
               <figure
                 key={item.name}
-                className="flex h-full flex-col rounded-xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)]"
+                className="flex h-full flex-col rounded-xl border border-border-subtle bg-surface-light/60 p-6"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-0.5 text-amber-400" aria-label="5 stars">
@@ -482,84 +504,21 @@ export default function HomePage() {
                   </div>
                   <span className="text-xs font-medium text-body-muted">{item.source}</span>
                 </div>
-                <blockquote className="mt-4 flex-1 text-[15.5px] leading-relaxed text-body sm:text-[16px]">
+                <blockquote className="mt-4 flex-1 text-[15.5px] leading-relaxed text-body">
                   “{item.quote}”
                 </blockquote>
-                <figcaption className="mt-5 flex items-center gap-3 border-t border-slate-100 pt-4">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-bold text-cyan">
-                    {item.name
-                      .split(' ')
-                      .slice(0, 2)
-                      .map((w) => w[0])
-                      .join('')}
-                  </span>
-                  <div>
-                    <p className="text-[15.5px] font-bold text-navy">{item.name}</p>
-                    <p className="text-xs text-body-muted">{item.role}</p>
-                  </div>
+                <figcaption className="mt-4 border-t border-border-subtle pt-3.5">
+                  <p className="text-[16px] font-bold text-navy">{item.name}</p>
+                  <p className="text-xs text-body-muted">{item.role}</p>
                 </figcaption>
               </figure>
             ))}
           </div>
 
-          <div className="mt-8 text-center">
+          <div className="mt-7 text-center">
             <Button variant="outline" size="md" onClick={() => setShowAllReviews((prev) => !prev)}>
-              {showAllReviews ? 'Show Fewer Reviews' : `Read All ${TESTIMONIALS.length} Featured Reviews`}
+              {showAllReviews ? 'Show Fewer Reviews' : `Read All ${TESTIMONIALS.length} Verified Reviews`}
             </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* 12. LATEST INSIGHTS */}
-      <section className="border-t border-border-subtle bg-surface-light py-16 sm:py-20">
-        <div className="gx-container">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Insights &amp; Articles</p>
-              <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px] xl:text-[42px]">
-                Latest from Our Blog
-              </h2>
-            </div>
-            <Button to="/blog" variant="outline" size="md">
-              View All Articles
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </div>
-
-          <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {BLOG_POSTS.map((post) => (
-              <Link
-                key={post.slug}
-                to={`/blog/${post.slug}`}
-                className="group flex flex-col overflow-hidden rounded-xl border border-border-subtle bg-white shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
-              >
-                <div className="overflow-hidden">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-103"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center gap-3 text-xs text-body-muted">
-                    <span className="rounded bg-cyan/15 px-2.5 py-0.5 font-semibold text-navy">{post.category}</span>
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                      {post.date}
-                    </span>
-                  </div>
-                  <h3 className="mt-3 text-[20px] font-bold leading-snug text-navy group-hover:text-brand-blue">
-                    {post.title}
-                  </h3>
-                  <p className="mt-2.5 flex-1 text-[15.5px] leading-relaxed text-body-muted">{post.excerpt}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-[15px] font-semibold text-brand-blue">
-                    Read Article
-                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
@@ -567,12 +526,12 @@ export default function HomePage() {
       {/* 13. FINAL ENQUIRY CTA */}
       <CtaBanner
         eyebrow="Start a Conversation"
-        title="Ready to Build, Upskill, or Scale With Grexotix?"
-        description="Whether you need a high-converting digital platform, a Campus to Corporate training partner, or strategic consulting, our team is ready to prepare a tailored proposal."
-        primaryLabel="Get a Quote"
-        primaryTo="/get-a-quote"
-        secondaryLabel="Contact Our Team"
-        secondaryTo="/contact-us"
+        title="Ready to Build, Market, or Upskill With Grexotix?"
+        description="Connect with our team for Web & App Development, Digital Marketing, AI Automation, Consulting, or Campus to Corporate training."
+        primaryLabel="Contact Grexotix"
+        primaryTo="/contact-us"
+        secondaryLabel="Explore Our Services"
+        secondaryTo="/services"
       />
     </>
   );

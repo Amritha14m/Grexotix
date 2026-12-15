@@ -5,17 +5,17 @@ import { api, createIdempotencyKey } from '../services/api';
 import Button from './ui/Button';
 
 const INPUT_CLASS =
-  'w-full rounded-lg border border-border-subtle bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 transition-colors focus:border-cyan-dark focus:ring-2 focus:ring-cyan/20 focus:outline-none';
-const LABEL_CLASS = 'mb-1.5 block text-xs font-semibold tracking-wide text-navy uppercase';
+  'w-full rounded-lg border border-border-subtle bg-white px-3.5 py-2.5 text-[15px] text-navy placeholder:text-slate-400 transition-colors focus:border-cyan-dark focus:ring-2 focus:ring-cyan/20 focus:outline-none';
+const LABEL_CLASS = 'mb-1.5 block text-[13px] font-semibold tracking-wide text-navy uppercase';
 
 export default function EnquiryForm({
-  mode = 'contact',
+  compact = false,
   defaultEnquiryType = 'General Enquiry',
   defaultService = '',
   defaultMessage = '',
   sourcePage = '/contact-us',
   title = 'Send Us an Enquiry',
-  subtitle = 'Share your requirements and our team will respond with a tailored plan.',
+  subtitle = 'Share your requirements and our team will respond promptly.',
 }) {
   const startedAtRef = useRef(Date.now());
   const idempotencyRef = useRef(createIdempotencyKey());
@@ -26,9 +26,7 @@ export default function EnquiryForm({
     phone: '',
     country: 'India',
     enquiryType: defaultEnquiryType,
-    interestedService: defaultService || (mode === 'quote' ? 'Web Development' : ''),
-    budgetRange: '',
-    timeline: '',
+    interestedService: defaultService,
     message: defaultMessage,
     website: '',
   });
@@ -47,7 +45,6 @@ export default function EnquiryForm({
     if (form.fullName.trim().length < 2) errs.fullName = 'Please enter your full name.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errs.email = 'Please enter a valid email address.';
     if (!/^[+]?[\d\s\-().]{7,25}$/.test(form.phone.trim())) errs.phone = 'Please enter a valid phone number.';
-    if (mode === 'quote' && !form.interestedService.trim()) errs.interestedService = 'Please select a service.';
     if (form.message.trim().length < 10) errs.message = 'Please enter at least 10 characters describing your requirement.';
     return errs;
   };
@@ -67,15 +64,14 @@ export default function EnquiryForm({
     setFieldErrors({});
 
     try {
-      const payload = {
-        ...form,
-        sourcePage,
-        formStartedAt: startedAtRef.current,
-      };
-      const res =
-        mode === 'quote'
-          ? await api.submitQuote(payload, idempotencyRef.current)
-          : await api.submitContact(payload, idempotencyRef.current);
+      const res = await api.submitContact(
+        {
+          ...form,
+          sourcePage,
+          formStartedAt: startedAtRef.current,
+        },
+        idempotencyRef.current,
+      );
 
       setState({
         status: 'success',
@@ -89,9 +85,7 @@ export default function EnquiryForm({
         phone: '',
         country: 'India',
         enquiryType: defaultEnquiryType,
-        interestedService: defaultService || (mode === 'quote' ? 'Web Development' : ''),
-        budgetRange: '',
-        timeline: '',
+        interestedService: defaultService,
         message: '',
         website: '',
       });
@@ -109,21 +103,21 @@ export default function EnquiryForm({
   };
 
   return (
-    <div className="rounded-xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
-      <div className="mb-6">
-        <h2 className="text-xl font-bold text-navy sm:text-2xl">{title}</h2>
-        <p className="mt-1.5 text-sm text-body-muted">{subtitle}</p>
+    <div className="rounded-xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)] sm:p-7">
+      <div className="mb-5">
+        <h2 className="text-[22px] font-extrabold text-navy sm:text-[26px]">{title}</h2>
+        <p className="mt-1.5 text-[15.5px] text-body-muted">{subtitle}</p>
       </div>
 
       {state.status === 'success' && (
-        <div role="status" className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
+        <div role="status" className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
             <div>
               <p className="font-semibold">Enquiry Submitted Successfully</p>
-              <p className="mt-1 text-sm">{state.message}</p>
+              <p className="mt-1 text-[15px]">{state.message}</p>
               {state.referenceCode && (
-                <p className="mt-2 inline-block rounded bg-white px-2.5 py-1 font-mono text-xs font-semibold text-emerald-800 border border-emerald-200">
+                <p className="mt-2 inline-block rounded border border-emerald-200 bg-white px-2.5 py-1 font-mono text-xs font-semibold text-emerald-800">
                   Ref: {state.referenceCode}
                 </p>
               )}
@@ -133,14 +127,13 @@ export default function EnquiryForm({
       )}
 
       {state.status === 'error' && state.message && (
-        <div role="alert" className="mb-6 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-3.5 text-sm text-red-800">
+        <div role="alert" className="mb-5 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-3.5 text-[15px] text-red-800">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
           <span>{state.message}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
-        {/* Honeypot anti-spam field */}
         <input
           type="text"
           name="website"
@@ -154,9 +147,9 @@ export default function EnquiryForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor={`${mode}-fullName`} className={LABEL_CLASS}>Full Name *</label>
+            <label htmlFor="enq-fullName" className={LABEL_CLASS}>Full Name *</label>
             <input
-              id={`${mode}-fullName`}
+              id="enq-fullName"
               type="text"
               required
               value={form.fullName}
@@ -168,9 +161,9 @@ export default function EnquiryForm({
           </div>
 
           <div>
-            <label htmlFor={`${mode}-organization`} className={LABEL_CLASS}>Organisation / Institution</label>
+            <label htmlFor="enq-organization" className={LABEL_CLASS}>Organisation</label>
             <input
-              id={`${mode}-organization`}
+              id="enq-organization"
               type="text"
               value={form.organization}
               onChange={(e) => update('organization', e.target.value)}
@@ -180,9 +173,9 @@ export default function EnquiryForm({
           </div>
 
           <div>
-            <label htmlFor={`${mode}-email`} className={LABEL_CLASS}>Email Address *</label>
+            <label htmlFor="enq-email" className={LABEL_CLASS}>Email Address *</label>
             <input
-              id={`${mode}-email`}
+              id="enq-email"
               type="email"
               required
               value={form.email}
@@ -194,9 +187,9 @@ export default function EnquiryForm({
           </div>
 
           <div>
-            <label htmlFor={`${mode}-phone`} className={LABEL_CLASS}>Phone Number *</label>
+            <label htmlFor="enq-phone" className={LABEL_CLASS}>Phone Number *</label>
             <input
-              id={`${mode}-phone`}
+              id="enq-phone"
               type="tel"
               required
               value={form.phone}
@@ -207,97 +200,57 @@ export default function EnquiryForm({
             {fieldErrors.phone && <p className="mt-1 text-xs text-red-600">{fieldErrors.phone}</p>}
           </div>
 
-          <div>
-            <label htmlFor={`${mode}-country`} className={LABEL_CLASS}>Country *</label>
-            <select
-              id={`${mode}-country`}
-              value={form.country}
-              onChange={(e) => update('country', e.target.value)}
-              className={INPUT_CLASS}
-            >
-              {COUNTRIES.map((c) => (
-                <option key={c} value={c}>{c}</option>
-              ))}
-            </select>
-          </div>
-
-          {mode === 'contact' ? (
-            <div>
-              <label htmlFor="contact-enquiryType" className={LABEL_CLASS}>Enquiry Type *</label>
-              <select
-                id="contact-enquiryType"
-                value={form.enquiryType}
-                onChange={(e) => update('enquiryType', e.target.value)}
-                className={INPUT_CLASS}
-              >
-                {ENQUIRY_TYPES.map((t) => (
-                  <option key={t} value={t}>{t}</option>
-                ))}
-              </select>
-            </div>
-          ) : (
-            <div>
-              <label htmlFor="quote-timeline" className={LABEL_CLASS}>Preferred Timeline</label>
-              <select
-                id="quote-timeline"
-                value={form.timeline}
-                onChange={(e) => update('timeline', e.target.value)}
-                className={INPUT_CLASS}
-              >
-                <option value="">Select timeline (optional)</option>
-                <option value="Immediate (Within 2 weeks)">Immediate (Within 2 weeks)</option>
-                <option value="1–2 Months">1–2 Months</option>
-                <option value="3–6 Months">3–6 Months</option>
-                <option value="Exploring Options">Exploring Options</option>
-              </select>
-            </div>
-          )}
-        </div>
-
-        <div className={mode === 'quote' ? 'grid grid-cols-1 gap-4 sm:grid-cols-2' : ''}>
-          <div>
-            <label htmlFor={`${mode}-interestedService`} className={LABEL_CLASS}>
-              Interested Service {mode === 'quote' ? '*' : ''}
-            </label>
-            <select
-              id={`${mode}-interestedService`}
-              value={form.interestedService}
-              onChange={(e) => update('interestedService', e.target.value)}
-              className={INPUT_CLASS}
-            >
-              <option value="">Select a service or program</option>
-              {INTERESTED_SERVICES.map((svc) => (
-                <option key={svc} value={svc}>{svc}</option>
-              ))}
-            </select>
-            {fieldErrors.interestedService && (
-              <p className="mt-1 text-xs text-red-600">{fieldErrors.interestedService}</p>
-            )}
-          </div>
-
-          {mode === 'quote' && (
-            <div>
-              <label htmlFor="quote-budgetRange" className={LABEL_CLASS}>Estimated Budget (Optional)</label>
-              <select
-                id="quote-budgetRange"
-                value={form.budgetRange}
-                onChange={(e) => update('budgetRange', e.target.value)}
-                className={INPUT_CLASS}
-              >
-                <option value="">Prefer to discuss</option>
-                <option value="Under ₹50,000 / $600">Under ₹50,000 / $600</option>
-                <option value="₹50,000 – ₹1.5L / $600 – $1,800">₹50,000 – ₹1.5L / $600 – $1,800</option>
-                <option value="₹1.5L – ₹5L / $1,800 – $6,000">₹1.5L – ₹5L / $1,800 – $6,000</option>
-                <option value="₹5L+ / $6,000+">₹5L+ / $6,000+</option>
-              </select>
-            </div>
+          {!compact && (
+            <>
+              <div>
+                <label htmlFor="enq-country" className={LABEL_CLASS}>Country *</label>
+                <select
+                  id="enq-country"
+                  value={form.country}
+                  onChange={(e) => update('country', e.target.value)}
+                  className={INPUT_CLASS}
+                >
+                  {COUNTRIES.map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="enq-enquiryType" className={LABEL_CLASS}>Enquiry Type *</label>
+                <select
+                  id="enq-enquiryType"
+                  value={form.enquiryType}
+                  onChange={(e) => update('enquiryType', e.target.value)}
+                  className={INPUT_CLASS}
+                >
+                  {ENQUIRY_TYPES.map((t) => (
+                    <option key={t} value={t}>{t}</option>
+                  ))}
+                </select>
+              </div>
+            </>
           )}
         </div>
 
         <div>
-          <label htmlFor={`${mode}-message`} className={LABEL_CLASS}>Message / Requirements *</label>
+          <label htmlFor="enq-interestedService" className={LABEL_CLASS}>Interested Service</label>
+          <select
+            id="enq-interestedService"
+            value={form.interestedService}
+            onChange={(e) => update('interestedService', e.target.value)}
+            className={INPUT_CLASS}
+          >
+            <option value="">Select a service or program</option>
+            {INTERESTED_SERVICES.map((svc) => (
+              <option key={svc} value={svc}>{svc}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="enq-message" className={LABEL_CLASS}>Message *</label>
           <textarea
-            id={`${mode}-message`}
+            id="enq-message"
             rows={4}
             required
             value={form.message}
@@ -317,7 +270,7 @@ export default function EnquiryForm({
           ) : (
             <>
               <Send className="h-4 w-4" aria-hidden="true" />
-              {mode === 'quote' ? 'Request Free Quote' : 'Submit Enquiry'}
+              Submit Enquiry
             </>
           )}
         </Button>

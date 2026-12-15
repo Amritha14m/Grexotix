@@ -22,7 +22,6 @@ router.get('/health', async (_req, res) => {
 
 // Public enquiry submission routes
 router.post('/enquiries/contact', enquirySubmitLimiter, enquiryController.submitContact);
-router.post('/enquiries/quote', enquirySubmitLimiter, enquiryController.submitQuote);
 router.post('/enquiries/training', enquirySubmitLimiter, enquiryController.submitTraining);
 router.post('/enquiries/event-registration', enquirySubmitLimiter, enquiryController.submitEventRegistration);
 router.post('/enquiries/career', enquirySubmitLimiter, enquiryController.submitCareer);

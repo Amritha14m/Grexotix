@@ -1,69 +1,92 @@
-import { ExternalLink, Globe2, Handshake } from 'lucide-react';
+import { ArrowRight, ExternalLink, Handshake } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/ui/PageHero';
+import Button from '../components/ui/Button';
 import CtaBanner from '../components/CtaBanner';
-import { ASSOCIATE_PARTNERS, CLIENTS, SITE } from '../data/site';
+import { ASSOCIATE_PARTNERS, CLIENTS } from '../data/site';
 
 export default function OurNetworkPage() {
   return (
     <>
       <Seo
-        title="Our Network — Global Collaboration, Clients & Associate Partners"
-        description="Discover Grexotix's global presence across 8+ countries, 23 trusted client brands, and 5 strategic associate partners."
+        title="Our Network — Global Collaboration & Trusted Partners"
+        description="Explore verified client brands and associate technology and media partners collaborating with Grexotix Edutech LLP."
         path="/our-network"
       />
+
       <PageHero
         eyebrow="Our Network"
         title="Global Collaboration &"
         highlight="Trusted Partners"
         description="Serving businesses, institutions, and learners across India and international markets alongside dedicated technology and media partners."
         breadcrumbs={[{ label: 'Our Network' }]}
+        actions={
+          <Button to="/contact-us?type=Partnership" variant="primary" size="lg">
+            Partner With Us
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        }
       />
 
-      {/* Global Reach */}
-      <section className="bg-white py-14 sm:py-18">
-        <div className="gx-container grid grid-cols-1 gap-8 lg:grid-cols-2">
-          <div className="rounded-2xl border border-border-subtle bg-navy p-7 text-white sm:p-8">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-cyan/15 text-cyan">
-              <Globe2 className="h-6 w-6" aria-hidden="true" />
-            </span>
-            <h2 className="mt-4 text-2xl font-extrabold">Global Presence</h2>
-            <p className="mt-2 text-sm text-slate-300">
-              Delivering remote technology, consulting, and digital growth services across international time zones.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {SITE.countriesServed.map((c) => (
-                <span key={c} className="rounded-full border border-cyan/30 bg-white/8 px-3.5 py-1.5 text-xs font-semibold text-cyan">
-                  {c}
-                </span>
-              ))}
+      {/* Verified Associate Partners */}
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <div className="gx-container">
+          <div className="flex flex-col items-start justify-between gap-4 border-b border-border-subtle pb-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-2 text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">
+                <Handshake className="h-4 w-4" aria-hidden="true" />
+                Verified Collaborations
+              </p>
+              <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
+                Our Associate Partners
+              </h2>
+              <p className="mt-2 text-[15.5px] text-body-muted sm:text-[17px]">
+                Dedicated hosting, payment, technology, IT, and digital media organizations partnered with Grexotix.
+              </p>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-border-subtle bg-surface-light p-7 sm:p-8">
-            <h2 className="text-2xl font-extrabold text-navy">Regional Presence Across India</h2>
-            <p className="mt-2 text-sm text-body-muted">
-              On-campus workshops, institutional training, and business services delivered across key hubs.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {SITE.indianRegions.map((city) => (
-                <span key={city} className="rounded-full border border-border-subtle bg-white px-3 py-1 text-xs font-medium text-navy">
-                  {city}
+          <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {ASSOCIATE_PARTNERS.map((partner) => (
+              <a
+                key={partner.name}
+                href={partner.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between rounded-xl border border-border-subtle bg-surface-light p-5 transition-all hover:-translate-y-0.5 hover:border-cyan/70 hover:bg-white hover:shadow-[var(--shadow-card)]"
+              >
+                <div>
+                  <span className="text-xs font-bold tracking-wider text-brand-blue uppercase">
+                    {partner.category}
+                  </span>
+                  <h3 className="mt-2 text-[19px] font-extrabold text-navy group-hover:text-brand-blue">
+                    {partner.name}
+                  </h3>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-body-muted group-hover:text-navy">
+                  {partner.domain}
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </span>
-              ))}
-            </div>
+              </a>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* All 23 Clients */}
-      <section className="border-y border-border-subtle bg-surface-light py-16 sm:py-20">
+      {/* Verified Clients */}
+      <section className="border-t border-border-subtle bg-surface-light py-12 sm:py-14 lg:py-16">
         <div className="gx-container">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">Our Prestigious Clients</h2>
-            <p className="mt-2 text-sm text-body-muted">Brands and organizations that trust Grexotix for digital and training excellence.</p>
+          <div className="max-w-2xl">
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Brands We Work With</p>
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
+              Our Prestigious Clients
+            </h2>
+            <p className="mt-2 text-[15.5px] text-body-muted sm:text-[17px]">
+              Organizations, startups, educational institutes, and hospitality brands that trust Grexotix.
+            </p>
           </div>
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+
+          <div className="mt-7 grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {CLIENTS.map((client) => (
               <div
                 key={client.name}
@@ -77,52 +100,21 @@ export default function OurNetworkPage() {
                     loading="lazy"
                   />
                 </div>
-                <p className="mt-2 text-[11px] font-semibold text-body-muted">{client.name}</p>
+                <p className="mt-2 text-xs font-semibold text-body-muted">{client.name}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Associate Partners */}
-      <section className="bg-white py-16 sm:py-20">
-        <div className="gx-container">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-cyan/15 text-navy">
-              <Handshake className="h-6 w-6" aria-hidden="true" />
-            </span>
-            <h2 className="mt-3 text-2xl font-extrabold text-navy sm:text-3xl">Our Associate Partners</h2>
-          </div>
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {ASSOCIATE_PARTNERS.map((partner) => (
-              <a
-                key={partner.name}
-                href={partner.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-xl border border-border-subtle bg-surface-light p-5 transition-all hover:-translate-y-0.5 hover:border-cyan/60 hover:bg-white hover:shadow-sm"
-              >
-                <div>
-                  <span className="text-[11px] font-semibold tracking-wider text-brand-blue uppercase">
-                    {partner.category}
-                  </span>
-                  <h3 className="mt-2 text-base font-extrabold text-navy group-hover:text-brand-blue">{partner.name}</h3>
-                </div>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-body-muted group-hover:text-navy">
-                  {partner.domain}
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <CtaBanner
+        eyebrow="Collaborate With Us"
         title="Interested in Partnering With Grexotix?"
-        description="We collaborate with technology firms, hosting partners, colleges, CSR foundations, and media agencies."
-        primaryLabel="Become a Partner"
+        description="We welcome collaborations with technology firms, academic institutions, training academies, and digital media teams."
+        primaryLabel="Start a Partnership Enquiry"
         primaryTo="/contact-us?type=Partnership"
+        secondaryLabel="Explore Our Services"
+        secondaryTo="/services"
       />
     </>
   );

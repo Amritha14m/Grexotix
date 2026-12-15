@@ -67,7 +67,7 @@ export const FAQ_CATEGORIES = [
       },
       {
         q: 'How can we get started with Grexotix?',
-        a: 'Submit a quick enquiry through our Get a Quote, Campus to Corporate Proposal, or Contact Us form — our team will review your requirements and share a tailored roadmap and proposal.',
+        a: 'Submit a quick enquiry through our Contact Us or Campus to Corporate Proposal form — our team will review your requirements and share a tailored roadmap and proposal.',
       },
     ],
   },

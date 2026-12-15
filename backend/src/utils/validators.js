@@ -30,21 +30,6 @@ const contactEnquirySchema = z.object({
   formStartedAt: formStartedAtField,
 });
 
-const quoteRequestSchema = z.object({
-  fullName: z.string().trim().min(2, 'Please enter your full name').max(150),
-  organization: optionalTrimmed(200),
-  email: z.string().trim().email('Please enter a valid email address').max(180).toLowerCase(),
-  phone: z.string().trim().regex(phoneRegex, 'Please enter a valid phone number'),
-  country: z.string().trim().min(2).max(100).default('India'),
-  interestedService: z.string().trim().min(2, 'Please select a service').max(180),
-  budgetRange: optionalTrimmed(100),
-  timeline: optionalTrimmed(100),
-  message: z.string().trim().min(10, 'Please describe your project requirements').max(3000),
-  sourcePage: sourcePageField,
-  website: honeypotField,
-  formStartedAt: formStartedAtField,
-});
-
 const trainingEnquirySchema = z.object({
   institutionName: z.string().trim().min(2, 'Please enter your institution or organisation name').max(200),
   contactPerson: z.string().trim().min(2, 'Please enter the contact person name').max(150),
@@ -160,7 +145,6 @@ const listEnquiriesQuerySchema = z.object({
 
 module.exports = {
   contactEnquirySchema,
-  quoteRequestSchema,
   trainingEnquirySchema,
   eventRegistrationSchema,
   careerApplicationSchema,

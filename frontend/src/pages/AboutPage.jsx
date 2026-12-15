@@ -39,13 +39,13 @@ export default function AboutPage() {
         breadcrumbs={[{ label: 'About Us' }]}
         actions={
           <>
-            <Button to="/get-a-quote" variant="primary" size="lg">Get a Quote</Button>
+            <Button to="/contact-us" variant="primary" size="lg">Contact Us</Button>
             <Button to="/services" variant="outlineLight" size="lg">Explore Services</Button>
           </>
         }
       />
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-white py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-6">
             <img
@@ -55,14 +55,14 @@ export default function AboutPage() {
             />
           </Reveal>
           <Reveal delay={70} className="lg:col-span-6">
-            <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">Who We Are</h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-body">
+            <h2 className="text-[26px] leading-tight font-extrabold text-navy sm:text-[34px]">Who We Are</h2>
+            <p className="mt-4 text-[16px] leading-relaxed text-body">
               Founded in {SITE.foundedYear} in Udhagamandalam (Ooty), The Nilgiris, <strong>{SITE.legalName}</strong>{' '}
               was built on one powerful idea: to empower people and organizations through technology and training. Our
               team brings over <strong>{SITE.combinedExperienceYears} years</strong> of combined expertise in website
               design, software development, digital marketing, training, and consulting.
             </p>
-            <p className="mt-3 text-[15px] leading-relaxed text-body-muted">
+            <p className="mt-3 text-[16px] leading-relaxed text-body-muted">
               From humble beginnings to becoming a recognized Edutech LLP, Grexotix serves businesses, colleges,
               schools, and professionals across India and 8+ countries — including the UK, USA, New Zealand, Australia,
               Rwanda, Sri Lanka, Oman, and Dubai.
@@ -74,14 +74,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-border-subtle bg-surface-light py-16 sm:py-20">
+      <section className="border-y border-border-subtle bg-surface-light py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="rounded-2xl border border-border-subtle bg-white p-7 shadow-[var(--shadow-card)] sm:p-8">
             <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-cyan">
               <Target className="h-5 w-5" aria-hidden="true" />
             </span>
             <h2 className="mt-4 text-2xl font-extrabold text-navy">Our Mission</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-body-muted">
+            <p className="mt-3 text-[16px] leading-relaxed text-body-muted">
               To empower education, businesses, and individuals through the seamless fusion of technology, training, and
               strategic consulting — transforming learning into an innovative, practical, and future-focused experience
               that prepares learners and organizations to lead in a digital-first world.
@@ -92,7 +92,7 @@ export default function AboutPage() {
               <Eye className="h-5 w-5" aria-hidden="true" />
             </span>
             <h2 className="mt-4 text-2xl font-extrabold text-navy">Our Vision</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-body-muted">
+            <p className="mt-3 text-[16px] leading-relaxed text-body-muted">
               To build a globally recognized ecosystem of innovation where education, technology, and consultation
               converge to shape a smarter, more sustainable future.
             </p>
@@ -113,10 +113,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-white py-12 sm:py-14">
         <div className="gx-container">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">What We Do</h2>
+            <h2 className="text-[26px] leading-tight font-extrabold text-navy sm:text-[34px]">What We Do</h2>
             <p className="mt-2.5 text-[15px] text-body-muted">More than a service provider — your long-term partners in progress.</p>
           </div>
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -130,10 +130,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-border-subtle bg-surface-light py-16 sm:py-20">
+      <section className="border-t border-border-subtle bg-surface-light py-12 sm:py-14">
         <div className="gx-container">
           <div className="text-center">
-            <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">Why Choose Grexotix?</h2>
+            <h2 className="text-[26px] leading-tight font-extrabold text-navy sm:text-[34px]">Why Choose Grexotix?</h2>
           </div>
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_CHOOSE.map((w) => (

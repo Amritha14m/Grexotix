@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Bot,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   FileText,
   MessageSquare,
@@ -95,6 +96,7 @@ export default function CampusToCorporatePage() {
   const [searchParams] = useSearchParams();
   const initialProgram = searchParams.get('program') || 'Employability Skills Development Program';
   const [activeProgram, setActiveProgram] = useState(null);
+  const [expandedSlug, setExpandedSlug] = useState('');
 
   const programsByCategory = useMemo(() => {
     const map = {};
@@ -126,24 +128,23 @@ export default function CampusToCorporatePage() {
 
       {/* SECTION A – HERO */}
       <section className="gx-hero-surface relative overflow-hidden text-white">
-        <div className="gx-grid-dots pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
-        <div className="gx-container relative grid grid-cols-1 items-center gap-10 py-14 sm:py-18 lg:grid-cols-12 lg:gap-12 lg:py-22">
+        <div className="gx-container relative grid grid-cols-1 items-center gap-8 py-12 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:py-16">
           <div className="lg:col-span-6">
-            <p className="mb-4 inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-cyan uppercase">
+            <p className="mb-3 inline-flex items-center gap-2 text-[13px] font-bold tracking-[0.16em] text-cyan uppercase">
               <span className="h-0.5 w-7 bg-cyan" aria-hidden="true" />
               Grexotix | Training &amp; Development
             </p>
-            <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[54px]">
+            <h1 className="text-[36px] leading-[1.08] font-extrabold tracking-tight text-white sm:text-[46px] lg:text-[56px]">
               CAMPUS TO <span className="text-cyan">CORPORATE</span>
             </h1>
-            <p className="mt-3 font-heading text-lg font-bold text-slate-100 sm:text-xl">
+            <p className="mt-3 font-heading text-lg font-bold text-slate-100 sm:text-2xl">
               Bridging Education, Skills &amp; Industry
             </p>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200 sm:text-[17px]">
+            <p className="mt-3.5 max-w-xl text-[15.5px] leading-relaxed text-slate-200 sm:text-[17.5px]">
               Building confident graduates, capable professionals and future-ready organisations through practical,
               industry-oriented learning.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <Button href="#programs" variant="cyan" size="lg">
                 Explore Programs
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -152,70 +153,59 @@ export default function CampusToCorporatePage() {
                 Partner With Us
               </Button>
             </div>
-            <div className="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-white/15 pt-6 text-left">
+            <div className="mt-6 grid max-w-md grid-cols-3 gap-4 border-t border-white/15 pt-5 text-left">
               <div>
                 <p className="font-heading text-2xl font-extrabold text-cyan">15</p>
-                <p className="text-xs text-slate-300">Structured Programs</p>
+                <p className="text-[13px] text-slate-300">Structured Programs</p>
               </div>
               <div>
                 <p className="font-heading text-2xl font-extrabold text-white">5</p>
-                <p className="text-xs text-slate-300">Program Categories</p>
+                <p className="text-[13px] text-slate-300">Program Categories</p>
               </div>
               <div>
                 <p className="font-heading text-2xl font-extrabold text-white">3</p>
-                <p className="text-xs text-slate-300">Delivery Formats</p>
+                <p className="text-[13px] text-slate-300">Delivery Formats</p>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative">
-              <div className="overflow-hidden rounded-2xl border border-white/15 bg-navy-deep shadow-2xl">
-                <img
-                  src={assetUrl('/images/photos/c2c-hero-mentor.jpg')}
-                  alt="Experienced corporate mentor interacting with college students in a modern learning room"
-                  className="aspect-[4/3] w-full object-cover object-center"
-                  loading="eager"
-                />
-              </div>
-              <div className="mt-4 inline-flex items-center gap-3 rounded-xl border border-white/15 bg-navy-deep/90 px-4 py-3 text-xs backdrop-blur sm:absolute sm:-bottom-5 sm:-left-5 sm:mt-0 sm:bg-white sm:text-navy sm:shadow-xl">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-cyan/20 text-cyan sm:text-cyan-dark">
-                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="font-bold">500+ Learners &amp; Students Trained</p>
-                  <p className="text-slate-300 sm:text-body-muted">Colleges · Corporates · Schools · Communities</p>
-                </div>
-              </div>
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-navy-deep shadow-2xl">
+              <img
+                src={assetUrl('/images/photos/c2c-hero-mentor.jpg')}
+                alt="Experienced corporate mentor interacting with college students in a modern learning room"
+                className="aspect-[4/3] w-full object-cover object-center"
+                loading="eager"
+              />
             </div>
           </div>
         </div>
       </section>
 
       {/* SECTION B – SKILLS FOR EVERY STAGE OF GROWTH */}
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-white py-12 sm:py-14">
         <div className="gx-container">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold tracking-[0.14em] text-brand-blue uppercase">Who We Train</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl lg:text-4xl">
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Who We Serve</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
               Skills for Every Stage of Growth
             </h2>
-            <p className="mt-3 text-[15px] text-body-muted">
+            <p className="mt-2.5 text-[15.5px] text-body-muted sm:text-[17px]">
               Tailored learning journeys engineered for academic institutions, growing teams, educators, and communities.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {C2C_AUDIENCES.map((aud, idx) => (
-              <Reveal key={aud.title} delay={idx * 55}>
-                <div className="flex h-full flex-col rounded-xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-1 hover:border-cyan/60 hover:shadow-[var(--shadow-card-hover)]">
+              <Reveal key={aud.title} delay={idx * 45}>
+                <div className="flex h-full flex-col rounded-xl border border-border-subtle bg-white p-5 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan/60">
                   <span
-                    className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border ${AUDIENCE_STYLES[aud.accent]}`}
+                    className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border ${AUDIENCE_STYLES[aud.accent]}`}
                   >
-                    <DynamicIcon name={aud.icon} className="h-6 w-6" />
+                    <DynamicIcon name={aud.icon} className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-5 text-lg font-bold text-navy">{aud.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-body-muted">{aud.description}</p>
+                  <h3 className="mt-4 text-[19px] font-bold text-navy sm:text-[20px]">{aud.title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-body-muted">{aud.description}</p>
                 </div>
               </Reveal>
             ))}
@@ -223,85 +213,140 @@ export default function CampusToCorporatePage() {
         </div>
       </section>
 
-      {/* SECTION C – ALL 15 PROGRAMS GROUPED INTO 5 COLOR-CODED CATEGORIES */}
-      <section id="programs" className="scroll-mt-20 border-y border-border-subtle bg-surface-light py-16 sm:py-20">
+      {/* SECTION C – ALL 15 PROGRAMS GROUPED INTO 5 COLOR-CODED CATEGORIES WITH EXPANDABLE ACCORDIONS */}
+      <section id="programs" className="scroll-mt-20 border-y border-border-subtle bg-surface-light py-12 sm:py-14 lg:py-16">
         <div className="gx-container">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold tracking-[0.14em] text-brand-blue uppercase">Complete Program Catalog</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl lg:text-4xl">
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Complete Program Catalog</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
               Training Programs That Make a Difference
             </h2>
-            <p className="mt-3 text-[15px] text-body-muted">
-              Explore all 15 Grexotix programs organized into five specialized tracks. Click any program to preview its
-              objectives and modules, or open its dedicated page for the full breakdown.
+            <p className="mt-2.5 text-[15.5px] text-body-muted sm:text-[17px]">
+              Expand any of the 15 programs below to inspect its objective, key modules, and expected learning outcome,
+              or open its dedicated program page.
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {C2C_CATEGORIES.map((cat, idx) => {
+          <div className="mt-9 space-y-5">
+            {C2C_CATEGORIES.map((cat) => {
               const items = programsByCategory[cat.id] || [];
-              const spanFull = idx === C2C_CATEGORIES.length - 1 && C2C_CATEGORIES.length % 2 === 1;
               return (
-                <Reveal
+                <div
                   key={cat.id}
-                  delay={idx * 45}
-                  className={spanFull ? 'lg:col-span-2' : ''}
+                  className="overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[var(--shadow-card)]"
                 >
-                  <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[var(--shadow-card)]">
-                    <div className={`h-1.5 w-full ${cat.topBarClass}`} />
-                    <div className="p-6 sm:p-7">
-                      <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div className="flex items-start gap-3.5">
-                          <span
-                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white"
-                            style={{ backgroundColor: cat.accentHex }}
-                          >
-                            <DynamicIcon name={cat.icon} className="h-5 w-5" />
-                          </span>
-                          <div>
-                            <h3 className="text-lg font-extrabold text-navy sm:text-xl">{cat.title}</h3>
-                            <p className="mt-1 text-sm text-body-muted">{cat.shortDesc}</p>
-                          </div>
-                        </div>
-                        <span className={`rounded-full border px-3 py-1 text-xs font-bold ${cat.badgeClass}`}>
-                          {items.length} {items.length === 1 ? 'Program' : 'Programs'}
+                  <div className={`h-1.5 w-full ${cat.topBarClass}`} />
+                  <div className="p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                      <div className="flex items-start gap-3.5">
+                        <span
+                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white"
+                          style={{ backgroundColor: cat.accentHex }}
+                        >
+                          <DynamicIcon name={cat.icon} className="h-5 w-5" />
                         </span>
+                        <div>
+                          <h3 className="text-[20px] font-extrabold text-navy sm:text-[23px]">{cat.title}</h3>
+                          <p className="mt-0.5 text-[15px] text-body-muted">{cat.shortDesc}</p>
+                        </div>
                       </div>
+                      <span className={`rounded-full border px-3 py-1 text-xs font-bold ${cat.badgeClass}`}>
+                        {items.length} {items.length === 1 ? 'Program' : 'Programs'}
+                      </span>
+                    </div>
 
-                      <div className={`mt-6 grid grid-cols-1 gap-3 ${spanFull ? 'md:grid-cols-3' : 'sm:grid-cols-2'}`}>
-                        {items.map((prog) => (
-                          <div
-                            key={prog.slug}
-                            className="group flex flex-col justify-between rounded-xl border border-border-subtle bg-surface-light/70 p-4 transition-all hover:border-cyan/60 hover:bg-white hover:shadow-sm"
-                          >
-                            <div>
-                              <h4 className="text-[14.5px] font-bold leading-snug text-navy group-hover:text-brand-blue">
-                                <Link to={`/campus-to-corporate/${prog.slug}`}>{prog.name}</Link>
-                              </h4>
-                              <p className="mt-1.5 text-xs leading-relaxed text-body-muted">{prog.shortDesc}</p>
-                            </div>
-                            <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-slate-200/70 pt-3">
+                    <div className="mt-4 divide-y divide-border-subtle">
+                      {items.map((prog) => {
+                        const isOpen = expandedSlug === prog.slug;
+                        return (
+                          <div key={prog.slug} className="py-3">
+                            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                               <button
                                 type="button"
-                                onClick={() => setActiveProgram(prog)}
-                                className="cursor-pointer text-xs font-semibold text-navy underline-offset-2 hover:text-brand-blue hover:underline"
+                                aria-expanded={isOpen}
+                                onClick={() => setExpandedSlug(isOpen ? '' : prog.slug)}
+                                className="group flex flex-1 cursor-pointer items-center justify-between gap-3 text-left"
                               >
-                                Quick View
+                                <div>
+                                  <h4 className="text-[18px] font-bold text-navy group-hover:text-brand-blue sm:text-[19px]">
+                                    {prog.name}
+                                  </h4>
+                                  <p className="mt-0.5 text-[14.5px] text-body-muted">{prog.shortDesc}</p>
+                                </div>
+                                <ChevronDown
+                                  className={`h-5 w-5 shrink-0 text-brand-blue transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                                  aria-hidden="true"
+                                />
                               </button>
-                              <Link
-                                to={`/campus-to-corporate/${prog.slug}`}
-                                className="inline-flex items-center gap-0.5 text-xs font-bold text-brand-blue hover:text-navy"
-                              >
-                                Full Details
-                                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-                              </Link>
+
+                              <div className="flex shrink-0 items-center gap-3 pl-0 sm:pl-4">
+                                <button
+                                  type="button"
+                                  onClick={() => setActiveProgram(prog)}
+                                  className="cursor-pointer text-sm font-semibold text-navy underline-offset-4 hover:text-brand-blue hover:underline"
+                                >
+                                  Quick View
+                                </button>
+                                <Link
+                                  to={`/campus-to-corporate/${prog.slug}`}
+                                  className="inline-flex items-center gap-0.5 text-sm font-bold text-brand-blue hover:text-navy"
+                                >
+                                  Full Page
+                                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                                </Link>
+                              </div>
                             </div>
+
+                            {isOpen && (
+                              <div className="mt-4 rounded-xl border border-border-subtle bg-surface-light p-4 sm:p-5">
+                                <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+                                  <div className="space-y-3 lg:col-span-5">
+                                    <div>
+                                      <p className="text-xs font-bold tracking-wider text-brand-blue uppercase">Objective</p>
+                                      <p className="mt-1 text-[15px] leading-relaxed text-body">{prog.objective}</p>
+                                    </div>
+                                    <div className="rounded-lg border border-cyan/35 bg-cyan/5 p-3.5">
+                                      <p className="text-xs font-bold tracking-wider text-navy uppercase">Expected Outcome</p>
+                                      <p className="mt-1 text-[15px] text-navy">{prog.outcome}</p>
+                                    </div>
+                                    <p className="text-sm text-body-muted">
+                                      <strong className="text-navy">Target Audience:</strong> {prog.targetAudience}
+                                    </p>
+                                  </div>
+
+                                  <div className="lg:col-span-7">
+                                    <p className="text-xs font-bold tracking-wider text-brand-blue uppercase">Key Modules</p>
+                                    <ul className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                                      {prog.keyModules.map((mod) => (
+                                        <li key={mod.title} className="rounded-lg border border-border-subtle bg-white p-3">
+                                          <p className="text-[14.5px] font-bold text-navy">{mod.title}</p>
+                                          <p className="mt-0.5 text-[13.5px] leading-snug text-body-muted">{mod.detail}</p>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                    <div className="mt-4 flex flex-wrap gap-3">
+                                      <Button to={`/campus-to-corporate/${prog.slug}`} variant="navy" size="sm">
+                                        Open Program Details
+                                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                      </Button>
+                                      <Button
+                                        to={`/campus-to-corporate?program=${encodeURIComponent(prog.name)}#proposal-form`}
+                                        variant="primary"
+                                        size="sm"
+                                      >
+                                        Request Proposal
+                                      </Button>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
                           </div>
-                        ))}
-                      </div>
+                        );
+                      })}
                     </div>
                   </div>
-                </Reveal>
+                </div>
               );
             })}
           </div>
@@ -309,8 +354,8 @@ export default function CampusToCorporatePage() {
       </section>
 
       {/* SECTION D – CAMPUS PLACEMENT PREPARATION */}
-      <section className="bg-white py-16 sm:py-20">
-        <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <div className="gx-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-border-subtle shadow-[var(--shadow-card)]">
               <img
@@ -321,16 +366,16 @@ export default function CampusToCorporatePage() {
               />
             </div>
           </Reveal>
-          <Reveal delay={70} className="lg:col-span-6">
-            <p className="text-xs font-bold tracking-[0.14em] text-orange-cta uppercase">Placement Readiness</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl lg:text-4xl">
+          <Reveal delay={60} className="lg:col-span-6">
+            <p className="text-sm font-bold tracking-[0.14em] text-orange-cta uppercase">Placement Readiness</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
               Campus Placement Preparation That Converts Into Offers
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-body-muted">
+            <p className="mt-3 text-[15.5px] leading-relaxed text-body-muted sm:text-[17px]">
               A focused, practical training track built to strengthen student confidence across every stage of campus and
               off-campus recruitment drives.
             </p>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-5 space-y-2.5">
               {PLACEMENT_CHECKLIST.map((item) => (
                 <li
                   key={item.title}
@@ -338,8 +383,8 @@ export default function CampusToCorporatePage() {
                 >
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-dark" aria-hidden="true" />
                   <div>
-                    <p className="text-sm font-bold text-navy">{item.title}</p>
-                    <p className="text-xs text-body-muted">{item.desc}</p>
+                    <p className="text-[15.5px] font-bold text-navy">{item.title}</p>
+                    <p className="text-sm text-body-muted">{item.desc}</p>
                   </div>
                 </li>
               ))}
@@ -349,17 +394,17 @@ export default function CampusToCorporatePage() {
       </section>
 
       {/* SECTION E – FROM CAMPUS LEARNING TO CAREER READINESS */}
-      <section className="border-y border-border-subtle bg-navy py-16 text-white sm:py-20">
+      <section className="bg-navy py-12 text-white sm:py-14 lg:py-16">
         <div className="gx-container">
-          <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">
+          <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold tracking-[0.14em] text-cyan uppercase">Career Readiness Pillars</p>
-              <h2 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl lg:text-4xl">
+              <p className="text-sm font-bold tracking-[0.14em] text-cyan uppercase">Career Readiness Pillars</p>
+              <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[38px]">
                 From Campus Learning to Career Readiness
               </h2>
-              <p className="mt-3 text-[15px] text-slate-300">
-                We move learners beyond textbook theory into practical workplace habits, recruiter-ready profiles, and
-                polished professional communication.
+              <p className="mt-2.5 text-[15.5px] text-slate-300 sm:text-[17px]">
+                Moving learners beyond textbook theory into practical workplace habits, recruiter-ready profiles, and
+                polished communication.
               </p>
             </div>
             <Button href="#proposal-form" variant="primary" size="md">
@@ -368,19 +413,17 @@ export default function CampusToCorporatePage() {
             </Button>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {CAREER_READINESS_PILLARS.map((item, idx) => {
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {CAREER_READINESS_PILLARS.map((item) => {
               const Icon = item.icon;
               return (
-                <Reveal key={item.title} delay={idx * 50}>
-                  <div className="h-full rounded-xl border border-white/15 bg-white/6 p-6 backdrop-blur-xs">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-cyan/15 text-cyan">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-4 text-base font-bold text-white">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.desc}</p>
-                  </div>
-                </Reveal>
+                <div key={item.title} className="rounded-xl border border-white/15 bg-white/5 p-5">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-cyan/15 text-cyan">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-3.5 text-[19px] font-bold text-white">{item.title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-slate-300">{item.desc}</p>
+                </div>
               );
             })}
           </div>
@@ -388,19 +431,18 @@ export default function CampusToCorporatePage() {
       </section>
 
       {/* SECTION F – AI & FUTURE TECHNOLOGY */}
-      <section className="bg-white py-16 sm:py-20">
-        <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
+        <div className="gx-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <Reveal className="order-2 lg:order-1 lg:col-span-6">
-            <p className="text-xs font-bold tracking-[0.14em] text-brand-blue uppercase">AI &amp; Future Technology</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl lg:text-4xl">
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">AI &amp; Future Technology</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
               Preparing Learners for an AI-Driven Workplace
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-body-muted">
+            <p className="mt-3 text-[15.5px] leading-relaxed text-body-muted sm:text-[17px]">
               Every modern profession is evolving alongside artificial intelligence and digital automation. Our practical
-              sessions demystify emerging tools without jargon or heavy coding — empowering students and professionals
-              to work smarter and act responsibly.
+              sessions demystify emerging tools without jargon or heavy coding.
             </p>
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               {AI_PILLARS.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -409,22 +451,22 @@ export default function CampusToCorporatePage() {
                       <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-navy text-cyan">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
-                      <h3 className="text-sm font-bold text-navy">{item.title}</h3>
+                      <h3 className="text-[16px] font-bold text-navy">{item.title}</h3>
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-body-muted">{item.desc}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-body-muted">{item.desc}</p>
                   </div>
                 );
               })}
             </div>
-            <div className="mt-6">
-              <Button to="/campus-to-corporate/ai-awareness-future-technology-program" variant="navy" size="sm">
+            <div className="mt-5">
+              <Button to="/campus-to-corporate/ai-awareness-future-technology-program" variant="navy" size="md">
                 Explore AI Awareness Program
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
           </Reveal>
 
-          <Reveal delay={70} className="order-1 lg:order-2 lg:col-span-6">
+          <Reveal delay={60} className="order-1 lg:order-2 lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-border-subtle shadow-[var(--shadow-card)]">
               <img
                 src={assetUrl('/images/photos/c2c-ai-future.jpg')}
@@ -438,21 +480,18 @@ export default function CampusToCorporatePage() {
       </section>
 
       {/* SECTION G – 5-STEP LEARNING DELIVERY PROCESS */}
-      <section className="border-y border-border-subtle bg-surface-light py-16 sm:py-20">
+      <section className="border-y border-border-subtle bg-surface-light py-12 sm:py-14 lg:py-16">
         <div className="gx-container">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold tracking-[0.14em] text-brand-blue uppercase">Our Methodology</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl lg:text-4xl">
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Training Methodology</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
               Learning That Goes Beyond the Classroom
             </h2>
-            <p className="mt-3 text-[15px] text-body-muted">
-              A disciplined five-step training lifecycle ensuring measurable outcomes for every batch and institution.
-            </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-5">
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-5">
             {C2C_PROCESS_STEPS.map((step, idx) => (
-              <Reveal key={step.number} delay={idx * 55} className="relative">
+              <div key={step.number} className="relative">
                 <div className="flex h-full flex-col rounded-xl border border-border-subtle bg-white p-5 shadow-[var(--shadow-card)]">
                   <div className="flex items-center justify-between">
                     <span className="font-heading text-xs font-extrabold tracking-widest text-cyan-dark">
@@ -462,8 +501,8 @@ export default function CampusToCorporatePage() {
                       <DynamicIcon name={step.icon} className="h-4 w-4" />
                     </span>
                   </div>
-                  <h3 className="mt-4 text-base font-extrabold text-navy">{step.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-body-muted">{step.description}</p>
+                  <h3 className="mt-3.5 text-[19px] font-extrabold text-navy">{step.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-body-muted">{step.description}</p>
                 </div>
                 {idx < C2C_PROCESS_STEPS.length - 1 && (
                   <span
@@ -473,93 +512,91 @@ export default function CampusToCorporatePage() {
                     <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 )}
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* SECTION H – FLEXIBLE TRAINING FORMATS */}
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-white py-12 sm:py-14 lg:py-16">
         <div className="gx-container">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold tracking-[0.14em] text-brand-blue uppercase">Delivery Modes</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl lg:text-4xl">
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Delivery Modes</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
               Flexible Training Formats
             </h2>
-            <p className="mt-3 text-[15px] text-body-muted">
-              Choose the delivery format that fits your academic calendar, team schedule, or distributed locations.
-            </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {C2C_FORMATS.map((fmt, idx) => (
-              <Reveal key={fmt.title} delay={idx * 60}>
-                <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
-                  <div className="relative overflow-hidden">
-                    <img
-                      src={fmt.image}
-                      alt={fmt.alt}
-                      className="aspect-[16/10] w-full object-cover"
-                      loading="lazy"
-                    />
-                    <span className="absolute top-3 left-3 rounded-full bg-navy-deep/85 px-3 py-1 text-[11px] font-semibold text-cyan backdrop-blur">
-                      {fmt.tag}
-                    </span>
-                  </div>
-                  <div className="flex-1 p-6">
-                    <h3 className="text-lg font-extrabold text-navy">{fmt.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-body-muted">{fmt.description}</p>
-                  </div>
-                </article>
-              </Reveal>
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {C2C_FORMATS.map((fmt) => (
+              <article
+                key={fmt.title}
+                className="flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[var(--shadow-card)]"
+              >
+                <div className="relative overflow-hidden">
+                  <img
+                    src={fmt.image}
+                    alt={fmt.alt}
+                    className="aspect-[16/10] w-full object-cover"
+                    loading="lazy"
+                  />
+                  <span className="absolute top-3 left-3 rounded-md bg-navy-deep/85 px-3 py-1 text-xs font-semibold text-cyan">
+                    {fmt.tag}
+                  </span>
+                </div>
+                <div className="flex-1 p-5">
+                  <h3 className="text-[20px] font-extrabold text-navy">{fmt.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-body-muted">{fmt.description}</p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* SECTION I – MORE THAN TRAINING */}
-      <section className="border-t border-border-subtle bg-surface-light py-16 sm:py-20">
+      <section className="border-t border-border-subtle bg-surface-light py-12 sm:py-14">
         <div className="gx-container">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold tracking-[0.14em] text-brand-blue uppercase">Why Grexotix</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl lg:text-4xl">More Than Training</h2>
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Why Choose Grexotix</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
+              More Than Training
+            </h2>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {C2C_BENEFITS.map((ben, idx) => (
-              <Reveal key={ben.title} delay={idx * 50}>
-                <div className="h-full rounded-xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)]">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-cyan/15 text-navy">
-                    <DynamicIcon name={ben.icon} className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-4 text-base font-bold text-navy">{ben.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-body-muted">{ben.description}</p>
-                </div>
-              </Reveal>
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {C2C_BENEFITS.map((ben) => (
+              <div key={ben.title} className="rounded-xl border border-border-subtle bg-white p-5 shadow-[var(--shadow-card)]">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-cyan/15 text-navy">
+                  <DynamicIcon name={ben.icon} className="h-5 w-5" />
+                </span>
+                <h3 className="mt-3.5 text-[19px] font-bold text-navy">{ben.title}</h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-body-muted">{ben.description}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* INLINE TRAINING PROPOSAL ENQUIRY FORM */}
-      <section id="proposal-form" className="scroll-mt-20 border-t border-border-subtle bg-white py-16 sm:py-20">
-        <div className="gx-container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+      <section id="proposal-form" className="scroll-mt-20 border-t border-border-subtle bg-white py-12 sm:py-14 lg:py-16">
+        <div className="gx-container grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
-            <p className="text-xs font-bold tracking-[0.14em] text-orange-cta uppercase">Institutional &amp; Corporate Partnerships</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl">
+            <p className="text-sm font-bold tracking-[0.14em] text-orange-cta uppercase">Partner With Grexotix</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px]">
               Plan Your Next Campus or Team Program
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-body-muted">
-              Tell us about your audience, preferred modules, and tentative schedule. Our training team will share a
-              customized syllabus, trainer profile, and transparent proposal.
+            <p className="mt-3 text-[15.5px] leading-relaxed text-body-muted sm:text-[17px]">
+              Share your audience, preferred modules, and tentative schedule. Our training team will prepare a
+              customized syllabus and transparent proposal.
             </p>
-            <ul className="mt-6 space-y-3 text-sm text-navy">
+            <ul className="mt-5 space-y-2.5 text-[15px] text-navy">
               {[
                 'Custom durations from 1-day seminars to 40-hour bootcamps',
                 'Optional pre- and post-training assessments & scorecards',
                 'Completion certificates & placement mock feedback',
-                'Delivered across Tamil Nadu, India & virtual global cohorts',
+                'Delivered across India & virtual global cohorts',
               ].map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-dark" aria-hidden="true" />

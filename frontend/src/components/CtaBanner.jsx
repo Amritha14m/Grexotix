@@ -5,25 +5,24 @@ export default function CtaBanner({
   eyebrow,
   title,
   description,
-  primaryLabel = 'Get a Quote',
-  primaryTo = '/get-a-quote',
-  secondaryLabel = 'Contact Our Team',
-  secondaryTo = '/contact-us',
+  primaryLabel = 'Contact Our Team',
+  primaryTo = '/contact-us',
+  secondaryLabel = 'Explore Our Services',
+  secondaryTo = '/services',
 }) {
   return (
-    <section className="gx-cta-gradient relative overflow-hidden py-16 text-white sm:py-20">
-      <div className="gx-grid-dots pointer-events-none absolute inset-0 opacity-25" aria-hidden="true" />
+    <section className="gx-cta-gradient relative overflow-hidden py-12 text-white sm:py-14 lg:py-16">
       <div className="gx-container relative text-center">
         {eyebrow && (
-          <p className="mb-3 text-xs font-bold tracking-[0.14em] text-cyan uppercase">{eyebrow}</p>
+          <p className="mb-2.5 text-sm font-bold tracking-[0.14em] text-cyan uppercase">{eyebrow}</p>
         )}
-        <h2 className="mx-auto max-w-3xl text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+        <h2 className="mx-auto max-w-3xl text-[26px] leading-tight font-extrabold tracking-tight text-white sm:text-[34px] lg:text-[40px]">
           {title}
         </h2>
         {description && (
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-200">{description}</p>
+          <p className="mx-auto mt-3.5 max-w-2xl text-[15.5px] leading-relaxed text-slate-200 sm:text-[17px]">{description}</p>
         )}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
           <Button to={primaryTo} variant="primary" size="lg">
             {primaryLabel}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

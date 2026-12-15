@@ -1,6 +1,5 @@
 const {
   contactEnquirySchema,
-  quoteRequestSchema,
   trainingEnquirySchema,
   eventRegistrationSchema,
   careerApplicationSchema,
@@ -51,39 +50,6 @@ async function submitContact(req, res, next) {
     return res.status(201).json({
       data: saved,
       message: `Thank you for contacting Grexotix. Your reference number is ${saved.referenceCode}.`,
-    });
-  } catch (err) {
-    return next(err);
-  }
-}
-
-async function submitQuote(req, res, next) {
-  try {
-    const data = quoteRequestSchema.parse(req.body);
-    assertNotSpam(data);
-
-    const saved = await createEnquiry(
-      {
-        enquiryType: 'QUOTE',
-        fullName: data.fullName,
-        organization: data.organization,
-        email: data.email,
-        phone: data.phone,
-        country: data.country,
-        interestedService: data.interestedService,
-        message: data.message,
-        sourcePage: data.sourcePage || '/get-a-quote',
-        metadata: {
-          budgetRange: data.budgetRange || null,
-          timeline: data.timeline || null,
-        },
-      },
-      getContext(req),
-    );
-
-    return res.status(201).json({
-      data: saved,
-      message: `Your quote request has been received. Reference number: ${saved.referenceCode}.`,
     });
   } catch (err) {
     return next(err);
@@ -262,7 +228,6 @@ async function submitNewsletter(req, res, next) {
 
 module.exports = {
   submitContact,
-  submitQuote,
   submitTraining,
   submitEventRegistration,
   submitCareer,

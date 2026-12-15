@@ -21,7 +21,7 @@ export default function BlogPage() {
         breadcrumbs={[{ label: 'Blog' }]}
       />
 
-      <section className="bg-surface-light py-16 sm:py-20">
+      <section className="bg-surface-light py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-6 md:grid-cols-3">
           {BLOG_POSTS.map((post) => (
             <Link

@@ -111,7 +111,7 @@ export default function RegisterEventsPage() {
         breadcrumbs={[{ label: 'Register for Events' }]}
       />
 
-      <section className="bg-surface-light py-16 sm:py-20">
+      <section className="bg-surface-light py-12 sm:py-14">
         <div className="gx-container max-w-4xl">
           <div className="rounded-2xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)] sm:p-9">
             <h2 className="text-2xl font-extrabold text-navy">Event / Training / Workshop Registration Form</h2>

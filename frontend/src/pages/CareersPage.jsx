@@ -81,7 +81,7 @@ export default function CareersPage() {
         ]}
       />
 
-      <section className="bg-white py-14 sm:py-18">
+      <section className="bg-white py-11 sm:py-14">
         <div className="gx-container">
           <div className="flex flex-wrap gap-2">
             {VALUES.map((v) => (

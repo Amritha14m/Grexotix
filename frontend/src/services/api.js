@@ -63,8 +63,6 @@ async function request(path, { method = 'GET', body, headers = {}, idempotencyKe
 export const api = {
   submitContact: (payload, idempotencyKey) =>
     request('/api/enquiries/contact', { method: 'POST', body: payload, idempotencyKey }),
-  submitQuote: (payload, idempotencyKey) =>
-    request('/api/enquiries/quote', { method: 'POST', body: payload, idempotencyKey }),
   submitTraining: (payload, idempotencyKey) =>
     request('/api/enquiries/training', { method: 'POST', body: payload, idempotencyKey }),
   submitEventRegistration: (payload, idempotencyKey) =>

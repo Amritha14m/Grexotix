@@ -43,14 +43,14 @@ export default function ServicesPage() {
         description="End-to-end digital systems and growth capabilities engineered for businesses, startups, schools, colleges, and enterprises."
         breadcrumbs={[{ label: 'Services' }]}
         actions={
-          <Button to="/get-a-quote" variant="primary" size="lg">
-            Request a Project Quote
+          <Button to="/contact-us" variant="primary" size="lg">
+            Discuss Your Project
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         }
       />
 
-      <section className="bg-white py-14 sm:py-18">
+      <section className="bg-white py-11 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-6 md:grid-cols-3">
           {PILLARS.map((p) => {
             const Icon = p.icon;
@@ -75,11 +75,11 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="border-t border-border-subtle bg-surface-light py-16 sm:py-20">
+      <section className="border-t border-border-subtle bg-surface-light py-12 sm:py-14">
         <div className="gx-container">
           <div className="max-w-2xl">
             <p className="text-xs font-bold tracking-[0.14em] text-brand-blue uppercase">Full Technology Suite</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl">All 13 Technology &amp; Digital Services</h2>
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[34px]">All 13 Technology &amp; Digital Services</h2>
           </div>
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES_LIST.map((svc) => (

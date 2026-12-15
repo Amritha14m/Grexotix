@@ -97,7 +97,7 @@ export default function InternshipPage() {
         ]}
       />
 
-      <section className="bg-white py-14 sm:py-18">
+      <section className="bg-white py-11 sm:py-14">
         <div className="gx-container">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {INTERNSHIP_AREAS.map((area) => (

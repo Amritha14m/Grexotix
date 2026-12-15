@@ -22,7 +22,7 @@ export default function InnovationLabPage() {
         breadcrumbs={[{ label: 'Innovation Lab' }]}
       />
 
-      <section className="bg-white py-14 sm:py-18">
+      <section className="bg-white py-11 sm:py-14">
         <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <img
@@ -32,8 +32,8 @@ export default function InnovationLabPage() {
             />
           </div>
           <div className="lg:col-span-6">
-            <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">Two Integrated Research Wings</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-body-muted">
+            <h2 className="text-[26px] leading-tight font-extrabold text-navy sm:text-[34px]">Two Integrated Research Wings</h2>
+            <p className="mt-3 text-[16px] leading-relaxed text-body-muted">
               Grexotix Innovation Lab bridges classroom learning and real-world engineering. Researchers, educators, and
               students collaborate across two specialized modules to prototype future-ready models.
             </p>

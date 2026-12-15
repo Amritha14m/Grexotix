@@ -24,13 +24,13 @@ export default function ConsultingPage() {
           { label: 'Consulting' },
         ]}
         actions={
-          <Button to="/get-a-quote" variant="primary" size="lg">
+          <Button to="/contact-us?type=Consulting" variant="primary" size="lg">
             Schedule a Consultation
           </Button>
         }
       />
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-white py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-6 lg:grid-cols-2">
           {CONSULTING_PRACTICES.map((cp) => (
             <div key={cp.title} className="flex flex-col rounded-2xl border border-border-subtle bg-surface-light/60 p-7 shadow-[var(--shadow-card)]">
@@ -60,7 +60,7 @@ export default function ConsultingPage() {
 
       <section className="border-y border-border-subtle bg-surface-light py-16">
         <div className="gx-container">
-          <h2 className="text-center text-2xl font-extrabold text-navy sm:text-3xl">Our 4-Step Consulting Methodology</h2>
+          <h2 className="text-center text-[26px] leading-tight font-extrabold text-navy sm:text-[34px]">Our 4-Step Consulting Methodology</h2>
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {CONSULTING_METHODOLOGY.map((m) => (
               <div key={m.step} className="rounded-xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)]">

@@ -23,7 +23,7 @@ export default function FaqsPage() {
         breadcrumbs={[{ label: 'FAQs' }]}
       />
 
-      <section className="bg-surface-light py-16 sm:py-20">
+      <section className="bg-surface-light py-12 sm:py-14">
         <div className="gx-container max-w-4xl space-y-10">
           {FAQ_CATEGORIES.map((cat, ci) => (
             <div key={cat.title}>

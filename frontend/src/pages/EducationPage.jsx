@@ -51,7 +51,7 @@ export default function EducationPage() {
         breadcrumbs={[{ label: 'Education & Training' }]}
       />
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-white py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-6 md:grid-cols-2">
           {TRACKS.map((track) => {
             const Icon = track.icon;

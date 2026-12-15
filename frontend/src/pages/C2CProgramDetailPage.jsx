@@ -53,13 +53,13 @@ export default function C2CProgramDetailPage() {
         }
       />
 
-      <section className="bg-white py-14 sm:py-18">
+      <section className="bg-white py-11 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Main Content */}
           <div className="space-y-10 lg:col-span-7">
             <div>
               <h2 className="text-xl font-extrabold text-navy sm:text-2xl">Program Objective</h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-body">{program.objective}</p>
+              <p className="mt-3 text-[16px] leading-relaxed text-body">{program.objective}</p>
             </div>
 
             <div>
@@ -156,7 +156,7 @@ export default function C2CProgramDetailPage() {
         </div>
       </section>
 
-      <section id="enquire" className="scroll-mt-20 border-t border-border-subtle bg-surface-light py-14 sm:py-18">
+      <section id="enquire" className="scroll-mt-20 border-t border-border-subtle bg-surface-light py-11 sm:py-14">
         <div className="gx-container max-w-3xl">
           <TrainingEnquiryForm
             defaultProgram={program.name}

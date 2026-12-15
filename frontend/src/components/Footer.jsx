@@ -220,8 +220,8 @@ export default function Footer() {
           <Link to="/terms-conditions" className="transition-colors hover:text-cyan">
             Terms of Use
           </Link>
-          <Link to="/get-a-quote" className="transition-colors hover:text-cyan">
-            Get a Quote
+          <Link to="/contact-us" className="transition-colors hover:text-cyan">
+            Contact Us
           </Link>
         </div>
       </div>

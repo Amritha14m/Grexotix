@@ -24,7 +24,6 @@ const BlogPage = lazy(() => import('./pages/BlogPage'));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
 const FaqsPage = lazy(() => import('./pages/FaqsPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
-const GetQuotePage = lazy(() => import('./pages/GetQuotePage'));
 const RegisterEventsPage = lazy(() => import('./pages/RegisterEventsPage'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
@@ -68,7 +67,6 @@ export default function App() {
             <Route path="/blogs" element={<Navigate to="/blog" replace />} />
             <Route path="/faqs" element={<FaqsPage />} />
             <Route path="/contact-us" element={<ContactPage />} />
-            <Route path="/get-a-quote" element={<GetQuotePage />} />
             <Route path="/register-for-events" element={<RegisterEventsPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms-conditions" element={<TermsPage />} />

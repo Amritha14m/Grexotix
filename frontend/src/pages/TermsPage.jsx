@@ -32,7 +32,7 @@ export default function TermsPage() {
         description="Effective Date: 24 October 2024 · Grexotix Edutech LLP"
         breadcrumbs={[{ label: 'Terms & Conditions' }]}
       />
-      <section className="bg-white py-14 sm:py-18">
+      <section className="bg-white py-11 sm:py-14">
         <div className="gx-container max-w-3xl space-y-6">
           {SECTIONS.map(([heading, body]) => (
             <div key={heading} className="rounded-xl border border-border-subtle bg-surface-light/60 p-5">

@@ -6,7 +6,6 @@ const { sanitizeCsvCell, escapeHtml, generateReferenceCode, hashToken } = requir
 const {
   contactEnquirySchema,
   trainingEnquirySchema,
-  quoteRequestSchema,
   eventRegistrationSchema,
   newsletterSchema,
 } = require('../src/utils/validators');
@@ -79,18 +78,9 @@ describe('Zod validation schemas', () => {
     assert.ok(res.error.flatten().fieldErrors.agreeTerms);
   });
 
-  test('validates quote and newsletter payloads', () => {
-    assert.equal(
-      quoteRequestSchema.safeParse({
-        fullName: 'Divya R',
-        email: 'divya@biz.in',
-        phone: '+919876543210',
-        interestedService: 'Web Development',
-        message: 'Looking for a responsive corporate website redesign.',
-      }).success,
-      true,
-    );
+  test('validates newsletter payload', () => {
     assert.equal(newsletterSchema.safeParse({ email: 'not-an-email' }).success, false);
+    assert.equal(newsletterSchema.safeParse({ email: 'hello@grexotix.com' }).success, true);
   });
 });
 

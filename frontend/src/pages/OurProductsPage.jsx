@@ -13,8 +13,6 @@ export default function OurProductsPage() {
       />
 
       <section className="gx-hero-surface relative overflow-hidden py-20 text-white sm:py-24 lg:py-28">
-        <div className="gx-grid-dots pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
-
         <div className="gx-container relative">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             {/* Left Copy */}
