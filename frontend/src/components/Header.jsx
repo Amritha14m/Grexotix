@@ -67,12 +67,11 @@ export default function Header() {
     <header
       ref={navRef}
       className={`sticky top-0 z-50 border-b bg-white transition-shadow duration-200 ${
-        scrolled
-          ? 'border-border-subtle shadow-[var(--shadow-header)]'
-          : 'border-border-subtle/80'
+        scrolled ? 'border-slate-200 shadow-[var(--shadow-header)]' : 'border-slate-200/80'
       }`}
     >
-      <div className="gx-container flex h-[76px] items-center justify-between gap-2 lg:gap-4">
+      <div className="gx-container flex h-[78px] items-center justify-between gap-2 lg:gap-4">
+        {/* Header logo size deliberately unchanged */}
         <Link to="/" className="flex shrink-0 items-center pr-1" aria-label="Grexotix Edutech LLP Home">
           <img
             src={SITE.logo}
@@ -83,7 +82,7 @@ export default function Header() {
           />
         </Link>
 
-        {/* Desktop Navigation — 11 items matching official Grexotix structure */}
+        {/* Desktop Navigation */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-0 xl:flex 2xl:gap-0.5">
           {NAVIGATION.map((item) => {
             const active = isGroupActive(item);
@@ -123,26 +122,21 @@ export default function Header() {
                       setOpenDropdown(isOpen ? null : item.label);
                       setOpenSubMenu(null);
                     }}
-                    className={`inline-flex cursor-pointer items-center gap-0.5 rounded-md px-2 py-2 font-heading text-[12.5px] font-semibold whitespace-nowrap transition-colors 2xl:gap-1 2xl:px-2.5 2xl:text-[13.5px] ${
-                      active
-                        ? 'text-brand-primary'
-                        : 'text-brand-dark hover:text-brand-primary'
+                    className={`gx-nav-link inline-flex cursor-pointer items-center gap-0.5 rounded-md px-2 py-2 font-heading text-[13px] font-semibold whitespace-nowrap 2xl:gap-1 2xl:px-2.5 2xl:text-[14.5px] ${
+                      active ? 'is-active text-[#168BC5]' : 'text-[#101F3D] hover:text-[#168BC5]'
                     }`}
                   >
                     <span>{item.label}</span>
                     <ChevronDown
                       className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-brand-primary' : ''
+                        isOpen ? 'rotate-180 text-[#168BC5]' : ''
                       }`}
                       aria-hidden="true"
                     />
                   </button>
-                  {active && (
-                    <span className="pointer-events-none absolute right-2 bottom-0 left-2 h-0.5 bg-brand-primary" />
-                  )}
 
                   {isOpen && (
-                    <div role="menu" className="absolute top-full left-0 z-50 w-[235px] pt-2">
+                    <div role="menu" className="gx-dropdown-panel absolute top-full left-0 z-50 w-[245px] pt-2">
                       <div className="gx-glass-dropdown rounded-lg py-1.5">
                         {item.dropdown.map((sub) => {
                           if (sub.children && sub.children.length > 0) {
@@ -159,15 +153,15 @@ export default function Header() {
                                     to={sub.to}
                                     role="menuitem"
                                     className={({ isActive }) =>
-                                      `flex flex-1 items-center justify-between px-4 py-2.5 text-[13.5px] font-semibold transition-colors ${
+                                      `flex flex-1 items-center justify-between px-4 py-2.5 text-[14px] font-semibold transition-colors ${
                                         isActive
-                                          ? 'bg-brand-lavender text-brand-primary'
-                                          : 'text-brand-dark hover:bg-brand-lavender/60 hover:text-brand-primary'
+                                          ? 'bg-slate-100 text-[#168BC5]'
+                                          : 'text-[#101F3D] hover:bg-slate-50 hover:text-[#168BC5]'
                                       }`
                                     }
                                   >
                                     <span>{sub.label}</span>
-                                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-body-muted" aria-hidden="true" />
+                                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
                                   </NavLink>
                                 </div>
 
@@ -175,7 +169,7 @@ export default function Header() {
                                   <div
                                     role="menu"
                                     aria-label={`${sub.label} submenu`}
-                                    className="absolute top-0 left-full z-50 w-[245px] pl-1"
+                                    className="gx-dropdown-panel absolute top-0 left-full z-50 w-[250px] pl-1"
                                   >
                                     <div className="gx-glass-dropdown rounded-lg py-1.5">
                                       {sub.children.map((child) => (
@@ -184,10 +178,10 @@ export default function Header() {
                                           to={child.to}
                                           role="menuitem"
                                           className={({ isActive }) =>
-                                            `block px-4 py-2 text-[13px] font-medium transition-colors ${
+                                            `block px-4 py-2 text-[13.5px] font-medium transition-colors ${
                                               isActive
-                                                ? 'bg-brand-lavender font-semibold text-brand-primary'
-                                                : 'text-brand-charcoal hover:bg-brand-lavender/60 hover:text-brand-primary'
+                                                ? 'bg-slate-100 font-semibold text-[#168BC5]'
+                                                : 'text-[#263449] hover:bg-slate-50 hover:text-[#168BC5]'
                                             }`
                                           }
                                         >
@@ -207,10 +201,10 @@ export default function Header() {
                               to={sub.to}
                               role="menuitem"
                               className={({ isActive }) =>
-                                `block px-4 py-2.5 text-[13.5px] font-semibold transition-colors ${
+                                `block px-4 py-2.5 text-[14px] font-semibold transition-colors ${
                                   isActive
-                                    ? 'bg-brand-lavender text-brand-primary'
-                                    : 'text-brand-dark hover:bg-brand-lavender/60 hover:text-brand-primary'
+                                    ? 'bg-slate-100 text-[#168BC5]'
+                                    : 'text-[#101F3D] hover:bg-slate-50 hover:text-[#168BC5]'
                                 }`
                               }
                             >
@@ -230,21 +224,12 @@ export default function Header() {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `relative rounded-md px-2 py-2 font-heading text-[12.5px] font-semibold whitespace-nowrap transition-colors 2xl:px-2.5 2xl:text-[13.5px] ${
-                    isActive
-                      ? 'text-brand-primary'
-                      : 'text-brand-dark hover:text-brand-primary'
+                  `gx-nav-link rounded-md px-2 py-2 font-heading text-[13px] font-semibold whitespace-nowrap 2xl:px-2.5 2xl:text-[14.5px] ${
+                    isActive ? 'is-active text-[#168BC5]' : 'text-[#101F3D] hover:text-[#168BC5]'
                   }`
                 }
               >
-                {({ isActive }) => (
-                  <>
-                    {item.label}
-                    {isActive && (
-                      <span className="pointer-events-none absolute right-2 bottom-0 left-2 h-0.5 bg-brand-primary" />
-                    )}
-                  </>
-                )}
+                {item.label}
               </NavLink>
             );
           })}
@@ -257,7 +242,7 @@ export default function Header() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-border-subtle bg-white text-brand-dark transition-colors hover:bg-brand-lavender/60"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-[#101F3D] transition-colors hover:bg-slate-100"
           >
             {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
@@ -268,9 +253,9 @@ export default function Header() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="max-h-[calc(100vh-76px)] overflow-y-auto border-t border-border-subtle bg-white px-4 pb-6 pt-2 shadow-lg xl:hidden"
+          className="gx-dropdown-panel max-h-[calc(100vh-78px)] overflow-y-auto border-t border-slate-200 bg-white px-4 pb-6 pt-2 shadow-xl xl:hidden"
         >
-          <div className="mx-auto max-w-2xl divide-y divide-border-subtle/70">
+          <div className="mx-auto max-w-2xl divide-y divide-slate-100">
             {NAVIGATION.map((item) => {
               if (item.dropdown) {
                 const expanded = mobileExpanded === item.label;
@@ -283,12 +268,12 @@ export default function Header() {
                         setMobileExpanded(expanded ? null : item.label);
                         setMobileSubExpanded(null);
                       }}
-                      className="flex w-full cursor-pointer items-center justify-between py-2.5 text-left font-heading text-[15px] font-semibold text-brand-dark"
+                      className="flex w-full cursor-pointer items-center justify-between py-3 text-left font-heading text-[16px] font-semibold text-[#101F3D]"
                     >
                       <span>{item.label}</span>
                       <ChevronDown
-                        className={`h-4 w-4 text-body-muted transition-transform ${
-                          expanded ? 'rotate-180 text-brand-primary' : ''
+                        className={`h-4 w-4 text-slate-500 transition-transform duration-200 ${
+                          expanded ? 'rotate-180 text-[#168BC5]' : ''
                         }`}
                         aria-hidden="true"
                       />
@@ -299,11 +284,11 @@ export default function Header() {
                           if (sub.children && sub.children.length > 0) {
                             const subExp = mobileSubExpanded === sub.label;
                             return (
-                              <div key={sub.label} className="rounded-md bg-brand-background">
+                              <div key={sub.label} className="rounded-md bg-slate-50">
                                 <div className="flex items-center justify-between">
                                   <NavLink
                                     to={sub.to}
-                                    className="flex-1 px-3 py-2 text-sm font-semibold text-brand-dark hover:text-brand-primary"
+                                    className="flex-1 px-3 py-2.5 text-[15px] font-semibold text-[#101F3D] hover:text-[#168BC5]"
                                   >
                                     {sub.label}
                                   </NavLink>
@@ -312,7 +297,7 @@ export default function Header() {
                                     aria-label={`Toggle ${sub.label} items`}
                                     aria-expanded={subExp}
                                     onClick={() => setMobileSubExpanded(subExp ? null : sub.label)}
-                                    className="cursor-pointer p-2 text-body-muted hover:text-brand-primary"
+                                    className="cursor-pointer p-2.5 text-slate-500 hover:text-[#168BC5]"
                                   >
                                     <ChevronDown
                                       className={`h-4 w-4 transition-transform ${subExp ? 'rotate-180' : ''}`}
@@ -321,16 +306,16 @@ export default function Header() {
                                   </button>
                                 </div>
                                 {subExp && (
-                                  <div className="grid grid-cols-1 gap-0.5 border-t border-border-subtle/60 px-3 py-1.5 sm:grid-cols-2">
+                                  <div className="grid grid-cols-1 gap-0.5 border-t border-slate-200 px-3 py-1.5 sm:grid-cols-2">
                                     {sub.children.map((child) => (
                                       <NavLink
                                         key={child.to}
                                         to={child.to}
                                         className={({ isActive }) =>
-                                          `rounded px-2.5 py-2 text-[13.5px] ${
+                                          `rounded px-2.5 py-2 text-[14.5px] ${
                                             isActive
-                                              ? 'bg-brand-lavender font-semibold text-brand-primary'
-                                              : 'text-body hover:bg-brand-lavender/50'
+                                              ? 'bg-slate-200/70 font-semibold text-[#168BC5]'
+                                              : 'text-[#263449] hover:bg-slate-100'
                                           }`
                                         }
                                       >
@@ -347,10 +332,10 @@ export default function Header() {
                               key={sub.to + sub.label}
                               to={sub.to}
                               className={({ isActive }) =>
-                                `block rounded-md px-3 py-2 text-sm font-medium ${
+                                `block rounded-md px-3 py-2.5 text-[15px] font-medium ${
                                   isActive
-                                    ? 'bg-brand-lavender font-semibold text-brand-primary'
-                                    : 'text-body hover:bg-brand-lavender/50'
+                                    ? 'bg-slate-100 font-semibold text-[#168BC5]'
+                                    : 'text-[#263449] hover:bg-slate-50'
                                 }`
                               }
                             >
@@ -368,8 +353,8 @@ export default function Header() {
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `block py-3 font-heading text-[15px] font-semibold ${
-                      isActive ? 'text-brand-primary' : 'text-brand-dark'
+                    `block py-3 font-heading text-[16px] font-semibold ${
+                      isActive ? 'text-[#168BC5]' : 'text-[#101F3D]'
                     }`
                   }
                 >

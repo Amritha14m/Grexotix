@@ -11,12 +11,12 @@ export default function NotFoundPage() {
         path="/404"
         noIndex
       />
-      <section className="bg-surface-light py-24 sm:py-32">
+      <section className="gx-section-alt py-24 sm:py-32">
         <div className="gx-container text-center">
-          <p className="font-heading text-6xl font-extrabold text-brand-dark sm:text-8xl">
-            4<span className="text-brand-primary">0</span>4
+          <p className="font-heading text-6xl font-extrabold text-white sm:text-8xl">
+            4<span className="text-cyan">0</span>4
           </p>
-          <h1 className="mt-4 text-2xl font-extrabold text-navy sm:text-3xl">Page Not Found</h1>
+          <h1 className="mt-4 text-2xl font-extrabold text-white sm:text-3xl">Page Not Found</h1>
           <p className="mx-auto mt-3 max-w-md text-sm text-body-muted sm:text-base">
             The page you requested may have moved or no longer exists. Explore our services or head back to the homepage.
           </p>

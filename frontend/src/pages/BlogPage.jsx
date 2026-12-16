@@ -21,13 +21,13 @@ export default function BlogPage() {
         breadcrumbs={[{ label: 'Blog' }]}
       />
 
-      <section className="bg-surface-light py-12 sm:py-14">
+      <section className="gx-section-alt py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-6 md:grid-cols-3">
           {BLOG_POSTS.map((post) => (
             <Link
               key={post.slug}
               to={`/blog/${post.slug}`}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-[#120636] shadow-[var(--shadow-card)] gx-card-hover transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
             >
               <img
                 src={post.image}
@@ -37,7 +37,7 @@ export default function BlogPage() {
               />
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex flex-wrap items-center gap-3 text-xs text-body-muted">
-                  <span className="rounded bg-cyan/15 px-2.5 py-0.5 font-semibold text-navy">{post.category}</span>
+                  <span className="rounded bg-cyan/15 px-2.5 py-0.5 font-semibold text-navy-deep">{post.category}</span>
                   <span className="inline-flex items-center gap-1">
                     <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                     {post.date}
@@ -47,7 +47,7 @@ export default function BlogPage() {
                     {post.readTime}
                   </span>
                 </div>
-                <h2 className="mt-3 text-lg font-extrabold leading-snug text-navy group-hover:text-brand-blue">
+                <h2 className="mt-3 text-lg font-extrabold leading-snug text-white group-hover:text-brand-blue">
                   {post.title}
                 </h2>
                 <p className="mt-2.5 flex-1 text-sm leading-relaxed text-body-muted">{post.excerpt}</p>

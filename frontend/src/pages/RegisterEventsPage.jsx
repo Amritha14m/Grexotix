@@ -6,9 +6,8 @@ import PageHero from '../components/ui/PageHero';
 import Button from '../components/ui/Button';
 import { api, createIdempotencyKey } from '../services/api';
 
-const INPUT_CLASS =
-  'w-full rounded-lg border border-border-subtle bg-white px-3.5 py-2.5 text-sm text-navy focus:border-cyan-dark focus:ring-2 focus:ring-cyan/20 focus:outline-none';
-const LABEL_CLASS = 'mb-1.5 block text-xs font-semibold tracking-wide text-navy uppercase';
+const INPUT_CLASS = 'gx-input';
+const LABEL_CLASS = 'gx-label';
 
 const EVENT_CATEGORIES = [
   'Technical',
@@ -111,14 +110,14 @@ export default function RegisterEventsPage() {
         breadcrumbs={[{ label: 'Register for Events' }]}
       />
 
-      <section className="bg-surface-light py-12 sm:py-14">
+      <section className="gx-section-alt py-12 sm:py-14">
         <div className="gx-container max-w-4xl">
-          <div className="rounded-2xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)] sm:p-9">
-            <h2 className="text-2xl font-extrabold text-navy">Event / Training / Workshop Registration Form</h2>
+          <div className="rounded-2xl border border-border-subtle bg-[#120636] p-6 shadow-[var(--shadow-card)] gx-card-hover sm:p-9">
+            <h2 className="text-2xl font-extrabold text-white">Event / Training / Workshop Registration Form</h2>
             <p className="mt-1.5 text-sm text-body-muted">Fields marked with * are required.</p>
 
             {state.status === 'success' && (
-              <div role="status" className="mt-5 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
+              <div role="status" className="mt-5 flex items-start gap-3 rounded-xl border border-emerald-400/35 bg-emerald-500/15 p-4 text-emerald-100">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
                 <div>
                   <p className="font-bold">Registration Received</p>
@@ -128,8 +127,8 @@ export default function RegisterEventsPage() {
               </div>
             )}
             {state.status === 'error' && (
-              <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-3.5 text-sm text-red-800">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
+              <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-400/35 bg-red-500/15 p-3.5 text-sm text-red-100">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
                 <span>{state.message}</span>
               </div>
             )}
@@ -219,7 +218,7 @@ export default function RegisterEventsPage() {
                         type="button"
                         onClick={() => toggleCategory(cat)}
                         className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                          active ? 'border-brand-primary bg-brand-primary text-white' : 'border-border-subtle bg-brand-lavender text-brand-dark hover:border-brand-primary'
+                          active ? 'border-brand-primary bg-brand-primary text-white' : 'border-border-subtle bg-brand-lavender text-white hover:border-brand-primary'
                         }`}
                       >
                         {cat}

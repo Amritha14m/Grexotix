@@ -8,7 +8,7 @@ import { CLIENTS, OUR_ASSOCIATES, TECH_ECOSYSTEM } from '../data/site';
 
 export default function OurNetworkPage() {
   return (
-    <>
+    <div className="gx-purple-page text-white">
       <Seo
         title="Our Network — Global Collaboration, Our Associates & Prestigious Clients"
         description="Explore Grexotix global collaboration, approved associate organizations, and prestigious client brands including Tally Globe and Omni Books."
@@ -16,13 +16,10 @@ export default function OurNetworkPage() {
       />
 
       <PageHero
-        eyebrow="Our Network"
-        title="Global Collaboration &"
-        highlight="Trusted Network"
-        description="Serving businesses, institutions, and learners across India and 10 countries alongside approved associates and leading technology platforms."
+        title="Our Network"
         breadcrumbs={[{ label: 'Our Network' }]}
         actions={
-          <Button to="/contact-us?type=Partnership" variant="primary" size="lg">
+          <Button to="/contact-us?type=Partnership" variant="primary" size="md">
             Collaborate With Us
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
@@ -30,32 +27,32 @@ export default function OurNetworkPage() {
       />
 
       {/* SECTION 1: OUR GLOBAL COLLABORATION */}
-      <section id="global-collaboration" className="bg-brand-background py-12 sm:py-16">
+      <section id="global-collaboration" className="py-14 sm:py-16">
         <div className="gx-container">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 font-heading text-sm font-bold tracking-[0.12em] text-brand-teal-dark uppercase">
+            <p className="inline-flex items-center gap-2 font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
               <Globe className="h-4 w-4" aria-hidden="true" />
               International Reach &amp; Technology Platforms
             </p>
-            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-brand-dark sm:text-[34px] lg:text-[38px]">
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[36px]">
               Our Global Collaboration
             </h2>
-            <p className="mt-2.5 text-[15.5px] leading-relaxed text-body-muted sm:text-[17px]">
+            <p className="mt-3 text-[16px] leading-relaxed text-slate-300 sm:text-[18px]">
               Delivering web engineering, digital marketing, software systems, and training across India and 10
               countries, built on industry-leading cloud, AI, productivity, and commerce platforms.
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {TECH_ECOSYSTEM.map((tech) => (
               <div
                 key={tech.name}
-                className="flex flex-col items-center justify-center rounded-xl border border-border-subtle bg-white p-6 text-center shadow-[var(--shadow-card)]"
+                className="gx-logo-tile flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white p-6 text-center"
               >
                 <div className="flex h-14 items-center justify-center">
                   <TechBrandLogo brand={tech.name} />
                 </div>
-                <p className="mt-3 text-xs leading-snug font-medium text-body-muted">
+                <p className="mt-3 text-[13px] leading-snug font-medium text-[#4A5568]">
                   {tech.relationship}
                 </p>
               </div>
@@ -65,17 +62,17 @@ export default function OurNetworkPage() {
       </section>
 
       {/* SECTION 2: OUR ASSOCIATES */}
-      <section id="our-associates" className="scroll-mt-24 border-y border-border-subtle bg-brand-lavender/65 py-12 sm:py-16">
+      <section id="our-associates" className="gx-section-alt scroll-mt-24 py-14 sm:py-16">
         <div className="gx-container">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 font-heading text-sm font-bold tracking-[0.12em] text-brand-primary uppercase">
+            <p className="inline-flex items-center gap-2 font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
               <Handshake className="h-4 w-4" aria-hidden="true" />
               Associate Organizations
             </p>
-            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-brand-dark sm:text-[34px] lg:text-[38px]">
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[36px]">
               Our Associates
             </h2>
-            <p className="mt-2 text-[15.5px] text-body-muted sm:text-[17px]">
+            <p className="mt-2.5 text-[16px] text-slate-300 sm:text-[17.5px]">
               Dedicated hosting, digital payment, and digital media organizations associated with Grexotix.
             </p>
           </div>
@@ -87,17 +84,17 @@ export default function OurNetworkPage() {
                 href={associate.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-xl border border-border-subtle bg-white p-7 transition-all hover:-translate-y-0.5 hover:border-brand-primary/50 hover:shadow-[var(--shadow-card-hover)]"
+                className="gx-purple-card gx-card-hover group flex flex-col justify-between rounded-xl p-7"
               >
                 <div>
-                  <span className="font-heading text-xs font-bold tracking-wider text-brand-teal-dark uppercase">
+                  <span className="font-heading text-xs font-bold tracking-wider text-cyan uppercase">
                     {associate.category}
                   </span>
-                  <h3 className="mt-2 text-[22px] font-extrabold text-brand-dark group-hover:text-brand-primary">
+                  <h3 className="mt-2 text-[22px] font-extrabold text-white transition-colors group-hover:text-cyan">
                     {associate.name}
                   </h3>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-body-muted group-hover:text-brand-primary">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-medium text-slate-300 transition-colors group-hover:text-cyan">
                   {associate.domain}
                   <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </span>
@@ -107,17 +104,17 @@ export default function OurNetworkPage() {
         </div>
       </section>
 
-      {/* SECTION 3: PRESTIGIOUS CLIENTS */}
-      <section id="prestigious-clients" className="bg-brand-background py-12 sm:py-16">
+      {/* SECTION 3: PRESTIGIOUS CLIENTS — Static Responsive Grid */}
+      <section id="prestigious-clients" className="py-14 sm:py-16">
         <div className="gx-container">
           <div className="max-w-2xl">
-            <p className="font-heading text-sm font-bold tracking-[0.12em] text-brand-teal-dark uppercase">
+            <p className="font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
               Brands We Work With
             </p>
-            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-brand-dark sm:text-[34px] lg:text-[38px]">
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[36px]">
               Prestigious Clients
             </h2>
-            <p className="mt-2 text-[15.5px] text-body-muted sm:text-[17px]">
+            <p className="mt-2.5 text-[16px] text-slate-300 sm:text-[17.5px]">
               Organizations, ERP platforms, startups, educational institutes, and hospitality brands that trust Grexotix.
             </p>
           </div>
@@ -126,7 +123,7 @@ export default function OurNetworkPage() {
             {CLIENTS.map((client) => (
               <div
                 key={client.name}
-                className="flex h-36 flex-col items-center justify-center rounded-xl border border-border-subtle bg-white px-4 py-5 text-center sm:h-40 sm:px-6"
+                className="gx-logo-tile flex h-36 flex-col items-center justify-center rounded-xl border border-white/20 bg-white px-4 py-5 text-center sm:h-40 sm:px-6"
               >
                 <div className="flex h-20 w-full items-center justify-center sm:h-22">
                   <img
@@ -136,7 +133,7 @@ export default function OurNetworkPage() {
                     loading="lazy"
                   />
                 </div>
-                <p className="mt-2.5 font-heading text-xs font-semibold text-body-muted sm:text-[13px]">
+                <p className="mt-2.5 font-heading text-[13px] font-semibold text-[#263449]">
                   {client.name}
                 </p>
               </div>
@@ -154,6 +151,6 @@ export default function OurNetworkPage() {
         secondaryLabel="Explore Our Services"
         secondaryTo="/services"
       />
-    </>
+    </div>
   );
 }

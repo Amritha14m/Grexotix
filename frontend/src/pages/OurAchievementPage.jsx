@@ -9,7 +9,7 @@ const AWARD_URL = 'https://www.corporatevision-news.com/winners/grexotix-edutech
 
 export default function OurAchievementPage() {
   return (
-    <>
+    <div className="gx-purple-page text-white">
       <Seo
         title="Our Achievement — Media Innovator Awards 2026 & Milestones"
         description="Explore verified milestones and the Media Innovator Awards 2026 recognition listing for Grexotix Edutech LLP on Corporate Vision News."
@@ -17,37 +17,28 @@ export default function OurAchievementPage() {
       />
 
       <PageHero
-        eyebrow="Recognition & Milestones"
-        title="Our"
-        highlight="Achievement"
-        description="Celebrating the impact of Grexotix Edutech LLP across digital engineering, education, training, and innovation."
-        breadcrumbs={[
-          { label: 'About Us', to: '/about-us' },
-          { label: 'Our Achievement' },
-        ]}
+        title="Our Achievement"
+        breadcrumbs={[{ label: 'Our Achievement' }]}
       />
 
       {/* Verified Company Milestones */}
-      <section className="bg-brand-lavender/60 py-11 sm:py-14">
+      <section className="py-12 sm:py-16">
         <div className="gx-container">
           <div className="max-w-2xl">
-            <h2 className="text-[26px] leading-tight font-extrabold text-brand-dark sm:text-[34px]">
+            <h2 className="text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">
               Verified Milestones
             </h2>
-            <p className="mt-2 text-[15.5px] text-body-muted sm:text-[17px]">
+            <p className="mt-2.5 text-[16px] text-slate-300 sm:text-[18px]">
               Built steadily since 2024 on combined team expertise in software, marketing, and education.
             </p>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {SITE.stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)]"
-              >
-                <p className="font-heading text-3xl font-extrabold text-brand-primary sm:text-4xl">{stat.value}</p>
-                <p className="mt-1.5 font-heading text-[16px] font-bold text-brand-dark">{stat.label}</p>
-                <p className="mt-1 text-sm text-body-muted">{stat.detail}</p>
+              <div key={stat.label} className="gx-purple-card gx-card-hover rounded-2xl p-6">
+                <p className="font-heading text-3xl font-extrabold text-cyan sm:text-4xl">{stat.value}</p>
+                <p className="mt-2 font-heading text-[17px] font-bold text-white">{stat.label}</p>
+                <p className="mt-1.5 text-[15px] text-slate-300">{stat.detail}</p>
               </div>
             ))}
           </div>
@@ -55,53 +46,53 @@ export default function OurAchievementPage() {
       </section>
 
       {/* Media Innovator Awards 2026 Recognition */}
-      <section id="media-innovator-awards-2026" className="border-t border-border-subtle bg-brand-background py-12 sm:py-16">
+      <section id="media-innovator-awards-2026" className="gx-section-alt py-12 sm:py-16">
         <div className="gx-container">
-          <div className="gx-purple-gradient overflow-hidden rounded-2xl p-7 text-white sm:p-10 lg:p-12">
+          <div className="gx-purple-card rounded-2xl p-7 sm:p-10 lg:p-12">
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <div className="gx-purple-card flex flex-col items-center justify-center rounded-xl p-8 text-center">
-                  <span className="inline-flex h-16 w-16 items-center justify-center rounded-xl bg-white/12 text-brand-teal-light">
+                <div className="flex flex-col items-center justify-center rounded-xl border border-white/15 bg-black/30 p-8 text-center">
+                  <span className="inline-flex h-16 w-16 items-center justify-center rounded-xl bg-cyan/15 text-cyan">
                     <Award className="h-9 w-9" aria-hidden="true" />
                   </span>
-                  <p className="mt-4 font-heading text-xs font-bold tracking-[0.14em] text-brand-teal-light uppercase">
+                  <p className="mt-4 font-heading text-xs font-bold tracking-[0.14em] text-cyan uppercase">
                     Corporate Vision News
                   </p>
                   <p className="mt-1.5 font-heading text-xl font-extrabold text-white">
                     Media Innovator Awards 2026
                   </p>
-                  <p className="mt-1 text-xs text-brand-lavender/85">Grexotix Edutech LLP</p>
+                  <p className="mt-1 text-xs text-slate-300">Grexotix Edutech LLP</p>
                 </div>
               </div>
 
               <div className="lg:col-span-8">
-                <p className="font-heading text-xs font-bold tracking-[0.14em] text-brand-teal-light uppercase sm:text-sm">
+                <p className="font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
                   Award Recognition
                 </p>
-                <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[34px] lg:text-[38px]">
+                <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">
                   <a
                     href={AWARD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-wrap items-center gap-2.5 underline-offset-4 transition-colors hover:text-brand-teal-light hover:underline"
+                    className="inline-flex flex-wrap items-center gap-2.5 underline-offset-4 transition-colors hover:text-cyan hover:underline"
                   >
                     <span>Media Innovator Awards 2026</span>
-                    <ExternalLink className="h-6 w-6 shrink-0 text-brand-teal-light" aria-hidden="true" />
+                    <ExternalLink className="h-6 w-6 shrink-0 text-cyan" aria-hidden="true" />
                   </a>
                 </h2>
-                <p className="mt-4 text-[15.5px] leading-relaxed text-brand-lavender sm:text-[17px]">
-                  <strong>Grexotix Edutech LLP</strong> is listed under the{' '}
-                  <strong>Media Innovator Awards 2026</strong> winners directory published by{' '}
-                  <strong>Corporate Vision News</strong>. View the official winner listing for complete published
-                  details.
+                <p className="mt-4 text-[16.5px] leading-relaxed text-slate-200 sm:text-[18px]">
+                  <strong className="text-white">Grexotix Edutech LLP</strong> is listed under the{' '}
+                  <strong className="text-white">Media Innovator Awards 2026</strong> winners directory published by{' '}
+                  <strong className="text-white">Corporate Vision News</strong>. View the official winner listing for
+                  complete published details.
                 </p>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3">
+                <div className="mt-6 flex flex-wrap items-center gap-3.5">
                   <a
                     href={AWARD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-cyan px-5 py-3 font-heading text-sm font-bold text-navy-deep transition-colors hover:bg-[#19d6f2]"
+                    className="gx-btn-hover inline-flex items-center gap-2 rounded-lg bg-cyan px-5 py-3 font-heading text-[15px] font-bold text-navy-deep hover:bg-[#19d6f2]"
                   >
                     View Official Listing
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -122,6 +113,6 @@ export default function OurAchievementPage() {
         title="Partner With Grexotix for Your Next Milestone"
         description="Connect with our team for technology delivery, branding, digital marketing, and institutional training."
       />
-    </>
+    </div>
   );
 }

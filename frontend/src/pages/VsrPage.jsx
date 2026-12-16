@@ -7,77 +7,65 @@ import { SITE } from '../data/site';
 
 export default function VsrPage() {
   return (
-    <>
+    <div className="gx-purple-page text-white">
       <Seo
         title="VSR — Grexotix Edutech LLP"
-        description="Dedicated VSR information section for Grexotix Edutech LLP. Official details awaiting management publication."
+        description="Dedicated VSR section for Grexotix Edutech LLP. Official details and program documentation will be published here once approved by management."
         path="/vsr"
       />
 
       <PageHero
-        eyebrow="Grexotix Initiative"
         title="VSR"
-        description="Dedicated section for official VSR information, objectives, and updates from Grexotix Edutech LLP."
-        breadcrumbs={[
-          { label: 'About Us', to: '/about-us' },
-          { label: 'VSR' },
-        ]}
-        actions={
-          <Button to="/contact-us?type=General+Enquiry" variant="primary" size="lg">
-            Enquire About VSR
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        }
+        breadcrumbs={[{ label: 'VSR' }]}
       />
 
-      <section className="bg-surface-light py-12 sm:py-16">
+      <section className="py-14 sm:py-20">
         <div className="gx-container max-w-4xl">
-          <div className="gx-glass-light rounded-3xl p-7 sm:p-10">
-            <div className="flex items-center gap-3.5">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-primary text-white">
+          <div className="gx-purple-card rounded-2xl p-8 sm:p-10">
+            <div className="flex items-center gap-4">
+              <span className="inline-flex h-13 w-13 items-center justify-center rounded-xl bg-cyan/15 text-cyan">
                 <Layers className="h-6 w-6" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-xs font-bold tracking-[0.14em] text-brand-blue uppercase">Dedicated Section</p>
-                <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">VSR</h2>
+                <p className="font-heading text-xs font-bold tracking-[0.14em] text-cyan uppercase">Dedicated Section</p>
+                <h2 className="text-[26px] font-extrabold text-white sm:text-[32px]">VSR</h2>
               </div>
             </div>
 
-            <div className="mt-6 flex items-start gap-3 rounded-xl border border-brand-blue/25 bg-white/80 p-5 text-[15.5px] leading-relaxed text-body">
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-brand-blue" aria-hidden="true" />
+            <div className="mt-6 flex items-start gap-3.5 rounded-xl border border-white/15 bg-black/25 p-5 text-[16px] leading-relaxed text-slate-200 sm:text-[17.5px]">
+              <Info className="mt-1 h-5 w-5 shrink-0 text-cyan" aria-hidden="true" />
               <p>
-                Verified official <strong>VSR</strong> content, full description, and supporting materials are currently
-                awaiting approval and submission by Grexotix management. No unverified titles or claims are displayed
-                here.
+                Official VSR content, scope, and verified documentation are awaiting approval and submission by
+                Grexotix management. No unverified descriptions or assumptions are published on this page.
               </p>
             </div>
 
-            <p className="mt-5 text-[15.5px] leading-relaxed text-body-muted">
-              For enquiries regarding VSR, please reach out directly to{' '}
-              <a href={`mailto:${SITE.emailPrimary}`} className="font-semibold text-brand-blue hover:underline">
-                {SITE.emailPrimary}
-              </a>{' '}
-              or submit a message via our contact form.
-            </p>
-
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button to="/contact-us" variant="navy">
-                Contact Our Team
+            <div className="mt-7 flex flex-wrap gap-3.5">
+              <Button to="/contact-us?type=General+Enquiry" variant="primary" size="lg">
+                Enquire About VSR
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
-              <Button to="/" variant="outline">
+              <Button to="/" variant="outlineLight" size="lg">
                 Back to Home
               </Button>
             </div>
+
+            <p className="mt-5 text-[15px] text-slate-300">
+              For direct assistance, contact{' '}
+              <a href={`mailto:${SITE.emailPrimary}`} className="font-semibold text-cyan hover:underline">
+                {SITE.emailPrimary}
+              </a>
+              .
+            </p>
           </div>
         </div>
       </section>
 
       <CtaBanner
-        eyebrow="Stay Connected"
-        title="Have Questions About Our Initiatives?"
-        description="Our team responds directly to business, institutional, and partnership enquiries."
+        eyebrow="Grexotix Edutech LLP"
+        title="Explore Our Technology, Training & Consulting Services"
+        description="Connect with our team for digital delivery, institutional programs, or collaborative initiatives."
       />
-    </>
+    </div>
   );
 }

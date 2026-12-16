@@ -6,9 +6,8 @@ import Button from '../components/ui/Button';
 import { INTERNSHIP_AREAS } from '../data/educationAndLab';
 import { api, createIdempotencyKey } from '../services/api';
 
-const INPUT_CLASS =
-  'w-full rounded-lg border border-border-subtle bg-white px-3.5 py-2.5 text-sm text-navy focus:border-cyan-dark focus:ring-2 focus:ring-cyan/20 focus:outline-none';
-const LABEL_CLASS = 'mb-1.5 block text-xs font-semibold tracking-wide text-navy uppercase';
+const INPUT_CLASS = 'gx-input';
+const LABEL_CLASS = 'gx-label';
 
 const SKILLS = ['HTML, CSS & JavaScript', 'React JS', 'Node JS', 'Angular', 'Python', 'Laravel', 'Flutter', 'WordPress / Shopify', 'Figma'];
 
@@ -97,21 +96,21 @@ export default function InternshipPage() {
         ]}
       />
 
-      <section className="bg-white py-11 sm:py-14">
+      <section className="bg-transparent py-11 sm:py-14">
         <div className="gx-container">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {INTERNSHIP_AREAS.map((area) => (
-              <div key={area.number} className="rounded-xl border border-border-subtle bg-surface-light p-5">
+              <div key={area.number} className="rounded-xl border border-border-subtle bg-white/[0.045] p-5">
                 <span className="font-heading text-xl font-extrabold text-cyan-dark">{area.number}</span>
-                <h2 className="mt-2 text-base font-bold text-navy">{area.title}</h2>
+                <h2 className="mt-2 text-base font-bold text-white">{area.title}</h2>
                 <p className="mt-1.5 text-xs leading-relaxed text-body-muted">{area.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-10 rounded-xl border border-cyan/35 bg-cyan/5 p-6">
-            <h3 className="text-base font-bold text-navy">Terms of Internship</h3>
-            <ul className="mt-3 grid grid-cols-1 gap-2.5 text-sm text-navy md:grid-cols-3">
+          <div className="mt-10 rounded-xl border border-cyan/35 bg-cyan/10 p-6">
+            <h3 className="text-base font-bold text-white">Terms of Internship</h3>
+            <ul className="mt-3 grid grid-cols-1 gap-2.5 text-sm text-white md:grid-cols-3">
               {[
                 'Flexible durations from 15 days to 6 months',
                 '30-day minimum track subject to program terms/stipend',
@@ -127,21 +126,21 @@ export default function InternshipPage() {
         </div>
       </section>
 
-      <section className="border-t border-border-subtle bg-surface-light py-16">
+      <section className="border-t border-border-subtle gx-section-alt py-16">
         <div className="gx-container max-w-3xl">
-          <div className="rounded-2xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
-            <h2 className="text-2xl font-extrabold text-navy">Apply for Internship</h2>
+          <div className="rounded-2xl border border-border-subtle bg-[#120636] p-6 shadow-[var(--shadow-card)] gx-card-hover sm:p-8">
+            <h2 className="text-2xl font-extrabold text-white">Apply for Internship</h2>
             <p className="mt-1 text-sm text-body-muted">Fill in your academic background and preferred track.</p>
 
             {state.status === 'success' && (
-              <div role="status" className="mt-5 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+              <div role="status" className="mt-5 flex items-start gap-2.5 rounded-xl border border-emerald-400/35 bg-emerald-500/15 p-4 text-sm text-emerald-100">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
                 <span>{state.message}</span>
               </div>
             )}
             {state.status === 'error' && (
-              <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-3.5 text-sm text-red-800">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
+              <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-400/35 bg-red-500/15 p-3.5 text-sm text-red-100">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
                 <span>{state.message}</span>
               </div>
             )}
@@ -230,7 +229,7 @@ export default function InternshipPage() {
                         type="button"
                         onClick={() => toggleSkill(sk)}
                         className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                          checked ? 'border-brand-primary bg-brand-primary text-white' : 'border-border-subtle bg-brand-lavender text-brand-dark hover:border-brand-primary'
+                          checked ? 'border-brand-primary bg-brand-primary text-white' : 'border-border-subtle bg-brand-lavender text-white hover:border-brand-primary'
                         }`}
                       >
                         {sk}

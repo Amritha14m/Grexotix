@@ -31,7 +31,7 @@ export default function ProgramQuickModal({ program, category, onClose }) {
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border-subtle bg-white p-6 shadow-2xl sm:p-8"
+        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border-subtle bg-[#120636] p-6 shadow-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -39,7 +39,7 @@ export default function ProgramQuickModal({ program, category, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Close program preview"
-          className="absolute top-4 right-4 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-border-subtle text-navy transition-colors hover:bg-surface-light"
+          className="absolute top-4 right-4 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-border-subtle text-white transition-colors hover:bg-white/[0.1]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -49,7 +49,7 @@ export default function ProgramQuickModal({ program, category, onClose }) {
             {category.title}
           </span>
         )}
-        <h3 id="c2c-modal-title" className="mt-3 pr-8 text-2xl font-extrabold text-navy">
+        <h3 id="c2c-modal-title" className="mt-3 pr-8 text-2xl font-extrabold text-white">
           {program.name}
         </h3>
 
@@ -63,17 +63,17 @@ export default function ProgramQuickModal({ program, category, onClose }) {
             <h4 className="text-xs font-bold tracking-wider text-brand-blue uppercase">Key Modules</h4>
             <ul className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {program.keyModules.map((mod) => (
-                <li key={mod.title} className="rounded-lg border border-border-subtle bg-surface-light p-3">
-                  <p className="font-semibold text-navy">{mod.title}</p>
+                <li key={mod.title} className="rounded-lg border border-border-subtle bg-white/[0.045] p-3">
+                  <p className="font-semibold text-white">{mod.title}</p>
                   <p className="mt-0.5 text-xs text-body-muted">{mod.detail}</p>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-xl border border-cyan/30 bg-cyan/5 p-4">
-            <h4 className="text-xs font-bold tracking-wider text-navy uppercase">Expected Learning Outcome</h4>
-            <p className="mt-1.5 flex items-start gap-2 text-navy">
+          <div className="rounded-xl border border-cyan/30 bg-cyan/10 p-4">
+            <h4 className="text-xs font-bold tracking-wider text-white uppercase">Expected Learning Outcome</h4>
+            <p className="mt-1.5 flex items-start gap-2 text-white">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-dark" aria-hidden="true" />
               <span>{program.outcome}</span>
             </p>
@@ -100,7 +100,7 @@ export default function ProgramQuickModal({ program, category, onClose }) {
           <Link
             to="/campus-to-corporate"
             onClick={onClose}
-            className="ml-auto hidden text-xs font-semibold text-body-muted hover:text-navy sm:inline"
+            className="ml-auto hidden text-xs font-semibold text-body-muted hover:text-white sm:inline"
           >
             ESC to close
           </Link>

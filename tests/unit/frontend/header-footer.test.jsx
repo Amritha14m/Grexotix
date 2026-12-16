@@ -86,14 +86,19 @@ describe('Header component', () => {
 });
 
 describe('Footer component', () => {
-  test('renders Quick Links with exact 7 links in order, smaller logo, Refrens badge, and social icons without WhatsApp', () => {
+  test('renders Quick Links with exact 7 links in order, prominent main logo, compact Refrens badge, and social icons without WhatsApp', () => {
     renderWithRouter(<Footer />);
 
-    // Reduced footer logo size (h-8, preserving aspect ratio)
+    // Prominent larger footer Grexotix logo (h-12 sm:h-14, preserving aspect ratio)
     const footerHome = screen.getByRole('link', { name: /^grexotix home$/i });
     const footerLogo = within(footerHome).getByRole('img', { name: /grexotix/i });
-    expect(footerLogo.className).toMatch(/h-8/);
+    expect(footerLogo.className).toMatch(/h-12/);
+    expect(footerLogo.className).toMatch(/sm:h-14/);
     expect(footerLogo.className).toMatch(/object-contain/);
+
+    // Compact secondary Refrens badge (w-[128px])
+    const refrensImg = screen.getByAltText(/refrens/i);
+    expect(refrensImg.className).toMatch(/w-\[128px\]/);
 
     // Quick Links heading and exact 7 links in exact order
     const quickHeading = screen.getByRole('heading', { name: /^quick links$/i });

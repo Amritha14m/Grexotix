@@ -4,9 +4,8 @@ import { C2C_PROGRAMS } from '../data/campusToCorporate';
 import { api, createIdempotencyKey } from '../services/api';
 import Button from './ui/Button';
 
-const INPUT_CLASS =
-  'w-full rounded-lg border border-border-subtle bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 transition-colors focus:border-cyan-dark focus:ring-2 focus:ring-cyan/20 focus:outline-none';
-const LABEL_CLASS = 'mb-1.5 block text-xs font-semibold tracking-wide text-navy uppercase';
+const INPUT_CLASS = 'gx-input';
+const LABEL_CLASS = 'gx-label';
 
 export default function TrainingEnquiryForm({
   defaultProgram = 'Employability Skills Development Program',
@@ -102,19 +101,19 @@ export default function TrainingEnquiryForm({
   };
 
   return (
-    <div className="rounded-xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
-      <h3 className="text-xl font-bold text-navy sm:text-2xl">{heading}</h3>
-      <p className="mt-1.5 text-sm text-body-muted">{subheading}</p>
+    <div className="gx-purple-card rounded-2xl p-6 sm:p-8">
+      <h3 className="text-[22px] font-bold text-white sm:text-[26px]">{heading}</h3>
+      <p className="mt-1.5 text-[16px] text-slate-300">{subheading}</p>
 
       {state.status === 'success' && (
-        <div role="status" className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
+        <div role="status" className="mt-5 rounded-xl border border-emerald-400/35 bg-emerald-500/15 p-4 text-emerald-100">
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" aria-hidden="true" />
             <div>
-              <p className="font-semibold">Proposal Request Received</p>
-              <p className="mt-1 text-sm">{state.message}</p>
+              <p className="font-semibold text-white">Proposal Request Received</p>
+              <p className="mt-1 text-[15px]">{state.message}</p>
               {state.referenceCode && (
-                <p className="mt-2 inline-block rounded border border-emerald-200 bg-white px-2.5 py-1 font-mono text-xs font-semibold text-emerald-800">
+                <p className="mt-2 inline-block rounded border border-emerald-300/40 bg-black/30 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-200">
                   Ref: {state.referenceCode}
                 </p>
               )}
@@ -124,8 +123,8 @@ export default function TrainingEnquiryForm({
       )}
 
       {state.status === 'error' && state.message && (
-        <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-3.5 text-sm text-red-800">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
+        <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-400/40 bg-red-500/15 p-3.5 text-[15px] text-red-100">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
           <span>{state.message}</span>
         </div>
       )}
@@ -154,7 +153,7 @@ export default function TrainingEnquiryForm({
               placeholder="College, university, school, or company"
               className={INPUT_CLASS}
             />
-            {fieldErrors.institutionName && <p className="mt-1 text-xs text-red-600">{fieldErrors.institutionName}</p>}
+            {fieldErrors.institutionName && <p className="mt-1 text-xs text-red-300">{fieldErrors.institutionName}</p>}
           </div>
 
           <div>
@@ -168,7 +167,7 @@ export default function TrainingEnquiryForm({
               placeholder="Full name & designation"
               className={INPUT_CLASS}
             />
-            {fieldErrors.contactPerson && <p className="mt-1 text-xs text-red-600">{fieldErrors.contactPerson}</p>}
+            {fieldErrors.contactPerson && <p className="mt-1 text-xs text-red-300">{fieldErrors.contactPerson}</p>}
           </div>
 
           <div>
@@ -182,7 +181,7 @@ export default function TrainingEnquiryForm({
               placeholder="coordinator@institution.edu"
               className={INPUT_CLASS}
             />
-            {fieldErrors.email && <p className="mt-1 text-xs text-red-600">{fieldErrors.email}</p>}
+            {fieldErrors.email && <p className="mt-1 text-xs text-red-300">{fieldErrors.email}</p>}
           </div>
 
           <div>
@@ -196,7 +195,7 @@ export default function TrainingEnquiryForm({
               placeholder="+91 98765 43210"
               className={INPUT_CLASS}
             />
-            {fieldErrors.phone && <p className="mt-1 text-xs text-red-600">{fieldErrors.phone}</p>}
+            {fieldErrors.phone && <p className="mt-1 text-xs text-red-300">{fieldErrors.phone}</p>}
           </div>
 
           <div className="sm:col-span-2">

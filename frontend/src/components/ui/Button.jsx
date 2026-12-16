@@ -6,20 +6,20 @@ const VARIANTS = {
   cyan:
     'bg-cyan text-navy-deep hover:bg-[#19d6f2] shadow-sm border border-transparent',
   navy:
-    'bg-navy text-white hover:bg-navy-deep shadow-sm border border-transparent',
+    'bg-[#1C1248] text-white hover:bg-[#2A1C66] shadow-sm border border-white/18',
   white:
-    'bg-white text-navy hover:bg-surface-light shadow-sm border border-transparent',
+    'bg-white text-[#101F3D] hover:bg-slate-100 shadow-sm border border-transparent',
   outline:
-    'bg-transparent text-navy border border-navy/30 hover:border-navy hover:bg-surface-light',
+    'bg-transparent text-white border border-white/35 hover:border-cyan hover:text-cyan hover:bg-white/6',
   outlineLight:
-    'bg-transparent text-white border border-white/40 hover:bg-white/12 hover:border-white',
+    'bg-transparent text-white border border-white/35 hover:border-cyan hover:text-cyan hover:bg-white/8',
   ghost:
-    'bg-transparent text-navy hover:bg-surface-light border border-transparent',
+    'bg-transparent text-white hover:bg-white/8 border border-transparent',
 };
 
 const SIZES = {
-  sm: 'px-4 py-2 text-[14px] sm:text-[15px]',
-  md: 'px-5 py-2.5 text-[15px] sm:text-[16px]',
+  sm: 'px-4 py-2 text-[14.5px] sm:text-[15px]',
+  md: 'px-5 py-3 text-[15px] sm:text-[16px]',
   lg: 'px-6 py-3.5 text-[15.5px] sm:text-[17px]',
 };
 
@@ -34,7 +34,7 @@ export default function Button({
   ...props
 }) {
   const classes = [
-    'inline-flex items-center justify-center gap-2 rounded-lg font-heading font-semibold leading-none whitespace-nowrap transition-colors duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan',
+    'gx-btn-hover inline-flex items-center justify-center gap-2 rounded-lg font-heading font-semibold leading-none whitespace-nowrap cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan',
     VARIANTS[variant] || VARIANTS.primary,
     SIZES[size] || SIZES.md,
     className,

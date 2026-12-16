@@ -31,7 +31,7 @@ export default function BlogPostPage() {
         ]}
       />
 
-      <article className="bg-white py-11 sm:py-14">
+      <article className="bg-[#120636] py-11 sm:py-14">
         <div className="gx-container max-w-4xl">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4 text-xs text-body-muted">
             <div className="flex items-center gap-4">
@@ -44,7 +44,7 @@ export default function BlogPostPage() {
                 {post.readTime}
               </span>
             </div>
-            <Link to="/blog" className="inline-flex items-center gap-1 font-semibold text-brand-blue hover:text-navy">
+            <Link to="/blog" className="inline-flex items-center gap-1 font-semibold text-brand-blue hover:text-white">
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               All Articles
             </Link>
@@ -59,7 +59,7 @@ export default function BlogPostPage() {
           <div className="mt-8 space-y-8">
             {post.sections.map((sec) => (
               <section key={sec.heading}>
-                <h2 className="text-xl font-extrabold text-navy sm:text-2xl">{sec.heading}</h2>
+                <h2 className="text-xl font-extrabold text-white sm:text-2xl">{sec.heading}</h2>
                 {sec.paragraphs?.map((p) => (
                   <p key={p} className="mt-3 text-[15.5px] leading-relaxed text-body">{p}</p>
                 ))}
@@ -85,9 +85,9 @@ export default function BlogPostPage() {
                       </thead>
                       <tbody className="divide-y divide-border-subtle">
                         {sec.table.rows.map((row) => (
-                          <tr key={row[0]} className="bg-white even:bg-surface-light/60">
+                          <tr key={row[0]} className="bg-[#120636] even:bg-white/[0.045]">
                             {row.map((cell, i) => (
-                              <td key={cell} className={`px-4 py-3 ${i === 0 ? 'font-bold text-navy' : 'text-body'}`}>
+                              <td key={cell} className={`px-4 py-3 ${i === 0 ? 'font-bold text-white' : 'text-body'}`}>
                                 {cell}
                               </td>
                             ))}
@@ -102,16 +102,16 @@ export default function BlogPostPage() {
           </div>
 
           <div className="mt-14 border-t border-border-subtle pt-10">
-            <h3 className="text-lg font-extrabold text-navy">More Insights</h3>
+            <h3 className="text-lg font-extrabold text-white">More Insights</h3>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {others.map((o) => (
                 <Link
                   key={o.slug}
                   to={`/blog/${o.slug}`}
-                  className="rounded-xl border border-border-subtle bg-surface-light p-5 transition-colors hover:border-cyan/60 hover:bg-white"
+                  className="rounded-xl border border-border-subtle bg-white/[0.045] p-5 transition-colors hover:border-cyan/60 hover:bg-white/[0.08]"
                 >
                   <p className="text-xs font-semibold text-brand-blue">{o.category} · {o.date}</p>
-                  <p className="mt-1.5 text-base font-bold text-navy">{o.title}</p>
+                  <p className="mt-1.5 text-base font-bold text-white">{o.title}</p>
                 </Link>
               ))}
             </div>

@@ -48,34 +48,40 @@ export default function Footer() {
   };
 
   return (
-    <footer className="gx-purple-gradient text-white">
+    <footer className="border-t border-white/12 bg-[#060024] text-white">
       <div className="gx-container grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12 lg:py-14">
-        {/* Col 1: Brand + Official Contact + Follow Us */}
+        {/* Col 1: Prominent Grexotix Logo + Contact Details + Follow Us */}
         <div className="lg:col-span-4">
           <Link
             to="/"
-            className="inline-flex items-center rounded-md bg-white px-3 py-1.5"
+            className="inline-flex items-center rounded-lg bg-white px-4 py-2.5 transition-transform duration-200 hover:scale-[1.02]"
             aria-label="Grexotix Home"
           >
             <img
               src={SITE.logo}
               alt="Grexotix — Enhancing Innovation"
-              className="h-8 w-auto object-contain"
-              width="128"
-              height="46"
+              className="h-12 w-auto object-contain sm:h-14"
+              width="220"
+              height="80"
             />
           </Link>
 
-          <ul className="mt-5 space-y-3 text-[14.5px] leading-relaxed text-white/90">
+          <ul className="mt-6 space-y-3 text-[15px] leading-relaxed text-slate-200">
             <li>
-              <a href={SITE.phoneHref} className="inline-flex items-center gap-2.5 transition-colors hover:text-brand-teal-light">
-                <Phone className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+              <a
+                href={SITE.phoneHref}
+                className="gx-footer-link inline-flex items-center gap-2.5"
+              >
+                <Phone className="h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
                 <span>{SITE.phoneDisplay}</span>
               </a>
             </li>
             <li>
-              <a href={`mailto:${SITE.emailPrimary}`} className="inline-flex items-center gap-2.5 transition-colors hover:text-brand-teal-light">
-                <Mail className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+              <a
+                href={`mailto:${SITE.emailPrimary}`}
+                className="gx-footer-link inline-flex items-center gap-2.5"
+              >
+                <Mail className="h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
                 <span>{SITE.emailPrimary}</span>
               </a>
             </li>
@@ -84,14 +90,14 @@ export default function Footer() {
                 href={SITE.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 text-[#7AE99B] transition-colors hover:underline"
+                className="gx-footer-link inline-flex items-center gap-2.5 text-[#5CE888]"
               >
                 <WhatsAppGlyphIcon className="h-4 w-4 shrink-0" />
                 <span>WhatsApp</span>
               </a>
             </li>
             <li className="flex items-start gap-2.5">
-              <MapPin className="mt-1 h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+              <MapPin className="mt-1 h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
               <span>
                 {SITE.address.line1} {SITE.address.line2} {SITE.address.line3}
               </span>
@@ -99,8 +105,8 @@ export default function Footer() {
           </ul>
 
           <div className="mt-6">
-            <p className="font-heading text-sm font-bold text-white">Follow us:</p>
-            <div className="mt-3 flex items-center gap-2.5" aria-label="Social media links">
+            <p className="font-heading text-[14.5px] font-bold text-white">Follow us:</p>
+            <div className="mt-3 flex items-center gap-3" aria-label="Social media links">
               {SOCIAL_LINKS.map(({ label, href, Icon }) => (
                 <a
                   key={label}
@@ -109,28 +115,25 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-navy transition-colors hover:bg-cyan hover:text-navy-deep"
+                  className="gx-btn-hover inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#101F3D] hover:bg-cyan hover:text-navy-deep"
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-4.5 w-4.5" />
                 </a>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Col 2: Quick Links */}
+        {/* Col 2: Quick Links (exact 7 approved links) */}
         <div className="lg:col-span-2">
-          <h3 className="font-heading text-[16px] font-bold tracking-wider text-white uppercase">
+          <h3 className="font-heading text-[17px] font-bold tracking-wider text-white uppercase">
             Quick Links
           </h3>
-          <ul className="mt-5 space-y-3 text-[14.5px]">
+          <ul className="mt-5 space-y-3 text-[15px]">
             {FOOTER_LINKS.map(([label, to]) => (
               <li key={to}>
-                <Link
-                  to={to}
-                  className="inline-flex items-center gap-2 text-white/85 transition-colors hover:text-brand-teal-light"
-                >
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-brand-teal-light" aria-hidden="true" />
+                <Link to={to} className="gx-footer-link inline-flex items-center gap-2 text-slate-200">
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-cyan" aria-hidden="true" />
                   <span>{label}</span>
                 </Link>
               </li>
@@ -138,19 +141,16 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Col 3: SUPPORT */}
+        {/* Col 3: Support */}
         <div className="lg:col-span-3">
-          <h3 className="font-heading text-[16px] font-bold tracking-wider text-white uppercase">
+          <h3 className="font-heading text-[17px] font-bold tracking-wider text-white uppercase">
             Support
           </h3>
-          <ul className="mt-5 space-y-3 text-[14.5px]">
+          <ul className="mt-5 space-y-3 text-[15px]">
             {FOOTER_SUPPORT.map(([label, to]) => (
               <li key={to}>
-                <Link
-                  to={to}
-                  className="inline-flex items-center gap-2 text-white/85 transition-colors hover:text-brand-teal-light"
-                >
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-brand-teal-light" aria-hidden="true" />
+                <Link to={to} className="gx-footer-link inline-flex items-center gap-2 text-slate-200">
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-cyan" aria-hidden="true" />
                   <span>{label}</span>
                 </Link>
               </li>
@@ -158,12 +158,12 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Col 4: Newsletter + Refrens Badge */}
+        {/* Col 4: Newsletter + Reduced Secondary Refrens Logo */}
         <div className="lg:col-span-3">
-          <h3 className="font-heading text-[16px] font-bold tracking-wider text-white uppercase">
+          <h3 className="font-heading text-[17px] font-bold tracking-wider text-white uppercase">
             Subscribe to our newsletter!
           </h3>
-          <p className="mt-3 text-[14.5px] text-white/85">
+          <p className="mt-3 text-[15px] text-slate-300">
             Get the latest update of our company
           </p>
 
@@ -179,7 +179,7 @@ export default function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
-                className="mt-1.5 w-full rounded-md border border-white/25 bg-white px-3.5 py-2.5 text-sm text-brand-charcoal placeholder:text-slate-500 focus:border-brand-teal focus:outline-none"
+                className="gx-input mt-1.5 text-[15px]"
               />
             </div>
             <input
@@ -194,37 +194,38 @@ export default function Footer() {
             <button
               type="submit"
               disabled={status.state === 'loading'}
-              className="inline-flex cursor-pointer items-center justify-center rounded-md bg-white px-6 py-2.5 font-heading text-sm font-bold text-brand-primary transition-colors hover:bg-brand-lavender disabled:opacity-60"
+              className="gx-btn-hover inline-flex cursor-pointer items-center justify-center rounded-lg bg-orange-cta px-6 py-2.5 font-heading text-[15px] font-bold text-white hover:bg-orange-hover disabled:opacity-60"
             >
               {status.state === 'loading' ? 'Submitting...' : 'Submit'}
             </button>
 
             {status.state === 'success' && (
-              <p role="status" className="flex items-center gap-1.5 text-xs text-emerald-200">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <p role="status" className="flex items-center gap-1.5 text-sm text-emerald-300">
+                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {status.message}
               </p>
             )}
             {status.state === 'error' && (
-              <p role="alert" className="text-xs text-amber-200">
+              <p role="alert" className="text-sm text-amber-300">
                 {status.message}
               </p>
             )}
           </form>
 
+          {/* Secondary Reference Badge — deliberately compact */}
           <a
             href={SITE.refrensUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-block overflow-hidden rounded-lg transition-opacity hover:opacity-90"
+            className="mt-6 inline-block overflow-hidden rounded-md opacity-80 transition-opacity duration-200 hover:opacity-100"
             aria-label="Accounting Powered by Refrens.com"
           >
             <img
               src={SITE.refrensBadge}
               alt="Accounting Powered by Refrens.com"
-              className="h-auto w-[210px] object-contain"
-              width="210"
-              height="68"
+              className="h-auto w-[128px] object-contain"
+              width="128"
+              height="42"
               loading="lazy"
             />
           </a>
@@ -232,8 +233,8 @@ export default function Footer() {
       </div>
 
       {/* Bottom Copyright Strip */}
-      <div className="border-t border-white/15 bg-black/15">
-        <div className="gx-container py-4 text-center text-[13.5px] text-white/85">
+      <div className="border-t border-white/10 bg-black/25">
+        <div className="gx-container py-4 text-center text-[14px] text-slate-300">
           <p>© {new Date().getFullYear()} Grexotix Edutech. All Rights Reserved.</p>
         </div>
       </div>

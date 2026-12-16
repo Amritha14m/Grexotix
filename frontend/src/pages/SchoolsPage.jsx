@@ -36,32 +36,32 @@ export default function SchoolsPage() {
         }
       />
 
-      <section className="bg-white py-11 sm:py-14">
+      <section className="bg-transparent py-11 sm:py-14">
         <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <img
               src={assetUrl('/images/photos/schools-holistic.jpg')}
               alt="Teacher guiding Indian school students on a hands-on STEM and digital learning project"
-              className="aspect-[16/10] w-full rounded-2xl border border-border-subtle object-cover shadow-[var(--shadow-card)]"
+              className="aspect-[16/10] w-full rounded-2xl border border-border-subtle object-cover shadow-[var(--shadow-card)] gx-card-hover"
             />
           </div>
           <div className="lg:col-span-6">
             <p className="text-xs font-bold tracking-[0.14em] text-brand-blue uppercase">Whole-Child Development</p>
-            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[34px]">
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">
               Skills Beyond Textbooks, Starting at the Right Age
             </h2>
             <p className="mt-3 text-[16px] leading-relaxed text-body-muted">
               Our grade-wise learning pathway balances strong foundational academics with age-appropriate coding, AI
               literacy, design thinking, public speaking, emotional awareness, yoga/fitness, and civic integrity.
             </p>
-            <div className="mt-5 grid grid-cols-2 gap-3 text-sm font-semibold text-navy">
+            <div className="mt-5 grid grid-cols-2 gap-3 text-sm font-semibold text-white">
               {[
                 'STEM & Coding Labs',
                 'AI & Robotics Basics',
                 'Communication & EI',
                 'Leadership & Ethics',
               ].map((tag) => (
-                <div key={tag} className="flex items-center gap-2 rounded-lg border border-border-subtle bg-surface-light px-3.5 py-2.5">
+                <div key={tag} className="flex items-center gap-2 rounded-lg border border-border-subtle bg-white/[0.045] px-3.5 py-2.5">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-dark" aria-hidden="true" />
                   <span>{tag}</span>
                 </div>
@@ -71,10 +71,10 @@ export default function SchoolsPage() {
         </div>
       </section>
 
-      <section className="border-t border-border-subtle bg-surface-light py-12 sm:py-14">
+      <section className="border-t border-border-subtle gx-section-alt py-12 sm:py-14">
         <div className="gx-container">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-[26px] leading-tight font-extrabold text-navy sm:text-[34px]">Grade-Wise Learning Journey</h2>
+            <h2 className="text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">Grade-Wise Learning Journey</h2>
             <p className="mt-2 text-sm text-body-muted">Select a grade band to explore focus areas, key modules, and student outcomes.</p>
           </div>
 
@@ -94,8 +94,8 @@ export default function SchoolsPage() {
                   onClick={() => setActiveId(g.id)}
                   className={`cursor-pointer rounded-lg border px-4 py-2.5 text-sm font-bold transition-all ${
                     selected
-                      ? 'border-navy bg-navy text-white shadow-sm'
-                      : 'border-border-subtle bg-white text-navy hover:border-cyan'
+                      ? 'border-cyan bg-cyan text-navy-deep shadow-sm'
+                      : 'border-border-subtle bg-[#120636] text-white hover:border-cyan'
                   }`}
                 >
                   {g.label}
@@ -104,27 +104,27 @@ export default function SchoolsPage() {
             })}
           </div>
 
-          <div role="tabpanel" className="mx-auto mt-8 max-w-4xl rounded-2xl border border-border-subtle bg-white p-7 shadow-[var(--shadow-card)] sm:p-9">
+          <div role="tabpanel" className="mx-auto mt-8 max-w-4xl rounded-2xl border border-border-subtle bg-[#120636] p-7 shadow-[var(--shadow-card)] gx-card-hover sm:p-9">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="rounded-full bg-cyan/15 px-3 py-1 text-xs font-bold text-navy">{current.label}</span>
+              <span className="rounded-full bg-cyan/15 px-3 py-1 text-xs font-bold text-navy-deep">{current.label}</span>
               <span className="text-xs font-semibold tracking-wider text-brand-blue uppercase">{current.stage}</span>
             </div>
-            <h3 className="mt-3 text-2xl font-extrabold text-navy">{current.stage}</h3>
+            <h3 className="mt-3 text-2xl font-extrabold text-white">{current.stage}</h3>
             <p className="mt-2 text-[15px] text-body-muted">
-              <strong className="text-navy">Focus:</strong> {current.focus}
+              <strong className="text-white">Focus:</strong> {current.focus}
             </p>
 
             <h4 className="mt-6 text-xs font-bold tracking-wider text-brand-blue uppercase">What Students Learn</h4>
             <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {current.learnings.map((l) => (
-                <li key={l} className="flex items-start gap-2.5 rounded-lg border border-border-subtle bg-surface-light p-3 text-sm text-navy">
+                <li key={l} className="flex items-start gap-2.5 rounded-lg border border-border-subtle bg-white/[0.045] p-3 text-sm text-white">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-dark" aria-hidden="true" />
                   <span>{l}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-6 flex items-start gap-3 rounded-xl border border-cyan/35 bg-cyan/5 p-4 text-sm text-navy">
+            <div className="mt-6 flex items-start gap-3 rounded-xl border border-cyan/35 bg-cyan/10 p-4 text-sm text-navy-deep">
               <Target className="mt-0.5 h-5 w-5 shrink-0 text-cyan-dark" aria-hidden="true" />
               <div>
                 <span className="font-bold">Outcome: </span>

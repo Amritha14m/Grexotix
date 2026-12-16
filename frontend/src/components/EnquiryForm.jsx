@@ -4,9 +4,8 @@ import { COUNTRIES, ENQUIRY_TYPES, INTERESTED_SERVICES } from '../data/site';
 import { api, createIdempotencyKey } from '../services/api';
 import Button from './ui/Button';
 
-const INPUT_CLASS =
-  'w-full rounded-lg border border-border-subtle bg-white px-3.5 py-2.5 text-[15px] text-navy placeholder:text-slate-400 transition-colors focus:border-cyan-dark focus:ring-2 focus:ring-cyan/20 focus:outline-none';
-const LABEL_CLASS = 'mb-1.5 block text-[13px] font-semibold tracking-wide text-navy uppercase';
+const INPUT_CLASS = 'gx-input';
+const LABEL_CLASS = 'gx-label';
 
 export default function EnquiryForm({
   compact = false,
@@ -103,21 +102,21 @@ export default function EnquiryForm({
   };
 
   return (
-    <div className="rounded-xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)] sm:p-7">
-      <div className="mb-5">
-        <h2 className="text-[22px] font-extrabold text-navy sm:text-[26px]">{title}</h2>
-        <p className="mt-1.5 text-[15.5px] text-body-muted">{subtitle}</p>
+    <div className="gx-purple-card rounded-2xl p-6 sm:p-8">
+      <div className="mb-6">
+        <h2 className="text-[24px] font-extrabold text-white sm:text-[28px]">{title}</h2>
+        <p className="mt-1.5 text-[16px] text-slate-300 sm:text-[17px]">{subtitle}</p>
       </div>
 
       {state.status === 'success' && (
-        <div role="status" className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
+        <div role="status" className="mb-5 rounded-xl border border-emerald-400/35 bg-emerald-500/15 p-4 text-emerald-100">
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" aria-hidden="true" />
             <div>
-              <p className="font-semibold">Enquiry Submitted Successfully</p>
-              <p className="mt-1 text-[15px]">{state.message}</p>
+              <p className="font-semibold text-white">Enquiry Submitted Successfully</p>
+              <p className="mt-1 text-[15.5px]">{state.message}</p>
               {state.referenceCode && (
-                <p className="mt-2 inline-block rounded border border-emerald-200 bg-white px-2.5 py-1 font-mono text-xs font-semibold text-emerald-800">
+                <p className="mt-2 inline-block rounded border border-emerald-300/40 bg-black/30 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-200">
                   Ref: {state.referenceCode}
                 </p>
               )}
@@ -127,8 +126,8 @@ export default function EnquiryForm({
       )}
 
       {state.status === 'error' && state.message && (
-        <div role="alert" className="mb-5 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-3.5 text-[15px] text-red-800">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
+        <div role="alert" className="mb-5 flex items-start gap-2.5 rounded-lg border border-red-400/40 bg-red-500/15 p-3.5 text-[15.5px] text-red-100">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
           <span>{state.message}</span>
         </div>
       )}
@@ -157,7 +156,7 @@ export default function EnquiryForm({
               placeholder="Your full name"
               className={INPUT_CLASS}
             />
-            {fieldErrors.fullName && <p className="mt-1 text-xs text-red-600">{fieldErrors.fullName}</p>}
+            {fieldErrors.fullName && <p className="mt-1 text-xs text-red-300">{fieldErrors.fullName}</p>}
           </div>
 
           <div>
@@ -183,7 +182,7 @@ export default function EnquiryForm({
               placeholder="name@organisation.com"
               className={INPUT_CLASS}
             />
-            {fieldErrors.email && <p className="mt-1 text-xs text-red-600">{fieldErrors.email}</p>}
+            {fieldErrors.email && <p className="mt-1 text-xs text-red-300">{fieldErrors.email}</p>}
           </div>
 
           <div>
@@ -197,7 +196,7 @@ export default function EnquiryForm({
               placeholder="+91 98765 43210"
               className={INPUT_CLASS}
             />
-            {fieldErrors.phone && <p className="mt-1 text-xs text-red-600">{fieldErrors.phone}</p>}
+            {fieldErrors.phone && <p className="mt-1 text-xs text-red-300">{fieldErrors.phone}</p>}
           </div>
 
           {!compact && (
@@ -258,7 +257,7 @@ export default function EnquiryForm({
             placeholder="Tell us about your project, training goals, audience, or questions..."
             className={INPUT_CLASS}
           />
-          {fieldErrors.message && <p className="mt-1 text-xs text-red-600">{fieldErrors.message}</p>}
+          {fieldErrors.message && <p className="mt-1 text-xs text-red-300">{fieldErrors.message}</p>}
         </div>
 
         <Button type="submit" variant="primary" size="lg" disabled={state.status === 'loading'} className="w-full sm:w-auto">

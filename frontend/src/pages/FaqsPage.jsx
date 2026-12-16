@@ -23,12 +23,12 @@ export default function FaqsPage() {
         breadcrumbs={[{ label: 'FAQs' }]}
       />
 
-      <section className="bg-surface-light py-12 sm:py-14">
+      <section className="gx-section-alt py-12 sm:py-14">
         <div className="gx-container max-w-4xl space-y-10">
           {FAQ_CATEGORIES.map((cat, ci) => (
             <div key={cat.title}>
-              <h2 className="text-xl font-extrabold text-navy sm:text-2xl">{cat.title}</h2>
-              <div className="mt-4 divide-y divide-border-subtle overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[var(--shadow-card)]">
+              <h2 className="text-xl font-extrabold text-white sm:text-2xl">{cat.title}</h2>
+              <div className="mt-4 divide-y divide-border-subtle overflow-hidden rounded-2xl border border-border-subtle bg-[#120636] shadow-[var(--shadow-card)] gx-card-hover">
                 {cat.items.map((item, ii) => {
                   const key = `${ci}-${ii}`;
                   const open = openKey === key;
@@ -38,16 +38,16 @@ export default function FaqsPage() {
                         type="button"
                         aria-expanded={open}
                         onClick={() => setOpenKey(open ? '' : key)}
-                        className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-surface-light sm:px-6"
+                        className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-white/[0.1] sm:px-6"
                       >
-                        <span className="text-[15px] font-bold text-navy">{item.q}</span>
+                        <span className="text-[15px] font-bold text-white">{item.q}</span>
                         <ChevronDown
                           className={`h-5 w-5 shrink-0 text-brand-blue transition-transform ${open ? 'rotate-180' : ''}`}
                           aria-hidden="true"
                         />
                       </button>
                       {open && (
-                        <div className="border-t border-slate-100 bg-surface-light/40 px-5 py-4 text-sm leading-relaxed text-body sm:px-6">
+                        <div className="border-t border-white/10 bg-white/[0.045] px-5 py-4 text-sm leading-relaxed text-body sm:px-6">
                           {item.a}
                         </div>
                       )}

@@ -140,13 +140,13 @@ export default function DigitalStudioHero() {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* LEFT: Clean Brand Headline + Primary CTA (small boxed eyebrow removed per management feedback) */}
           <div className="relative z-20 lg:col-span-6">
-            <h1 className="font-heading text-[30px] leading-[1.14] font-extrabold tracking-tight text-white sm:text-[36px] lg:text-[42px] xl:text-[46px]">
+            <h1 className="font-heading text-[30px] leading-[1.12] font-extrabold tracking-tight text-white sm:text-[38px] lg:text-[46px] xl:text-[48px]">
               BUILDING DIGITAL EXPERIENCES.{' '}
               <span className="text-brand-teal-light">EMPOWERING BUSINESSES.</span>{' '}
               CREATING THE FUTURE.
             </h1>
 
-            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-brand-lavender sm:text-[17px] lg:text-[18px]">
+            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-slate-200 sm:text-[17.5px] lg:text-[18.5px]">
               From web development, creative design, and digital marketing to AI automation, product engineering, and
               education &amp; training, Grexotix transforms ideas into practical solutions.
             </p>

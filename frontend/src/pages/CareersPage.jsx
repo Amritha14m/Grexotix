@@ -17,9 +17,8 @@ import { JOB_OPENINGS } from '../data/educationAndLab';
 import { SITE } from '../data/site';
 import { api, createIdempotencyKey } from '../services/api';
 
-const INPUT_CLASS =
-  'w-full rounded-lg border border-border-subtle bg-white px-3.5 py-2.5 text-sm text-navy focus:border-cyan-dark focus:ring-2 focus:ring-cyan/20 focus:outline-none';
-const LABEL_CLASS = 'mb-1.5 block text-xs font-semibold tracking-wide text-navy uppercase';
+const INPUT_CLASS = 'gx-input';
+const LABEL_CLASS = 'gx-label';
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = ['.pdf', '.doc', '.docx'];
@@ -158,11 +157,11 @@ export default function CareersPage() {
         ]}
       />
 
-      <section className="bg-white py-11 sm:py-14">
+      <section className="bg-transparent py-11 sm:py-14">
         <div className="gx-container">
           <div className="flex flex-wrap gap-2">
             {VALUES.map((v) => (
-              <span key={v} className="rounded-full border border-cyan/30 bg-cyan/10 px-4 py-1.5 text-xs font-bold text-navy">
+              <span key={v} className="rounded-full border border-cyan/30 bg-cyan/10 px-4 py-1.5 text-xs font-bold text-navy-deep">
                 {v}
               </span>
             ))}
@@ -172,13 +171,13 @@ export default function CareersPage() {
             {WHY_WORK.map((w) => (
               <div key={w.num} className="gx-glass-light rounded-xl p-5">
                 <span className="font-heading text-xl font-extrabold text-cyan-dark">{w.num}</span>
-                <h2 className="mt-2 text-base font-bold text-navy">{w.title}</h2>
+                <h2 className="mt-2 text-base font-bold text-white">{w.title}</h2>
                 <p className="mt-1.5 text-sm text-body-muted">{w.desc}</p>
               </div>
             ))}
           </div>
 
-          <h2 className="mt-14 text-2xl font-extrabold text-navy">Current Openings</h2>
+          <h2 className="mt-14 text-2xl font-extrabold text-white">Current Openings</h2>
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
             {JOB_OPENINGS.map((job) => (
               <div key={job.title} className="gx-glass-light rounded-2xl p-6">
@@ -189,7 +188,7 @@ export default function CareersPage() {
                     {job.location}
                   </span>
                 </div>
-                <h3 className="mt-4 text-xl font-extrabold text-navy">{job.title}</h3>
+                <h3 className="mt-4 text-xl font-extrabold text-white">{job.title}</h3>
                 <p className="mt-1 text-xs font-semibold text-brand-blue">Experience Needed: {job.experience}</p>
                 <ul className="mt-4 space-y-1.5 text-sm text-body">
                   {job.skills.map((sk) => (
@@ -215,24 +214,24 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section id="apply-form" className="scroll-mt-20 border-t border-border-subtle bg-surface-light py-14 sm:py-16">
+      <section id="apply-form" className="scroll-mt-20 border-t border-border-subtle bg-white/[0.045] py-14 sm:py-16">
         <div className="gx-container max-w-3xl">
-          <div className="gx-glass-light rounded-2xl bg-white p-6 sm:p-8">
-            <h2 className="text-2xl font-extrabold text-navy">Submit Your Application</h2>
+          <div className="gx-glass-light rounded-2xl bg-[#120636] p-6 sm:p-8">
+            <h2 className="text-2xl font-extrabold text-white">Submit Your Application</h2>
             <p className="mt-1 text-sm text-body-muted">
               Upload your resume or portfolio in PDF, DOC, or DOCX format (maximum 5 MB). Files are stored privately
               and accessed only by authorized Grexotix administrators.
             </p>
 
             {state.status === 'success' && (
-              <div role="status" className="mt-5 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+              <div role="status" className="mt-5 flex items-start gap-2.5 rounded-xl border border-emerald-400/35 bg-emerald-500/15 p-4 text-sm text-emerald-100">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
                 <span>{state.message}</span>
               </div>
             )}
             {state.status === 'error' && (
-              <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-3.5 text-sm text-red-800">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
+              <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-400/35 bg-red-500/15 p-3.5 text-sm text-red-100">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
                 <span>{state.message}</span>
               </div>
             )}
@@ -288,23 +287,23 @@ export default function CareersPage() {
                   <button
                     type="button"
                     onClick={triggerReplace}
-                    className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border-subtle bg-surface-light/80 px-4 py-6 text-center transition-colors hover:border-cyan-dark hover:bg-cyan/5"
+                    className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border-subtle bg-white/[0.045] px-4 py-6 text-center transition-colors hover:border-cyan-dark hover:bg-cyan/10"
                   >
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-primary text-white">
                       <Upload className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <span className="text-sm font-bold text-navy">Choose PDF, DOC, or DOCX file</span>
+                    <span className="text-sm font-bold text-white">Choose PDF, DOC, or DOCX file</span>
                     <span className="text-xs text-body-muted">Maximum file size: 5 MB · Stored securely</span>
                   </button>
                 ) : (
-                  <div className="flex flex-col gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col gap-3 rounded-xl border border-emerald-400/35 bg-emerald-500/15 p-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300">
                         <FileText className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-bold text-navy">{resumeFile.name}</p>
-                        <p className="text-xs font-medium text-emerald-700">
+                        <p className="truncate text-sm font-bold text-white">{resumeFile.name}</p>
+                        <p className="text-xs font-medium text-emerald-300">
                           Ready to upload · {formatBytes(resumeFile.size)}
                         </p>
                       </div>
@@ -313,7 +312,7 @@ export default function CareersPage() {
                       <button
                         type="button"
                         onClick={triggerReplace}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border-subtle bg-white px-3 py-1.5 text-xs font-semibold text-navy hover:bg-surface-light"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border-subtle bg-[#120636] px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/[0.1]"
                       >
                         <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                         Replace
@@ -322,7 +321,7 @@ export default function CareersPage() {
                         type="button"
                         onClick={removeFile}
                         aria-label="Remove selected resume"
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-400/35 bg-[#120636] px-3 py-1.5 text-xs font-semibold text-red-300 hover:bg-red-500/15"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         Remove
@@ -332,7 +331,7 @@ export default function CareersPage() {
                 )}
 
                 {fileError && (
-                  <p role="alert" className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-red-600">
+                  <p role="alert" className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-red-300">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     {fileError}
                   </p>

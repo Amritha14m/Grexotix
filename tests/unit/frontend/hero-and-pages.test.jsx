@@ -133,7 +133,7 @@ describe('New pages: Our Achievement, VSR, Client Testimonials, Our Network', ()
 
   test('ClientTestimonialsPage displays verified reviews and management approval note', () => {
     renderWithRouter(<ClientTestimonialsPage />, '/client-testimonials');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/verified feedback/i);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/client testimonials/i);
     expect(screen.getByText('Saranya Kanagaraj')).toBeInTheDocument();
     expect(screen.getByText(/corporate client testimonials/i)).toBeInTheDocument();
   });
@@ -196,7 +196,7 @@ describe('CareersPage resume upload control', () => {
 });
 
 describe('PageHero breadcrumbs', () => {
-  test('renders accessible readable breadcrumbs with links and current page', () => {
+  test('renders compact Home / Current Page breadcrumb directly below title without intermediate labels', () => {
     renderWithRouter(
       <PageHero
         title="Campus to Corporate"
@@ -207,10 +207,12 @@ describe('PageHero breadcrumbs', () => {
       />,
     );
     const nav = screen.getByRole('navigation', { name: /breadcrumb/i });
-    expect(nav.className).toMatch(/text-\[13\.5px\]/);
-    expect(nav.className).toMatch(/sm:text-\[15px\]/);
+    expect(nav.className).toMatch(/text-\[12\.5px\]/);
+    expect(nav.className).toMatch(/sm:text-\[13\.5px\]/);
     expect(within(nav).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+    expect(within(nav).queryByText('Education & Training')).not.toBeInTheDocument();
     expect(within(nav).getByText('Campus to Corporate')).toHaveAttribute('aria-current', 'page');
+    expect(nav.textContent).toBe('Home/Campus to Corporate');
   });
 });
 

@@ -9,30 +9,24 @@ export default function CtaBanner({
   primaryTo = '/contact-us',
   secondaryLabel = 'Explore Our Services',
   secondaryTo = '/services',
-  surface = 'default',
 }) {
-  const surfaceClass =
-    surface === 'transparent'
-      ? 'bg-transparent border-t border-white/15'
-      : 'gx-purple-gradient';
-
   return (
-    <section className={`${surfaceClass} relative overflow-hidden py-12 text-white sm:py-14 lg:py-16`}>
+    <section className="relative overflow-hidden border-t border-white/10 bg-[#08022B]/55 py-14 text-white sm:py-16 lg:py-18">
       <div className="gx-container relative text-center">
         {eyebrow && (
-          <p className="mb-2.5 font-heading text-sm font-bold tracking-[0.14em] text-brand-teal-light uppercase">
+          <p className="mb-2.5 font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
             {eyebrow}
           </p>
         )}
-        <h2 className="mx-auto max-w-3xl text-[26px] leading-tight font-extrabold tracking-tight text-white sm:text-[34px] lg:text-[40px]">
+        <h2 className="mx-auto max-w-3xl text-[26px] leading-tight font-extrabold tracking-tight text-white sm:text-[32px] lg:text-[38px]">
           {title}
         </h2>
         {description && (
-          <p className="mx-auto mt-3.5 max-w-2xl text-[15.5px] leading-relaxed text-brand-lavender/95 sm:text-[17px]">
+          <p className="mx-auto mt-4 max-w-2xl text-[16.5px] leading-relaxed text-slate-200 sm:text-[18px]">
             {description}
           </p>
         )}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
           <Button to={primaryTo} variant="primary" size="lg">
             {primaryLabel}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -51,7 +51,7 @@ export default function EducationPage() {
         breadcrumbs={[{ label: 'Education & Training' }]}
       />
 
-      <section className="bg-white py-12 sm:py-14">
+      <section className="bg-transparent py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-6 md:grid-cols-2">
           {TRACKS.map((track) => {
             const Icon = track.icon;
@@ -59,18 +59,18 @@ export default function EducationPage() {
               <Link
                 key={track.title}
                 to={track.to}
-                className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface-light/70 p-7 transition-all hover:-translate-y-1 hover:border-cyan/60 hover:bg-white hover:shadow-[var(--shadow-card-hover)]"
+                className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-white/[0.045] p-7 transition-all hover:-translate-y-1 hover:border-cyan/60 hover:bg-white/[0.08] hover:shadow-[var(--shadow-card-hover)]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-cyan group-hover:bg-cyan group-hover:text-navy-deep">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>
-                    <span className="rounded-full bg-cyan/15 px-3 py-1 text-xs font-bold text-navy">
+                    <span className="rounded-full bg-cyan/15 px-3 py-1 text-xs font-bold text-navy-deep">
                       {track.badge}
                     </span>
                   </div>
-                  <h2 className="mt-5 text-xl font-extrabold text-navy group-hover:text-brand-blue">{track.title}</h2>
+                  <h2 className="mt-5 text-xl font-extrabold text-white group-hover:text-brand-blue">{track.title}</h2>
                   <p className="mt-2.5 text-sm leading-relaxed text-body-muted">{track.desc}</p>
                 </div>
                 <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-brand-blue">

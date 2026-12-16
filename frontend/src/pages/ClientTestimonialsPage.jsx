@@ -1,80 +1,99 @@
-import { ArrowRight, Info, Star } from 'lucide-react';
+import { Info, Star } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/ui/PageHero';
-import Button from '../components/ui/Button';
 import CtaBanner from '../components/CtaBanner';
 import { GOOGLE_REVIEWS_SUMMARY, TESTIMONIALS } from '../data/site';
 
 export default function ClientTestimonialsPage() {
   return (
-    <>
+    <div className="gx-purple-page text-white">
       <Seo
-        title="Client Testimonials — Verified Reviews"
-        description="Read verified Google reviews and feedback from learners, interns, and clients who have worked with Grexotix Edutech LLP."
+        title="Client Testimonials — Verified Reviews & Feedback"
+        description="Read verified Google reviews from Grexotix learners, interns, and clients. Additional corporate client quotes are queued for management approval."
         path="/client-testimonials"
       />
 
       <PageHero
-        eyebrow="Client Testimonials"
-        title="Verified Feedback From"
-        highlight="Learners & Clients"
-        description={`${GOOGLE_REVIEWS_SUMMARY.score} / ${GOOGLE_REVIEWS_SUMMARY.outOf} average across ${GOOGLE_REVIEWS_SUMMARY.totalReviews} verified reviews on ${GOOGLE_REVIEWS_SUMMARY.source}.`}
-        breadcrumbs={[
-          { label: 'About Us', to: '/about-us' },
-          { label: 'Client Testimonials' },
-        ]}
-        actions={
-          <Button to="/contact-us" variant="primary" size="lg">
-            Start a Conversation
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        }
+        title="Client Testimonials"
+        breadcrumbs={[{ label: 'Client Testimonials' }]}
       />
 
-      <section className="bg-surface-light py-12 sm:py-16">
+      {/* Verified Google Reviews */}
+      <section className="py-12 sm:py-16">
         <div className="gx-container">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="flex flex-col items-start justify-between gap-4 border-b border-white/12 pb-6 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">
+                Verified Reviews &amp; Feedback
+              </h2>
+              <p className="mt-2 text-[16px] text-slate-300 sm:text-[17.5px]">
+                Genuine feedback published on the official Grexotix Google Business Profile.
+              </p>
+            </div>
+            <div className="gx-purple-card inline-flex items-center gap-3 rounded-xl px-4 py-3">
+              <div className="flex items-center gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-amber-400" aria-hidden="true" />
+                ))}
+              </div>
+              <div className="text-sm">
+                <p className="font-heading font-bold text-white">
+                  {GOOGLE_REVIEWS_SUMMARY.score} / {GOOGLE_REVIEWS_SUMMARY.outOf} on Google
+                </p>
+                <p className="text-xs text-slate-300">{GOOGLE_REVIEWS_SUMMARY.totalReviews} verified reviews</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {TESTIMONIALS.map((item) => (
               <figure
                 key={item.name}
-                className="gx-glass-light flex h-full flex-col rounded-2xl p-6 transition-shadow hover:shadow-[var(--shadow-card-hover)]"
+                className="gx-purple-card gx-card-hover flex h-full flex-col rounded-xl p-6 sm:p-7"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-0.5 text-amber-400" aria-label={`${item.rating} out of 5 stars`}>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-0.5 text-amber-400" aria-label={`${item.rating} stars`}>
                     {Array.from({ length: item.rating }).map((_, i) => (
                       <Star key={i} className="h-4 w-4 fill-amber-400" aria-hidden="true" />
                     ))}
                   </div>
-                  <span className="rounded-full bg-surface-muted px-2.5 py-0.5 text-xs font-semibold text-navy">
-                    {item.source}
-                  </span>
+                  <span className="text-[13px] font-medium text-slate-300">{item.source}</span>
                 </div>
-                <blockquote className="mt-4 flex-1 text-[15.5px] leading-relaxed text-body">
+                <blockquote className="mt-4 flex-1 text-[16px] leading-relaxed text-slate-200 sm:text-[17px]">
                   “{item.quote}”
                 </blockquote>
-                <figcaption className="mt-5 border-t border-border-subtle pt-3.5">
-                  <p className="text-[16px] font-bold text-navy">{item.name}</p>
-                  <p className="text-xs text-body-muted">{item.role}</p>
+                <figcaption className="mt-5 border-t border-white/12 pt-4">
+                  <p className="font-heading text-[17px] font-bold text-white">{item.name}</p>
+                  <p className="text-[13.5px] text-slate-300">{item.role}</p>
                 </figcaption>
               </figure>
             ))}
           </div>
 
-          <div className="mt-10 flex items-start gap-3 rounded-2xl border border-border-subtle bg-white p-5 text-sm text-body-muted">
-            <Info className="mt-0.5 h-5 w-5 shrink-0 text-brand-blue" aria-hidden="true" />
-            <p>
-              <strong>Corporate client testimonials:</strong> Additional company-attributed quotes, client photographs,
-              and brand endorsements will be added to this page once approved and authorized by management.
-            </p>
+          {/* Pending Corporate Client Quotes Note */}
+          <div className="gx-purple-card mt-12 rounded-2xl p-6 sm:p-8">
+            <div className="flex items-start gap-3.5">
+              <Info className="mt-1 h-5 w-5 shrink-0 text-cyan" aria-hidden="true" />
+              <div>
+                <h3 className="text-[20px] font-bold text-white sm:text-[22px]">
+                  Corporate Client Testimonials — Awaiting Management Approval
+                </h3>
+                <p className="mt-2 text-[16px] leading-relaxed text-slate-300 sm:text-[17px]">
+                  Additional written quotes and authorized brand logos from corporate clients (including ERP,
+                  hospitality, and institutional engagements) will be published here once approved by Grexotix
+                  management.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <CtaBanner
         eyebrow="Work With Grexotix"
-        title="Ready to Experience Practical Execution?"
-        description="Connect with our team for websites, software, digital marketing, or Campus to Corporate training."
+        title="Ready to Start Your Project or Training Cohort?"
+        description="Get in touch with our team for Web & App Development, Digital Marketing, or Campus to Corporate programs."
       />
-    </>
+    </div>
   );
 }
