@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import Button from '../ui/Button';
-import { SITE } from '../../data/site';
 import {
   AiAgentsMonitor,
   GraphicDesignMonitor,
@@ -60,14 +59,13 @@ const SCENES = [
     cam: { ry: 4, rx: 2, s: 1 },
     Component: ProductMonitor,
   },
-  {
-    id: 'brand',
-    shortLabel: 'Grexotix',
-    title: 'Connected Digital Studio',
-    caption: 'All six disciplines united under one roof — turning ideas into meaningful digital solutions.',
-    cam: { ry: 0, rx: 8, s: 0.94 },
-    Component: null,
-  },
+];
+
+const HERO_STATS = [
+  { value: '9', label: 'Serving in 9 Countries' },
+  { value: '180+', label: 'Clients' },
+  { value: '500+', label: 'Students' },
+  { value: '16+ Years', label: 'Team Expertise' },
 ];
 
 const SCENE_DURATION_MS = 5200;
@@ -80,7 +78,6 @@ export default function DigitalStudioHero() {
 
   const count = SCENES.length;
   const current = SCENES[active];
-  const isFinal = active === count - 1;
 
   const goTo = useCallback((idx) => setActive((idx + count) % count), [count]);
   const next = useCallback(() => goTo(active + 1), [active, goTo]);
@@ -144,7 +141,7 @@ export default function DigitalStudioHero() {
       onTouchEnd={handleTouchEnd}
       className="relative overflow-hidden bg-[#061124] text-white select-none focus:outline-none"
     >
-      {/* Architectural 3D Perspective Studio Floor Grid */}
+      {/* Architectural 3D Perspective Studio Floor */}
       <div className="gx-studio-floor pointer-events-none absolute inset-x-0 bottom-0 h-[55%]" aria-hidden="true" />
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_68%_32%,rgba(0,201,232,0.16),transparent_52%),radial-gradient(ellipse_at_15%_20%,rgba(22,139,197,0.18),transparent_48%)]"
@@ -153,10 +150,9 @@ export default function DigitalStudioHero() {
 
       <div className="gx-container relative py-10 sm:py-12 lg:py-14">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* LEFT: Balanced Brand Headline + CTAs */}
+          {/* LEFT: Clean Brand Headline + Primary CTA */}
           <div className="relative z-20 lg:col-span-6">
-            <p className="inline-flex items-center gap-2 rounded-md border border-cyan/35 bg-navy-deep/80 px-3 py-1.5 text-xs font-bold tracking-[0.14em] text-cyan uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan" aria-hidden="true" />
+            <p className="inline-flex rounded-md border border-cyan/30 bg-navy-deep/75 px-3 py-1.5 text-xs font-bold tracking-[0.14em] text-cyan uppercase backdrop-blur-sm">
               {current.title}
             </p>
 
@@ -176,9 +172,6 @@ export default function DigitalStudioHero() {
                 Explore Our Services
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
-              <Button to="/contact-us" variant="outlineLight" size="md" className="px-6 py-3 text-[15px] sm:text-[16px]">
-                Contact Grexotix
-              </Button>
             </div>
 
             <p className="mt-4 text-sm text-slate-300">
@@ -186,67 +179,42 @@ export default function DigitalStudioHero() {
             </p>
           </div>
 
-          {/* RIGHT: 3D Virtual Drone Camera Stage */}
+          {/* RIGHT: 6-Scene 3D Virtual Drone Camera Stage */}
           <div className="relative z-10 lg:col-span-6">
             <div className="gx-studio-stage relative mx-auto h-[300px] w-full sm:h-[350px] lg:h-[390px]">
-              {!isFinal ? (
-                <div
-                  className="h-full w-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  style={{
-                    transform: `perspective(1400px) rotateY(${current.cam.ry}deg) rotateX(${current.cam.rx}deg) scale(${current.cam.s})`,
-                    transformStyle: 'preserve-3d',
-                  }}
-                >
-                  {SCENES.slice(0, 6).map((scene, idx) => {
-                    const SceneComp = scene.Component;
-                    const offset = idx - active;
-                    const isCurr = idx === active;
-                    return (
-                      <div
-                        key={scene.id}
-                        aria-hidden={!isCurr}
-                        className="absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                        style={{
-                          opacity: isCurr ? 1 : Math.abs(offset) === 1 ? 0.14 : 0,
-                          transform: isCurr
-                            ? 'translate3d(0, 0, 0) scale(1)'
-                            : `translate3d(${offset * 46}%, 4%, -180px) scale(0.84)`,
-                          filter: isCurr ? 'blur(0px)' : 'blur(2.5px)',
-                          pointerEvents: isCurr ? 'auto' : 'none',
-                        }}
-                      >
-                        <SceneComp active={isCurr} />
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="relative flex h-full w-full flex-col items-center justify-center rounded-2xl border border-cyan/30 bg-[#0A162B]/92 p-6 shadow-2xl">
-                  <div className="pointer-events-none absolute inset-4 grid grid-cols-3 grid-rows-2 gap-3 opacity-35" aria-hidden="true">
-                    {SCENES.slice(0, 6).map((s) => (
-                      <div
-                        key={s.id}
-                        className="flex flex-col items-center justify-center rounded-lg border border-cyan/40 bg-[#0F2347] p-2 text-center"
-                      >
-                        <span className="text-[11px] font-semibold text-white">{s.shortLabel}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="relative z-10 flex flex-col items-center rounded-2xl border border-white/15 bg-white px-7 py-5 shadow-2xl">
-                    <img
-                      src={SITE.logo}
-                      alt="Grexotix — Enhancing Innovation"
-                      className="h-12 w-auto object-contain sm:h-14"
-                    />
-                    <p className="mt-2 text-xs font-bold tracking-[0.16em] text-navy uppercase">
-                      Complete Digital Production Studio
-                    </p>
-                  </div>
-                </div>
-              )}
+              <div
+                className="h-full w-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{
+                  transform: `perspective(1400px) rotateY(${current.cam.ry}deg) rotateX(${current.cam.rx}deg) scale(${current.cam.s})`,
+                  transformStyle: 'preserve-3d',
+                }}
+              >
+                {SCENES.map((scene, idx) => {
+                  const SceneComp = scene.Component;
+                  const offset = idx - active;
+                  const isCurr = idx === active;
+                  return (
+                    <div
+                      key={scene.id}
+                      aria-hidden={!isCurr}
+                      className="absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      style={{
+                        opacity: isCurr ? 1 : Math.abs(offset) === 1 ? 0.14 : 0,
+                        transform: isCurr
+                          ? 'translate3d(0, 0, 0) scale(1)'
+                          : `translate3d(${offset * 46}%, 4%, -180px) scale(0.84)`,
+                        filter: isCurr ? 'blur(0px)' : 'blur(2.5px)',
+                        pointerEvents: isCurr ? 'auto' : 'none',
+                      }}
+                    >
+                      <SceneComp active={isCurr} />
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Clean Scene Navigation Indicators (no slide counters, no play/pause buttons) */}
+            {/* Clean Scene Navigation Indicators */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Studio scenes">
                 {SCENES.map((s, idx) => (
@@ -256,10 +224,10 @@ export default function DigitalStudioHero() {
                     role="tab"
                     onClick={() => goTo(idx)}
                     aria-selected={idx === active}
-                    className={`cursor-pointer rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`cursor-pointer rounded-md border px-2.5 py-1.5 text-xs font-semibold backdrop-blur-sm transition-colors ${
                       idx === active
                         ? 'border-cyan bg-cyan text-navy-deep'
-                        : 'border-white/15 bg-white/5 text-slate-200 hover:border-cyan/60 hover:text-white'
+                        : 'border-white/15 bg-white/6 text-slate-200 hover:border-cyan/60 hover:text-white'
                     }`}
                   >
                     {s.shortLabel}
@@ -272,7 +240,7 @@ export default function DigitalStudioHero() {
                   type="button"
                   onClick={prev}
                   aria-label="Previous studio scene"
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-white/5 text-white hover:border-cyan hover:text-cyan"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-white/6 text-white backdrop-blur-sm hover:border-cyan hover:text-cyan"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -280,7 +248,7 @@ export default function DigitalStudioHero() {
                   type="button"
                   onClick={next}
                   aria-label="Next studio scene"
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-white/5 text-white hover:border-cyan hover:text-cyan"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-white/6 text-white backdrop-blur-sm hover:border-cyan hover:text-cyan"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -290,18 +258,13 @@ export default function DigitalStudioHero() {
         </div>
       </div>
 
-      {/* Verified Metrics Strip */}
-      <div className="relative border-t border-white/10 bg-navy/95">
-        <div className="gx-container grid grid-cols-2 divide-y divide-white/10 py-3.5 text-center sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-          {[
-            ['180+', 'Projects Delivered'],
-            ['500+', 'Students Trained'],
-            ['16+ Yrs', 'Team Expertise'],
-            ['5.0 / 5', 'Google Rating (29 Reviews)'],
-          ].map(([val, lbl]) => (
-            <div key={lbl} className="px-3 py-1.5">
-              <p className="font-heading text-xl font-extrabold text-cyan sm:text-2xl">{val}</p>
-              <p className="text-xs font-medium text-slate-200 sm:text-sm">{lbl}</p>
+      {/* Company Statistics Strip — Refined Glassmorphism */}
+      <div className="relative border-t border-white/15 bg-navy/75 backdrop-blur-md">
+        <div className="gx-container grid grid-cols-2 divide-x divide-y divide-white/10 py-3.5 text-center sm:grid-cols-4 sm:divide-y-0">
+          {HERO_STATS.map((stat) => (
+            <div key={stat.label} className="px-3 py-2">
+              <p className="font-heading text-2xl font-extrabold text-cyan sm:text-[28px]">{stat.value}</p>
+              <p className="mt-0.5 text-xs font-semibold text-slate-100 sm:text-sm">{stat.label}</p>
             </div>
           ))}
         </div>

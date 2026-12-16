@@ -20,7 +20,7 @@ describe('Header component', () => {
     expect(logo.className).toMatch(/object-contain/);
   });
 
-  test('renders all required navigation items in order without Get a Quote', () => {
+  test('renders required navigation items and omits Get a Quote and mobile Register button', () => {
     renderWithRouter(<Header />);
     const nav = screen.getByRole('navigation', { name: /primary navigation/i });
     const expectedLabels = [
@@ -35,29 +35,37 @@ describe('Header component', () => {
       'Contact Us',
       'Register for Events',
     ];
-    const items = expectedLabels.map((lbl) => within(nav).getByText(lbl));
-    items.forEach((el) => expect(el).toBeVisible());
+    expectedLabels.forEach((lbl) => expect(within(nav).getByText(lbl)).toBeVisible());
     expect(within(nav).queryByText(/get a quote/i)).not.toBeInTheDocument();
 
-    // Verify Our Products sits after Innovation Lab and before Skill Hub
+    // Mobile header bar must NOT contain standalone "Register" button
+    const header = screen.getByRole('banner');
+    expect(within(header).queryByRole('link', { name: /^Register$/ })).not.toBeInTheDocument();
+
     const textOrder = nav.textContent;
     expect(textOrder.indexOf('Innovation Lab')).toBeLessThan(textOrder.indexOf('Our Products'));
     expect(textOrder.indexOf('Our Products')).toBeLessThan(textOrder.indexOf('Skill Hub'));
   });
 
-  test('opens Services dropdown on click and closes on Escape', async () => {
+  test('opens Services and About Us dropdowns on click and closes on Escape', async () => {
     const user = userEvent.setup();
     renderWithRouter(<Header />);
-    const btn = screen.getByRole('button', { name: /services/i });
-    expect(btn).toHaveAttribute('aria-expanded', 'false');
-    await user.click(btn);
-    expect(btn).toHaveAttribute('aria-expanded', 'true');
+
+    const servicesBtn = screen.getByRole('button', { name: /services/i });
+    await user.click(servicesBtn);
+    expect(servicesBtn).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByRole('menuitem', { name: /web development/i })).toBeInTheDocument();
     await user.keyboard('{Escape}');
-    expect(btn).toHaveAttribute('aria-expanded', 'false');
+    expect(servicesBtn).toHaveAttribute('aria-expanded', 'false');
+
+    const aboutBtn = screen.getByRole('button', { name: /about us/i });
+    await user.click(aboutBtn);
+    expect(screen.getByRole('menuitem', { name: /our achievement/i })).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: /vsr/i })).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: /client testimonials/i })).toBeInTheDocument();
   });
 
-  test('opens mobile navigation drawer and expands Education dropdown', async () => {
+  test('opens mobile navigation drawer and expands Education dropdown with K-12 naming', async () => {
     const user = userEvent.setup();
     renderWithRouter(<Header />);
     await user.click(screen.getByRole('button', { name: /open navigation menu/i }));
@@ -68,16 +76,27 @@ describe('Header component', () => {
       'href',
       '/campus-to-corporate',
     );
+    expect(within(mobileNav).getByRole('link', { name: /k-12 skill development/i })).toHaveAttribute('href', '/schools');
   });
 });
 
 describe('Footer component', () => {
-  test('renders key links, legal links, contact details, and omits Get a Quote', () => {
+  test('renders Our Core Services, icon social links without WhatsApp, and separate WhatsApp contact link', () => {
     renderWithRouter(<Footer />);
-    expect(screen.getByRole('link', { name: /our products/i })).toHaveAttribute('href', '/our-products');
-    expect(screen.getByRole('link', { name: /privacy policy/i })).toHaveAttribute('href', '/privacy-policy');
-    expect(screen.getByRole('link', { name: /terms of use/i })).toHaveAttribute('href', '/terms-conditions');
-    expect(screen.queryByRole('link', { name: /get a quote/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /our core services/i })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /^our services$/i })).not.toBeInTheDocument();
+
+    const socialGroup = screen.getByLabelText(/social media links/i);
+    expect(within(socialGroup).getByRole('link', { name: 'Facebook' })).toBeInTheDocument();
+    expect(within(socialGroup).getByRole('link', { name: 'LinkedIn' })).toBeInTheDocument();
+    expect(within(socialGroup).getByRole('link', { name: 'Instagram' })).toBeInTheDocument();
+    expect(within(socialGroup).queryByRole('link', { name: /whatsapp/i })).not.toBeInTheDocument();
+
+    // Separate WhatsApp link still exists under contact info
+    expect(screen.getByRole('link', { name: /whatsapp/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /our achievement/i })).toHaveAttribute('href', '/our-achievement');
+    expect(screen.getByRole('link', { name: /vsr/i })).toHaveAttribute('href', '/vsr');
+    expect(screen.getByRole('link', { name: /client testimonials/i })).toHaveAttribute('href', '/client-testimonials');
     expect(screen.getByText(/info@grexotix\.com/i)).toBeInTheDocument();
   });
 

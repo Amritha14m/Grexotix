@@ -1,8 +1,58 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Mail, MapPin, Phone, MessageCircle } from 'lucide-react';
+import {
+  ArrowRight,
+  Briefcase,
+  CheckCircle2,
+  Cloud,
+  Globe,
+  Layout,
+  Mail,
+  MapPin,
+  Phone,
+  Server,
+  ShoppingCart,
+  Smartphone,
+  TrendingUp,
+} from 'lucide-react';
 import { SITE } from '../data/site';
 import { api } from '../services/api';
+import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppBusinessIcon } from './BrandIcons';
+
+const CORE_SERVICE_LINKS = [
+  { label: 'IT Services', to: '/services/it-services', Icon: Server, color: 'text-sky-400' },
+  { label: 'Web Development', to: '/services/web-development', Icon: Globe, color: 'text-cyan' },
+  { label: 'WordPress Sites', to: '/services/wordpress-development', Icon: Layout, color: 'text-indigo-400' },
+  { label: 'E-Commerce', to: '/services/e-commerce-development', Icon: ShoppingCart, color: 'text-emerald-400' },
+  { label: 'Mobile Apps', to: '/services/mobile-apps', Icon: Smartphone, color: 'text-violet-400' },
+  { label: 'SaaS Development', to: '/services/saas-development', Icon: Cloud, color: 'text-blue-400' },
+  { label: 'Digital Marketing', to: '/services/digital-marketing', Icon: TrendingUp, color: 'text-orange-400' },
+  { label: 'Consulting', to: '/consulting', Icon: Briefcase, color: 'text-amber-400' },
+];
+
+const SOCIAL_LINKS = [
+  {
+    label: 'Facebook',
+    href: SITE.social.facebook,
+    Icon: FacebookIcon,
+    hoverClass: 'hover:border-[#1877F2] hover:bg-[#1877F2] hover:text-white',
+    colorClass: 'text-[#60A5FA]',
+  },
+  {
+    label: 'LinkedIn',
+    href: SITE.social.linkedin,
+    Icon: LinkedInIcon,
+    hoverClass: 'hover:border-[#0A66C2] hover:bg-[#0A66C2] hover:text-white',
+    colorClass: 'text-[#38BDF8]',
+  },
+  {
+    label: 'Instagram',
+    href: SITE.social.instagram,
+    Icon: InstagramIcon,
+    hoverClass: 'hover:border-[#E1306C] hover:bg-[#E1306C] hover:text-white',
+    colorClass: 'text-[#F472B6]',
+  },
+];
 
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -43,26 +93,23 @@ export default function Footer() {
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
               {SITE.legalName} blends technology, education, consulting, and R&amp;D innovation to help businesses grow,
-              institutions excel, and learners become future-ready across India and 8+ countries.
+              institutions excel, and learners become future-ready across India and 9 countries.
             </p>
             <p className="mt-3 text-xs font-semibold tracking-wide text-cyan uppercase">{SITE.tagline}</p>
 
-            {/* Social Links */}
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              {[
-                { label: 'Facebook', href: SITE.social.facebook },
-                { label: 'LinkedIn', href: SITE.social.linkedin },
-                { label: 'Instagram', href: SITE.social.instagram },
-                { label: 'WhatsApp', href: SITE.social.whatsapp },
-              ].map((s) => (
+            {/* Social Media Icons (WhatsApp shown separately under contact details) */}
+            <div className="mt-5 flex items-center gap-2.5" aria-label="Social media links">
+              {SOCIAL_LINKS.map(({ label, href, Icon, hoverClass, colorClass }) => (
                 <a
-                  key={s.label}
-                  href={s.href}
+                  key={label}
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan hover:bg-cyan hover:text-navy-deep"
+                  aria-label={label}
+                  title={label}
+                  className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/6 backdrop-blur-sm transition-colors ${colorClass} ${hoverClass}`}
                 >
-                  {s.label}
+                  <Icon className="h-4.5 w-4.5" />
                 </a>
               ))}
             </div>
@@ -75,15 +122,19 @@ export default function Footer() {
               {[
                 ['Home', '/'],
                 ['About Us', '/about-us'],
+                ['Our Achievement', '/our-achievement'],
+                ['VSR', '/vsr'],
+                ['Client Testimonials', '/client-testimonials'],
                 ['Innovation Lab', '/innovation-lab'],
                 ['Our Products', '/our-products'],
                 ['Our Network', '/our-network'],
+                ['Our Associates', '/our-network#our-associates'],
                 ['Careers & Internships', '/opportunities'],
                 ['Insights & Blog', '/blog'],
                 ['FAQs', '/faqs'],
                 ['Contact Us', '/contact-us'],
               ].map(([label, to]) => (
-                <li key={to}>
+                <li key={to + label}>
                   <Link to={to} className="text-slate-300 transition-colors hover:text-cyan">
                     {label}
                   </Link>
@@ -92,36 +143,28 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Our Services */}
+          {/* Our Core Services */}
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-bold tracking-wider text-white uppercase">Our Services</h3>
+            <h3 className="text-sm font-bold tracking-wider text-white uppercase">Our Core Services</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {[
-                ['IT Services', '/services/it-services'],
-                ['Web Development', '/services/web-development'],
-                ['WordPress Sites', '/services/wordpress-development'],
-                ['E-Commerce', '/services/e-commerce-development'],
-                ['Mobile Apps', '/services/mobile-apps'],
-                ['SaaS Development', '/services/saas-development'],
-                ['Digital Marketing', '/services/digital-marketing'],
-                ['Consulting', '/consulting'],
-              ].map(([label, to]) => (
+              {CORE_SERVICE_LINKS.map(({ label, to, Icon, color }) => (
                 <li key={to}>
-                  <Link to={to} className="text-slate-300 transition-colors hover:text-cyan">
-                    {label}
+                  <Link to={to} className="inline-flex items-center gap-2 text-slate-300 transition-colors hover:text-cyan">
+                    <Icon className={`h-4 w-4 shrink-0 ${color}`} aria-hidden="true" />
+                    <span>{label}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Education & Training */}
+          {/* Education & Contact */}
           <div className="lg:col-span-4">
             <h3 className="text-sm font-bold tracking-wider text-white uppercase">Education &amp; Contact</h3>
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               {[
                 ['Campus to Corporate', '/campus-to-corporate'],
-                ['Schools Program', '/schools'],
+                ['K-12 Skill Development', '/schools'],
                 ['Skill Hub', '/skill-hub'],
                 ['Register for Events', '/register-for-events'],
               ].map(([label, to]) => (
@@ -153,9 +196,9 @@ export default function Footer() {
                   href={SITE.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-cyan hover:underline"
+                  className="inline-flex items-center gap-2 text-[#4ADE80] hover:underline"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <WhatsAppBusinessIcon className="h-5 w-5" />
                   WhatsApp
                 </a>
               </div>
@@ -211,7 +254,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom Legal Bar */}
-      <div className="gx-container flex flex-col items-center justify-between gap-3 py-5 text-xs text-slate-400 sm:flex-row">
+      <div className="gx-container flex flex-col items-center justify-between gap-3 py-5 pr-16 text-xs text-slate-400 sm:flex-row sm:pr-20">
         <p>© {new Date().getFullYear()} {SITE.legalName}. All Rights Reserved.</p>
         <div className="flex flex-wrap items-center gap-5">
           <Link to="/privacy-policy" className="transition-colors hover:text-cyan">

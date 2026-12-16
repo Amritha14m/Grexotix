@@ -1,5 +1,15 @@
 import { useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, Loader2, MapPin, Send } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  FileText,
+  Loader2,
+  MapPin,
+  RefreshCw,
+  Send,
+  Trash2,
+  Upload,
+} from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/ui/PageHero';
 import Button from '../components/ui/Button';
@@ -11,6 +21,11 @@ const INPUT_CLASS =
   'w-full rounded-lg border border-border-subtle bg-white px-3.5 py-2.5 text-sm text-navy focus:border-cyan-dark focus:ring-2 focus:ring-cyan/20 focus:outline-none';
 const LABEL_CLASS = 'mb-1.5 block text-xs font-semibold tracking-wide text-navy uppercase';
 
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const ALLOWED_EXTENSIONS = ['.pdf', '.doc', '.docx'];
+const ACCEPT_ATTR =
+  '.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+
 const VALUES = ['Innovation', 'Collaboration', 'Integrity', 'Customer-Centric Excellence'];
 const WHY_WORK = [
   { num: '01', title: 'Inspiring Work Environment', desc: 'A team that values creativity, diversity, and fresh ideas.' },
@@ -19,9 +34,18 @@ const WHY_WORK = [
   { num: '04', title: 'Work-Life Balance', desc: 'Supportive collaboration balancing professional and personal priorities.' },
 ];
 
+function formatBytes(bytes) {
+  if (!bytes) return '0 B';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
 export default function CareersPage() {
   const startedAtRef = useRef(Date.now());
   const idempotencyRef = useRef(createIdempotencyKey());
+  const fileInputRef = useRef(null);
+
   const [form, setForm] = useState({
     fullName: '',
     email: '',
@@ -29,21 +53,74 @@ export default function CareersPage() {
     position: JOB_OPENINGS[0].title,
     experienceLevel: 'Experienced',
     yearsOfExperience: '1–2 Years',
-    portfolioUrl: '',
     message: '',
     website: '',
   });
+  const [resumeFile, setResumeFile] = useState(null);
+  const [fileError, setFileError] = useState('');
   const [state, setState] = useState({ status: 'idle', message: '' });
+
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0] || null;
+    setFileError('');
+    if (!file) return;
+
+    const dotIdx = file.name.lastIndexOf('.');
+    const ext = dotIdx >= 0 ? file.name.slice(dotIdx).toLowerCase() : '';
+    if (!ALLOWED_EXTENSIONS.includes(ext)) {
+      setFileError('Please select a PDF, DOC, or DOCX file.');
+      setResumeFile(null);
+      e.target.value = '';
+      return;
+    }
+    if (file.size === 0) {
+      setFileError('The selected file appears to be empty.');
+      setResumeFile(null);
+      e.target.value = '';
+      return;
+    }
+    if (file.size > MAX_FILE_BYTES) {
+      setFileError('File size must be 5 MB or smaller.');
+      setResumeFile(null);
+      e.target.value = '';
+      return;
+    }
+    setResumeFile(file);
+  };
+
+  const removeFile = () => {
+    setResumeFile(null);
+    setFileError('');
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
+  const triggerReplace = () => {
+    fileInputRef.current?.click();
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (state.status === 'loading') return;
+    if (fileError) return;
+
     setState({ status: 'loading', message: '' });
     try {
-      const res = await api.submitCareer(
-        { ...form, sourcePage: '/careers', formStartedAt: startedAtRef.current },
-        idempotencyRef.current,
-      );
+      const payload = new FormData();
+      payload.append('fullName', form.fullName);
+      payload.append('email', form.email);
+      payload.append('phone', form.phone);
+      payload.append('position', form.position);
+      payload.append('experienceLevel', form.experienceLevel);
+      payload.append('yearsOfExperience', form.yearsOfExperience);
+      payload.append('message', form.message);
+      payload.append('sourcePage', '/careers');
+      payload.append('website', form.website);
+      payload.append('formStartedAt', String(startedAtRef.current));
+      if (resumeFile) {
+        payload.append('resume', resumeFile);
+      }
+
+      const res = await api.submitCareer(payload, idempotencyRef.current);
       setState({ status: 'success', message: res.message });
       setForm({
         fullName: '',
@@ -52,10 +129,10 @@ export default function CareersPage() {
         position: JOB_OPENINGS[0].title,
         experienceLevel: 'Experienced',
         yearsOfExperience: '1–2 Years',
-        portfolioUrl: '',
         message: '',
         website: '',
       });
+      removeFile();
       startedAtRef.current = Date.now();
       idempotencyRef.current = createIdempotencyKey();
     } catch (err) {
@@ -74,7 +151,7 @@ export default function CareersPage() {
         eyebrow="Careers"
         title="Let Us Grow as a"
         highlight="Team"
-        description={`Browse open positions or share your portfolio directly with ${SITE.emailHr}.`}
+        description={`Browse open positions or upload your resume and portfolio directly for review by ${SITE.emailHr}.`}
         breadcrumbs={[
           { label: 'Careers & Internships', to: '/opportunities' },
           { label: 'Careers' },
@@ -93,7 +170,7 @@ export default function CareersPage() {
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_WORK.map((w) => (
-              <div key={w.num} className="rounded-xl border border-border-subtle bg-surface-light p-5">
+              <div key={w.num} className="gx-glass-light rounded-xl p-5">
                 <span className="font-heading text-xl font-extrabold text-cyan-dark">{w.num}</span>
                 <h2 className="mt-2 text-base font-bold text-navy">{w.title}</h2>
                 <p className="mt-1.5 text-sm text-body-muted">{w.desc}</p>
@@ -104,7 +181,7 @@ export default function CareersPage() {
           <h2 className="mt-14 text-2xl font-extrabold text-navy">Current Openings</h2>
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
             {JOB_OPENINGS.map((job) => (
-              <div key={job.title} className="rounded-2xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)]">
+              <div key={job.title} className="gx-glass-light rounded-2xl p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="rounded-full bg-navy px-3 py-1 text-xs font-bold text-cyan">{job.type}</span>
                   <span className="inline-flex items-center gap-1 text-xs text-body-muted">
@@ -138,12 +215,13 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section id="apply-form" className="scroll-mt-20 border-t border-border-subtle bg-surface-light py-16">
+      <section id="apply-form" className="scroll-mt-20 border-t border-border-subtle bg-surface-light py-14 sm:py-16">
         <div className="gx-container max-w-3xl">
-          <div className="rounded-2xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
+          <div className="gx-glass-light rounded-2xl bg-white p-6 sm:p-8">
             <h2 className="text-2xl font-extrabold text-navy">Submit Your Application</h2>
             <p className="mt-1 text-sm text-body-muted">
-              Include a Google Drive, LinkedIn, GitHub, or portfolio link to your resume for faster screening.
+              Upload your resume or portfolio in PDF, DOC, or DOCX format (maximum 5 MB). Files are stored privately
+              and accessed only by authorized Grexotix administrators.
             </p>
 
             {state.status === 'success' && (
@@ -190,17 +268,93 @@ export default function CareersPage() {
                   <input id="car-yrs" value={form.yearsOfExperience} onChange={(e) => setForm((p) => ({ ...p, yearsOfExperience: e.target.value }))} placeholder="e.g., 2 Years" className={INPUT_CLASS} />
                 </div>
               </div>
+
+              {/* Secure Resume / Portfolio File Upload */}
               <div>
-                <label htmlFor="car-url" className={LABEL_CLASS}>Resume / Portfolio Link (Optional)</label>
-                <input id="car-url" type="url" value={form.portfolioUrl} onChange={(e) => setForm((p) => ({ ...p, portfolioUrl: e.target.value }))} placeholder="https://drive.google.com/..." className={INPUT_CLASS} />
+                <label htmlFor="car-resume" className={LABEL_CLASS}>
+                  Upload Resume / Portfolio
+                </label>
+                <input
+                  ref={fileInputRef}
+                  id="car-resume"
+                  name="resume"
+                  type="file"
+                  accept={ACCEPT_ATTR}
+                  onChange={handleFileChange}
+                  className="sr-only"
+                />
+
+                {!resumeFile ? (
+                  <button
+                    type="button"
+                    onClick={triggerReplace}
+                    className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border-subtle bg-surface-light/80 px-4 py-6 text-center transition-colors hover:border-cyan-dark hover:bg-cyan/5"
+                  >
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-navy text-cyan">
+                      <Upload className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="text-sm font-bold text-navy">Choose PDF, DOC, or DOCX file</span>
+                    <span className="text-xs text-body-muted">Maximum file size: 5 MB · Stored securely</span>
+                  </button>
+                ) : (
+                  <div className="flex flex-col gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                        <FileText className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-bold text-navy">{resumeFile.name}</p>
+                        <p className="text-xs font-medium text-emerald-700">
+                          Ready to upload · {formatBytes(resumeFile.size)}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={triggerReplace}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border-subtle bg-white px-3 py-1.5 text-xs font-semibold text-navy hover:bg-surface-light"
+                      >
+                        <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                        Replace
+                      </button>
+                      <button
+                        type="button"
+                        onClick={removeFile}
+                        aria-label="Remove selected resume"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {fileError && (
+                  <p role="alert" className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-red-600">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    {fileError}
+                  </p>
+                )}
               </div>
+
               <div>
                 <label htmlFor="car-msg" className={LABEL_CLASS}>Cover Note &amp; Skills *</label>
                 <textarea id="car-msg" required rows={4} value={form.message} onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))} placeholder="Briefly share your core skills, projects, and availability..." className={INPUT_CLASS} />
               </div>
               <Button type="submit" variant="primary" size="lg" disabled={state.status === 'loading'}>
-                {state.status === 'loading' ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
-                Submit Application
+                {state.status === 'loading' ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    Uploading &amp; Submitting...
+                  </>
+                ) : (
+                  <>
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                    Submit Application
+                  </>
+                )}
               </Button>
             </form>
           </div>

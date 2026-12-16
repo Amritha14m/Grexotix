@@ -476,6 +476,25 @@ export default function AdminPage() {
               </p>
             </div>
 
+            {selected.resume && (
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan/35 bg-cyan/8 p-4">
+                <div className="min-w-0">
+                  <p className="text-xs font-bold tracking-wider text-navy uppercase">Attached Resume / Portfolio</p>
+                  <p className="mt-0.5 truncate text-sm font-semibold text-navy">{selected.resume.originalName}</p>
+                  <p className="text-xs text-body-muted">
+                    {selected.resume.sizeBytes ? `${(selected.resume.sizeBytes / 1024).toFixed(1)} KB` : 'File attached'}
+                  </p>
+                </div>
+                <a
+                  href={api.adminResumeUrl(selected.id)}
+                  className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-blue"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  Download Resume
+                </a>
+              </div>
+            )}
+
             {selected.metadata && (
               <div className="mt-4">
                 <p className="text-xs font-bold tracking-wider text-navy uppercase">Additional Submission Details</p>

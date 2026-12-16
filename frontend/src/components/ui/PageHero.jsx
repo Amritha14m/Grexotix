@@ -45,8 +45,7 @@ export default function PageHero({
 
         <div className="max-w-4xl">
           {eyebrow && (
-            <p className="mb-2.5 inline-flex items-center gap-2.5 text-[13px] font-bold tracking-[0.14em] text-cyan uppercase sm:text-sm">
-              <span className="h-0.5 w-6 bg-cyan" aria-hidden="true" />
+            <p className="mb-2.5 text-[13px] font-bold tracking-[0.14em] text-cyan uppercase sm:text-sm">
               {eyebrow}
             </p>
           )}

@@ -46,6 +46,7 @@ async function sendEnquiryNotification(enquiry) {
     ['Preferred Format', enquiry.trainingFormat || '—'],
     ['Preferred Duration', enquiry.preferredDuration || '—'],
     ['Preferred Date', enquiry.preferredDate || '—'],
+    ['Resume Attachment', enquiry.resume?.originalName || '—'],
     ['Source Page', enquiry.sourcePage || '—'],
     ['Message', enquiry.message || '—'],
   ];

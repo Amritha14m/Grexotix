@@ -30,6 +30,10 @@ CREATE TABLE IF NOT EXISTS `enquiries` (
   `status` ENUM('NEW', 'IN_PROGRESS', 'CONTACTED', 'RESOLVED', 'ARCHIVED') NOT NULL DEFAULT 'NEW',
   `admin_notes` TEXT NULL,
   `notification_sent` TINYINT(1) NOT NULL DEFAULT 0,
+  `resume_original_name` VARCHAR(255) NULL,
+  `resume_storage_key` VARCHAR(120) NULL,
+  `resume_mime_type` VARCHAR(120) NULL,
+  `resume_size_bytes` INT UNSIGNED NULL,
   `idempotency_key` VARCHAR(128) NULL,
   `ip_hash` CHAR(64) NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -107,3 +111,10 @@ CREATE TABLE IF NOT EXISTS `audit_logs` (
     FOREIGN KEY (`admin_user_id`) REFERENCES `admin_users` (`id`)
     ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Migration helper for existing databases created prior to resume uploads:
+-- ALTER TABLE `enquiries`
+--   ADD COLUMN `resume_original_name` VARCHAR(255) NULL AFTER `notification_sent`,
+--   ADD COLUMN `resume_storage_key` VARCHAR(120) NULL AFTER `resume_original_name`,
+--   ADD COLUMN `resume_mime_type` VARCHAR(120) NULL AFTER `resume_storage_key`,
+--   ADD COLUMN `resume_size_bytes` INT UNSIGNED NULL AFTER `resume_mime_type`;

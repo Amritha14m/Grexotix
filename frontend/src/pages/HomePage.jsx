@@ -3,9 +3,12 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
+  Award,
   CheckCircle2,
   ChevronRight,
   ExternalLink,
+  Layers,
+  MessageSquareQuote,
   Star,
 } from 'lucide-react';
 import Seo from '../components/Seo';
@@ -13,7 +16,8 @@ import DigitalStudioHero from '../components/studio/DigitalStudioHero';
 import Button from '../components/ui/Button';
 import Reveal from '../components/ui/Reveal';
 import CtaBanner from '../components/CtaBanner';
-import { ASSOCIATE_PARTNERS, CLIENTS, GOOGLE_REVIEWS_SUMMARY, SITE, TESTIMONIALS } from '../data/site';
+import { TechBrandLogo } from '../components/BrandIcons';
+import { CLIENTS, GOOGLE_REVIEWS_SUMMARY, OUR_ASSOCIATES, SITE, TECH_ECOSYSTEM, TESTIMONIALS } from '../data/site';
 import { SERVICES_LIST } from '../data/services';
 import { C2C_CATEGORIES } from '../data/campusToCorporate';
 import { assetUrl } from '../utils/assetUrl';
@@ -93,7 +97,7 @@ export default function HomePage() {
             <div className="overflow-hidden rounded-2xl border border-border-subtle">
               <img
                 src={assetUrl('/images/photos/about-team.jpg')}
-                alt="Grexotix Edutech LLP team collaborating around a project whiteboard"
+                alt="Grexotix Edutech LLP technology and consulting team reviewing a live web application"
                 className="aspect-[16/10] w-full object-cover"
                 loading="lazy"
               />
@@ -141,13 +145,13 @@ export default function HomePage() {
             </p>
             <div className="mt-6">
               <Button to="/services" variant="primary">
-                View All 13 Services
+                View All Services
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
           </div>
 
-          <div className="divide-y divide-border-subtle border-y border-border-subtle bg-white lg:col-span-8 lg:rounded-2xl lg:border">
+          <div className="gx-glass-light divide-y divide-border-subtle overflow-hidden rounded-2xl lg:col-span-8">
             {CORE_SERVICES.map((svc, idx) => (
               <Link
                 key={svc.slug}
@@ -315,14 +319,14 @@ export default function HomePage() {
             <div className="mt-5 divide-y divide-border-subtle border-y border-border-subtle">
               <Link to="/education-research" className="group flex items-center justify-between py-4">
                 <div>
-                  <h3 className="text-[19px] font-bold text-navy group-hover:text-brand-blue">Education Research (6 Tracks)</h3>
+                  <h3 className="text-[19px] font-bold text-navy group-hover:text-brand-blue">Education Research</h3>
                   <p className="text-[15px] text-body-muted">Curriculum design, experiential pedagogy, assessment &amp; global benchmarks.</p>
                 </div>
                 <ChevronRight className="h-5 w-5 shrink-0 text-slate-400 group-hover:text-brand-blue" aria-hidden="true" />
               </Link>
               <Link to="/technology-research" className="group flex items-center justify-between py-4">
                 <div>
-                  <h3 className="text-[19px] font-bold text-navy group-hover:text-brand-blue">Technology Research (15 Domains)</h3>
+                  <h3 className="text-[19px] font-bold text-navy group-hover:text-brand-blue">Technology Research</h3>
                   <p className="text-[15px] text-body-muted">AI, SaaS, RPA automation, IoT, robotics, data science, cybersecurity &amp; AR/VR.</p>
                 </div>
                 <ChevronRight className="h-5 w-5 shrink-0 text-slate-400 group-hover:text-brand-blue" aria-hidden="true" />
@@ -366,7 +370,7 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <p className="text-sm font-bold tracking-[0.14em] text-orange-cta uppercase">Grexotix Skill Hub</p>
             <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
-              45 Industry-Ready Courses
+              Industry-Ready Career Courses
             </h2>
             <p className="mt-2.5 text-[15.5px] text-body-muted sm:text-[17px]">
               Practical mentoring in Python, Web Apps, Digital Marketing, AI, Communicative English, Design Thinking,
@@ -374,21 +378,58 @@ export default function HomePage() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-6">
-            {[
-              ['15', 'Technical'],
-              ['15', 'Non-Technical'],
-              ['15', 'Management'],
-            ].map(([n, label]) => (
-              <div key={label} className="text-left">
-                <p className="font-heading text-3xl font-extrabold text-navy">{n}</p>
-                <p className="text-sm font-semibold text-body-muted">{label}</p>
-              </div>
+            {['Technical', 'Non-Technical', 'Management'].map((label) => (
+              <span key={label} className="gx-glass-light rounded-xl px-4 py-2.5 text-sm font-bold text-navy">
+                {label}
+              </span>
             ))}
             <Button to="/skill-hub" variant="primary" size="lg">
               Browse Courses
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
+        </div>
+      </section>
+
+      {/* 9B. ACHIEVEMENT, VSR & TESTIMONIALS QUICK ACCESS */}
+      <section className="border-t border-border-subtle bg-white py-10 sm:py-12">
+        <div className="gx-container grid grid-cols-1 gap-4 md:grid-cols-3">
+          <Link
+            to="/our-achievement"
+            className="gx-glass-light group flex items-start gap-4 rounded-2xl p-5 transition-all hover:-translate-y-0.5 hover:border-cyan/60 hover:shadow-[var(--shadow-card-hover)]"
+          >
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy text-cyan">
+              <Award className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="text-lg font-extrabold text-navy group-hover:text-brand-blue">Our Achievement</h3>
+              <p className="mt-1 text-sm text-body-muted">Milestones &amp; Media Innovator Awards 2026 showcase.</p>
+            </div>
+          </Link>
+          <Link
+            to="/vsr"
+            className="gx-glass-light group flex items-start gap-4 rounded-2xl p-5 transition-all hover:-translate-y-0.5 hover:border-cyan/60 hover:shadow-[var(--shadow-card-hover)]"
+          >
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan/15 text-navy">
+              <Layers className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="text-lg font-extrabold text-navy group-hover:text-brand-blue">VSR</h3>
+              <p className="mt-1 text-sm text-body-muted">Dedicated VSR information and updates section.</p>
+            </div>
+          </Link>
+          <Link
+            to="/client-testimonials"
+            className="gx-glass-light group flex items-start gap-4 rounded-2xl p-5 transition-all hover:-translate-y-0.5 hover:border-cyan/60 hover:shadow-[var(--shadow-card-hover)]"
+          >
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-cta/12 text-orange-cta">
+              <MessageSquareQuote className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="text-lg font-extrabold text-navy group-hover:text-brand-blue">Client Testimonials</h3>
+              <p className="mt-1 text-sm text-body-muted">Read verified reviews from learners &amp; clients.</p>
+            </div>
+          </Link>
         </div>
       </section>
 
@@ -423,7 +464,7 @@ export default function HomePage() {
             <div>
               <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">Our Network</p>
               <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-navy sm:text-[32px] lg:text-[38px]">
-                Brands &amp; Associate Partners
+                Brands &amp; Our Associates
               </h2>
             </div>
             <Button to="/our-network" variant="outline" size="md">
@@ -432,12 +473,12 @@ export default function HomePage() {
             </Button>
           </div>
 
-          <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
-            {CLIENTS.slice(0, 12).map((client) => (
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6">
+            {CLIENTS.map((client) => (
               <div
                 key={client.name}
                 title={client.name}
-                className="flex h-20 items-center justify-center rounded-xl border border-border-subtle bg-white p-3"
+                className="flex h-20 items-center justify-center rounded-xl border border-border-subtle bg-white p-3 transition-shadow hover:shadow-sm"
               >
                 <img
                   src={client.logo}
@@ -450,8 +491,8 @@ export default function HomePage() {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border-subtle pt-5 text-sm">
-            <span className="font-bold text-navy uppercase tracking-wider text-xs">Associate Partners:</span>
-            {ASSOCIATE_PARTNERS.map((p) => (
+            <span className="text-xs font-bold tracking-wider text-navy uppercase">Our Associates:</span>
+            {OUR_ASSOCIATES.map((p) => (
               <a
                 key={p.name}
                 href={p.url}
@@ -462,6 +503,15 @@ export default function HomePage() {
                 {p.name}
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
+            ))}
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-border-subtle pt-5">
+            <span className="text-xs font-bold tracking-wider text-navy uppercase">Platforms We Build With:</span>
+            {TECH_ECOSYSTEM.map((tech) => (
+              <div key={tech.name} title={tech.relationship} className="opacity-90 transition-opacity hover:opacity-100">
+                <TechBrandLogo brand={tech.name} />
+              </div>
             ))}
           </div>
         </div>
@@ -515,9 +565,13 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-7 text-center">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Button variant="outline" size="md" onClick={() => setShowAllReviews((prev) => !prev)}>
-              {showAllReviews ? 'Show Fewer Reviews' : `Read All ${TESTIMONIALS.length} Verified Reviews`}
+              {showAllReviews ? 'Show Fewer Reviews' : 'Read More Reviews'}
+            </Button>
+            <Button to="/client-testimonials" variant="navy" size="md">
+              Client Testimonials Page
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
         </div>

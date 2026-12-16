@@ -8,14 +8,14 @@ export default function TechnologyResearchPage() {
     <>
       <Seo
         title="Technology Research — AI, SaaS, Automation & Emerging Tech"
-        description="15 hands-on technology research domains inside Grexotix Innovation Lab covering AI, SaaS, RPA automation, IoT, robotics, data science, cybersecurity, cloud, AR/VR, and Web3."
+        description="Hands-on technology research domains inside Grexotix Innovation Lab covering AI, SaaS, RPA automation, IoT, robotics, data science, cybersecurity, cloud, AR/VR, and Web3."
         path="/technology-research"
       />
       <PageHero
         eyebrow="Innovation Lab · Technology R&D"
         title="Where Technology Meets Innovation:"
         highlight="AI, SaaS & Automation"
-        description="15 practical research domains empowering students, educators, and innovators to experiment, prototype, and solve real-world problems."
+        description="Practical research domains empowering students, educators, and innovators to experiment, prototype, and solve real-world problems."
         breadcrumbs={[
           { label: 'Innovation Lab', to: '/innovation-lab' },
           { label: 'Technology Research' },

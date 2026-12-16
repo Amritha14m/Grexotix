@@ -9,14 +9,14 @@ import { SERVICES_LIST } from '../data/services';
 
 const PILLARS = [
   {
-    title: 'IT & Technology Services',
+    title: 'Our Technology & Digital Services',
     desc: 'Comprehensive web, mobile, SaaS, e-commerce, UI/UX, branding, digital marketing, and IT security solutions built for conversion and scale.',
     icon: Server,
     to: '/services/it-services',
   },
   {
     title: 'Education & Training',
-    desc: 'Industry-leading school programs (Pre-KG–12), 15 Campus to Corporate tracks, and 45 Skill Hub courses built around practical outcomes.',
+    desc: 'Industry-leading K-12 Skill Development (Pre-KG–12), Campus to Corporate tracks, and Skill Hub courses built around practical outcomes.',
     icon: GraduationCap,
     to: '/education',
   },
@@ -32,12 +32,12 @@ export default function ServicesPage() {
   return (
     <>
       <Seo
-        title="Services — IT, Software, Digital Marketing, Education & Consulting"
-        description="Explore all 13 Grexotix Technology Services alongside Education & Training and Strategic Consulting."
+        title="Services — Technology, Digital Marketing, Education & Consulting"
+        description="Explore Grexotix Technology & Digital Services alongside Education & Training and Strategic Consulting."
         path="/services"
       />
       <PageHero
-        eyebrow="Our Services"
+        eyebrow="Our Core Services"
         title="Technology, Training &"
         highlight="Consulting Solutions"
         description="End-to-end digital systems and growth capabilities engineered for businesses, startups, schools, colleges, and enterprises."
@@ -79,7 +79,7 @@ export default function ServicesPage() {
         <div className="gx-container">
           <div className="max-w-2xl">
             <p className="text-xs font-bold tracking-[0.14em] text-brand-blue uppercase">Full Technology Suite</p>
-            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[34px]">All 13 Technology &amp; Digital Services</h2>
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[34px]">Our Technology &amp; Digital Services</h2>
           </div>
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES_LIST.map((svc) => (

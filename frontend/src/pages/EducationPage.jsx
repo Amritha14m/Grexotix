@@ -13,23 +13,23 @@ const TRACKS = [
     to: '/campus-to-corporate',
   },
   {
-    title: 'Schools Program (Pre-KG to Grade 12)',
-    desc: 'A holistic School Revolution Curriculum blending academics, coding, AI fundamentals, emotional intelligence, fitness, and leadership.',
-    badge: '6 Grade Bands',
+    title: 'K-12 Skill Development (Pre-KG to Grade 12)',
+    desc: 'Introducing technical, creative, life, and leadership skills to learners from Pre-KG to Grade 12.',
+    badge: 'K-12 Program',
     icon: School,
     to: '/schools',
   },
   {
     title: 'Grexotix Skill Hub',
-    desc: '45 practical career courses across Technical, Non-Technical, and Management tracks delivered with real-world project mentoring.',
-    badge: '45 Courses',
+    desc: 'Practical career courses across Technical, Non-Technical, and Management tracks delivered with real-world project mentoring.',
+    badge: 'Career Courses',
     icon: BookOpen,
     to: '/skill-hub',
   },
   {
     title: 'Innovation Lab — Education Research',
     desc: 'Evidence-based research exploring curriculum design, modern pedagogy, competency assessment, and global school benchmarks.',
-    badge: '6 R&D Tracks',
+    badge: 'Education R&D',
     icon: FlaskConical,
     to: '/education-research',
   },
@@ -39,8 +39,8 @@ export default function EducationPage() {
   return (
     <>
       <Seo
-        title="Education & Training — Schools, C2C & Skill Hub"
-        description="Discover Grexotix Education & Training programs spanning Pre-KG to Grade 12 Schools, 15 Campus to Corporate programs, and 45 Skill Hub courses."
+        title="Education & Training — K-12, C2C & Skill Hub"
+        description="Discover Grexotix Education & Training programs spanning K-12 Skill Development, Campus to Corporate programs, and Skill Hub courses."
         path="/education"
       />
       <PageHero

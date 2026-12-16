@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import BackToTop from '../components/BackToTop';
+import FloatingWhatsApp from '../components/FloatingWhatsApp';
 
 export default function MainLayout() {
   const { pathname, hash } = useLocation();
@@ -32,6 +33,7 @@ export default function MainLayout() {
       </main>
       <Footer />
       <BackToTop />
+      <FloatingWhatsApp />
     </div>
   );
 }

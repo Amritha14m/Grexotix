@@ -38,7 +38,7 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         q: 'Do you provide training for schools, colleges, and corporate teams?',
-        a: 'Yes. We deliver holistic Pre-KG to Grade 12 school programs, 15 specialized Campus to Corporate (C2C) college and corporate tracks, 45 Skill Hub technical/non-technical/management courses, and Faculty Development Programs.',
+        a: 'Yes. We deliver K-12 Skill Development programs (Pre-KG to Grade 12), Campus to Corporate (C2C) college and corporate tracks, Skill Hub technical/non-technical/management courses, and Faculty Development Programs.',
       },
       {
         q: 'What does Campus Placement Preparation cover?',

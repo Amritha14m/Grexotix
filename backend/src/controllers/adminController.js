@@ -1,10 +1,13 @@
+const fs = require('node:fs');
 const { listEnquiriesQuerySchema, updateEnquirySchema } = require('../utils/validators');
 const { AppError } = require('../utils/errors');
 const { hashIp } = require('../utils/security');
+const { resolveSafeResumePath, sanitizeOriginalFilename } = require('../middleware/uploadResume');
 const {
   getDashboardStats,
   listEnquiries,
   getEnquiryById,
+  getResumeDownloadInfo,
   updateEnquiry,
   deleteEnquiry,
   exportEnquiriesCsv,
@@ -92,10 +95,30 @@ async function getSubscribers(_req, res, next) {
   }
 }
 
+async function downloadResume(req, res, next) {
+  try {
+    const id = parsePositiveId(req.params.id);
+    const info = await getResumeDownloadInfo(id);
+    const fullPath = resolveSafeResumePath(info.storageKey);
+    if (!fullPath || !fs.existsSync(fullPath)) {
+      throw new AppError(404, 'RESUME_NOT_FOUND', 'Resume file is unavailable on the server.');
+    }
+    const safeName = sanitizeOriginalFilename(info.originalName).replace(/"/g, '');
+    res.setHeader('Content-Type', info.mimeType);
+    res.setHeader('Content-Disposition', `attachment; filename="${safeName}"`);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Cache-Control', 'no-store');
+    return res.sendFile(fullPath);
+  } catch (err) {
+    return next(err);
+  }
+}
+
 module.exports = {
   dashboard,
   getEnquiries,
   getSingleEnquiry,
+  downloadResume,
   patchEnquiry,
   removeEnquiry,
   exportCsv,

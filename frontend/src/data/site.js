@@ -29,10 +29,10 @@ export const SITE = {
     instagram: 'https://www.instagram.com/grexotix',
   },
   stats: [
-    { value: '8+', label: 'Countries Served', detail: 'India, UK, USA, NZ, Australia, Rwanda, Sri Lanka, Oman & Dubai' },
-    { value: '100+', label: 'Happy Clients', detail: 'Businesses, startups, and institutions globally' },
-    { value: '500+', label: 'Students Trained', detail: 'Practical workshops, internships, and campus cohorts' },
-    { value: '180+', label: 'Projects Done', detail: 'Websites, apps, SaaS platforms, and branding' },
+    { value: '9', label: 'Serving in 9 Countries', detail: 'India, UK, USA, NZ, Australia, Rwanda, Sri Lanka, Oman & Dubai' },
+    { value: '180+', label: 'Clients', detail: 'Businesses, startups, and institutions globally' },
+    { value: '500+', label: 'Students', detail: 'Practical workshops, internships, and campus cohorts' },
+    { value: '16+ Years', label: 'Team Expertise', detail: 'Combined leadership across technology & training' },
   ],
   countriesServed: [
     'India',
@@ -54,6 +54,8 @@ export const SITE = {
 };
 
 export const CLIENTS = [
+  { name: 'Tally Globe', logo: assetUrl('/images/clients/tally-globe.png') },
+  { name: 'Omni Books', logo: assetUrl('/images/clients/omni-books.png') },
   { name: 'Microvision', logo: assetUrl('/images/clients/microvision.png') },
   { name: 'AnuKanth Institute', logo: assetUrl('/images/clients/anukanth.png') },
   { name: 'FarmDay', logo: assetUrl('/images/clients/farmday.png') },
@@ -67,7 +69,6 @@ export const CLIENTS = [
   { name: 'Stains Away', logo: assetUrl('/images/clients/stains-away.png') },
   { name: 'Samstay Holidays', logo: assetUrl('/images/clients/samstay-holidays.png') },
   { name: 'Adzon', logo: assetUrl('/images/clients/adzon.png') },
-  { name: 'Tally Globe', logo: assetUrl('/images/clients/tally-globe.png') },
   { name: 'Vedaanti FarmStay', logo: assetUrl('/images/clients/vedaanti-farmstay.png') },
   { name: 'Tycoon', logo: assetUrl('/images/clients/tycoon.png') },
   { name: 'Sukha Pradha', logo: assetUrl('/images/clients/sukha-pradha.png') },
@@ -79,12 +80,18 @@ export const CLIENTS = [
   { name: 'Mysa', logo: assetUrl('/images/clients/mysa.png') },
 ];
 
-export const ASSOCIATE_PARTNERS = [
+export const OUR_ASSOCIATES = [
   { name: 'Sowfihost', domain: 'www.sowfihost.com', url: 'https://www.sowfihost.com', category: 'Hosting & Infrastructure' },
   { name: 'PhonePe', domain: 'www.phonepe.com', url: 'https://www.phonepe.com', category: 'Digital Payments' },
-  { name: 'Astralcode Dynamics', domain: 'www.astralcodedynamics.com', url: 'https://www.astralcodedynamics.com', category: 'Technology Partner' },
-  { name: 'IT Infostar', domain: 'www.itinfostar.com', url: 'https://www.itinfostar.com', category: 'IT Solutions Partner' },
-  { name: 'The Edge Rank Media', domain: 'www.theedgerankmedia.com', url: 'https://www.theedgerankmedia.com', category: 'Digital Media Partner' },
+  { name: 'The Edge Rank Media', domain: 'www.theedgerankmedia.com', url: 'https://www.theedgerankmedia.com', category: 'Digital Media' },
+];
+
+export const TECH_ECOSYSTEM = [
+  { name: 'Google', relationship: 'Cloud, AI, Analytics & Workspace Platform' },
+  { name: 'Microsoft', relationship: 'Enterprise Productivity & Cloud Stack' },
+  { name: 'AWS', relationship: 'Cloud Infrastructure & Hosting Platform' },
+  { name: 'Oracle', relationship: 'Database & Enterprise Software Stack' },
+  { name: 'Shopify', relationship: 'E-Commerce Storefront Platform' },
 ];
 
 export const GOOGLE_REVIEWS_SUMMARY = {
@@ -177,12 +184,21 @@ export const TESTIMONIALS = [
 ];
 
 export const NAVIGATION = [
-  { label: 'About Us', to: '/about-us' },
+  {
+    label: 'About Us',
+    to: '/about-us',
+    dropdown: [
+      { label: 'About Grexotix', to: '/about-us', description: 'Who we are, mission & vision' },
+      { label: 'Our Achievement', to: '/our-achievement', description: 'Recognitions & Media Innovator Awards 2026', highlight: true },
+      { label: 'VSR', to: '/vsr', description: 'Dedicated VSR showcase' },
+      { label: 'Client Testimonials', to: '/client-testimonials', description: 'Verified client & learner reviews' },
+    ],
+  },
   {
     label: 'Services',
     to: '/services',
     dropdown: [
-      { label: 'All Services Overview', to: '/services', description: 'IT, Education & Consulting' },
+      { label: 'All Services Overview', to: '/services', description: 'Technology, Education & Consulting' },
       { label: 'IT Services', to: '/services/it-services', description: 'End-to-end digital solutions' },
       { label: 'Web Development', to: '/services/web-development', description: 'Custom portals & web apps' },
       { label: 'WordPress Development', to: '/services/wordpress-development', description: 'SEO-ready custom sites' },
@@ -204,8 +220,8 @@ export const NAVIGATION = [
     to: '/education',
     dropdown: [
       { label: 'Education Overview', to: '/education', description: 'All learning & training programs' },
-      { label: 'Campus to Corporate (C2C)', to: '/campus-to-corporate', description: '15 placement & employability tracks', highlight: true },
-      { label: 'Schools', to: '/schools', description: 'Pre-KG to Grade 12 holistic curriculum' },
+      { label: 'Campus to Corporate (C2C)', to: '/campus-to-corporate', description: 'Placement & employability tracks', highlight: true },
+      { label: 'K-12 Skill Development', to: '/schools', description: 'Pre-KG to Grade 12 holistic curriculum' },
       { label: 'Consulting', to: '/consulting', description: 'Institutional & corporate consulting' },
       { label: 'Education Research', to: '/education-research', description: 'Modern pedagogy & assessment R&D' },
       { label: 'Technology Research', to: '/technology-research', description: 'AI, SaaS, IoT & automation R&D' },
@@ -215,7 +231,14 @@ export const NAVIGATION = [
   { label: 'Our Products', to: '/our-products' },
   { label: 'Skill Hub', to: '/skill-hub' },
   { label: 'Careers & Internships', to: '/opportunities' },
-  { label: 'Our Network', to: '/our-network' },
+  {
+    label: 'Our Network',
+    to: '/our-network',
+    dropdown: [
+      { label: 'Our Network & Clients', to: '/our-network', description: 'Client brands & global reach' },
+      { label: 'Our Associates', to: '/our-network#our-associates', description: 'Associates & technology platforms' },
+    ],
+  },
   { label: 'Contact Us', to: '/contact-us' },
 ];
 

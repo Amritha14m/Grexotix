@@ -12,7 +12,7 @@ const WHAT_WE_DO = [
   { title: 'Corporate & Campus Training', desc: 'Placement-oriented, employability-focused programs for students and working professionals.' },
   { title: 'Professional Training & Workshops', desc: 'Hands-on learning in web design, digital marketing, AI literacy, and industry-relevant skills.' },
   { title: 'Digital Marketing & Social Media', desc: 'ROI-driven campaigns that build brands, generate qualified leads, and engage audiences.' },
-  { title: 'School Skill Development', desc: 'Introducing technical, creative, life, and leadership skills to learners from Pre-KG to Grade 12.' },
+  { title: 'K-12 Skill Development', desc: 'Introducing technical, creative, life, and leadership skills to learners from Pre-KG to Grade 12.' },
   { title: 'Innovation & Research', desc: 'Exploring AI, SaaS, automation, and modern pedagogy to design future-ready solutions.' },
 ];
 
@@ -50,7 +50,7 @@ export default function AboutPage() {
           <Reveal className="lg:col-span-6">
             <img
               src={assetUrl('/images/photos/about-team.jpg')}
-              alt="Grexotix Edutech LLP leadership and engineering team collaborating"
+              alt="Grexotix Edutech LLP technology and consulting team reviewing a live web application"
               className="aspect-[16/10] w-full rounded-2xl border border-border-subtle object-cover shadow-[var(--shadow-card)]"
             />
           </Reveal>
@@ -64,7 +64,7 @@ export default function AboutPage() {
             </p>
             <p className="mt-3 text-[16px] leading-relaxed text-body-muted">
               From humble beginnings to becoming a recognized Edutech LLP, Grexotix serves businesses, colleges,
-              schools, and professionals across India and 8+ countries — including the UK, USA, New Zealand, Australia,
+              schools, and professionals across India and 9 countries — including the UK, USA, New Zealand, Australia,
               Rwanda, Sri Lanka, Oman, and Dubai.
             </p>
             <p className="mt-4 rounded-lg border-l-4 border-cyan bg-surface-light px-4 py-3 text-sm font-semibold text-navy">

@@ -11,7 +11,7 @@ const optionalTrimmed = (max) =>
     .transform((v) => (v && v.length > 0 ? v : undefined));
 
 const honeypotField = z.string().max(200).optional().default('');
-const formStartedAtField = z.number().finite().optional();
+const formStartedAtField = z.coerce.number().finite().optional();
 const sourcePageField = z.string().trim().max(200).optional();
 
 const contactEnquirySchema = z.object({

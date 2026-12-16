@@ -19,7 +19,8 @@ export function createIdempotencyKey() {
 
 async function request(path, { method = 'GET', body, headers = {}, idempotencyKey } = {}) {
   const reqHeaders = { ...headers };
-  if (body !== undefined) {
+  const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
+  if (body !== undefined && !isFormData) {
     reqHeaders['Content-Type'] = 'application/json';
   }
   if (idempotencyKey) {
@@ -32,7 +33,7 @@ async function request(path, { method = 'GET', body, headers = {}, idempotencyKe
       method,
       headers: reqHeaders,
       credentials: 'include',
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: body !== undefined ? (isFormData ? body : JSON.stringify(body)) : undefined,
     });
   } catch {
     throw new ApiError(
@@ -87,6 +88,7 @@ export const api = {
     return request(`/api/admin/enquiries?${qs.toString()}`);
   },
   adminGetEnquiry: (id) => request(`/api/admin/enquiries/${id}`),
+  adminResumeUrl: (id) => `${API_BASE}/api/admin/enquiries/${id}/resume`,
   adminUpdateEnquiry: (id, payload) =>
     request(`/api/admin/enquiries/${id}`, { method: 'PATCH', body: payload }),
   adminDeleteEnquiry: (id) =>

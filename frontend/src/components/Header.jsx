@@ -56,8 +56,8 @@ export default function Header() {
   return (
     <header
       ref={navRef}
-      className={`sticky top-0 z-50 border-b bg-white/98 backdrop-blur transition-shadow duration-200 ${
-        scrolled ? 'border-border-subtle shadow-[var(--shadow-header)]' : 'border-slate-100 shadow-[0_1px_8px_rgba(8,23,47,0.05)]'
+      className={`sticky top-0 z-50 border-b bg-white/92 backdrop-blur-md transition-shadow duration-200 ${
+        scrolled ? 'border-border-subtle shadow-[var(--shadow-header)]' : 'border-slate-100/90 shadow-[0_1px_8px_rgba(8,23,47,0.05)]'
       }`}
     >
       <div className="mx-auto flex h-[78px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
@@ -130,7 +130,7 @@ export default function Header() {
                         isMega ? 'w-[540px]' : 'w-[300px]'
                       }`}
                     >
-                      <div className="rounded-xl border border-border-subtle bg-white p-2.5 shadow-[0_18px_45px_-12px_rgba(8,23,47,0.18)]">
+                      <div className="gx-glass-dropdown rounded-xl p-2.5">
                         <div className={isMega ? 'grid grid-cols-2 gap-1' : 'flex flex-col gap-0.5'}>
                           {item.dropdown.map((sub) => (
                             <NavLink
@@ -199,17 +199,14 @@ export default function Header() {
           </div>
         </nav>
 
-        {/* Mobile / Tablet Trigger */}
-        <div className="flex items-center gap-2.5 xl:hidden">
-          <Button to="/register-for-events" variant="primary" size="sm" className="hidden sm:inline-flex">
-            Register
-          </Button>
+        {/* Mobile / Tablet Trigger (Register button removed from mobile bar per management feedback) */}
+        <div className="flex items-center xl:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-border-subtle text-navy transition-colors hover:bg-surface-light"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-border-subtle bg-white/85 text-navy backdrop-blur-sm transition-colors hover:bg-surface-light"
           >
             {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
@@ -220,7 +217,7 @@ export default function Header() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="max-h-[calc(100vh-74px)] overflow-y-auto border-t border-border-subtle bg-white px-4 pb-6 pt-3 shadow-lg xl:hidden"
+          className="gx-glass-dropdown max-h-[calc(100vh-74px)] overflow-y-auto px-4 pb-6 pt-3 xl:hidden"
         >
           <div className="mx-auto max-w-2xl divide-y divide-slate-100">
             {NAVIGATION.map((item) => {

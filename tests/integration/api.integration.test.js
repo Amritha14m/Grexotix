@@ -209,6 +209,52 @@ describe('Grexotix REST API integration tests', () => {
     expect(news.body.data.status).toBe('ACTIVE');
   });
 
+  it('supports multipart PDF resume upload on /api/enquiries/career and rejects invalid file types', async () => {
+    const { deleteResumeFile } = require('../../backend/src/middleware/uploadResume');
+    let savedKey = null;
+    fakePool.execute.mockImplementationOnce(async (_sql, params) => {
+      // resume_storage_key param index is 19
+      savedKey = params.find((p) => typeof p === 'string' && /^[a-f0-9-]{36}\.pdf$/i.test(p)) || null;
+      return [{ insertId: 88 }];
+    });
+
+    const uploadOk = await request(app)
+      .post('/api/enquiries/career')
+      .field('fullName', 'Priya Dev')
+      .field('email', 'priya@example.com')
+      .field('phone', '9876543210')
+      .field('position', 'Full Stack Developer')
+      .field('experienceLevel', 'Experienced')
+      .field('yearsOfExperience', '3 Years')
+      .field('message', 'Experienced React and Node.js developer applying with resume.')
+      .field('formStartedAt', String(Date.now() - 5000))
+      .attach('resume', Buffer.from('%PDF-1.7 resume content'), {
+        filename: 'priya-resume.pdf',
+        contentType: 'application/pdf',
+      });
+
+    expect(uploadOk.status).toBe(201);
+    expect(uploadOk.body.data.resume?.originalName).toBe('priya-resume.pdf');
+    expect(savedKey).toMatch(/^[a-f0-9-]{36}\.pdf$/);
+    if (savedKey) await deleteResumeFile(savedKey);
+
+    const badExt = await request(app)
+      .post('/api/enquiries/career')
+      .field('fullName', 'Priya Dev')
+      .field('email', 'priya@example.com')
+      .field('phone', '9876543210')
+      .field('position', 'Developer')
+      .field('experienceLevel', 'Fresher')
+      .field('message', 'Trying to attach an invalid executable file.')
+      .field('formStartedAt', String(Date.now() - 5000))
+      .attach('resume', Buffer.from('plain text'), {
+        filename: 'resume.txt',
+        contentType: 'text/plain',
+      });
+    expect(badExt.status).toBe(422);
+    expect(badExt.body.error.code).toBe('INVALID_FILE_TYPE');
+  });
+
   it('denies unauthenticated admin routes and completes login -> CRUD -> CSV -> logout', async () => {
     const unauthDash = await request(app).get('/api/admin/dashboard');
     expect(unauthDash.status).toBe(401);

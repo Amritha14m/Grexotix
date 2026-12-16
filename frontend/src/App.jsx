@@ -20,6 +20,9 @@ const OpportunitiesPage = lazy(() => import('./pages/OpportunitiesPage'));
 const CareersPage = lazy(() => import('./pages/CareersPage'));
 const InternshipPage = lazy(() => import('./pages/InternshipPage'));
 const OurNetworkPage = lazy(() => import('./pages/OurNetworkPage'));
+const OurAchievementPage = lazy(() => import('./pages/OurAchievementPage'));
+const VsrPage = lazy(() => import('./pages/VsrPage'));
+const ClientTestimonialsPage = lazy(() => import('./pages/ClientTestimonialsPage'));
 const BlogPage = lazy(() => import('./pages/BlogPage'));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
 const FaqsPage = lazy(() => import('./pages/FaqsPage'));
@@ -62,6 +65,9 @@ export default function App() {
             <Route path="/careers" element={<CareersPage />} />
             <Route path="/internship" element={<InternshipPage />} />
             <Route path="/our-network" element={<OurNetworkPage />} />
+            <Route path="/our-achievement" element={<OurAchievementPage />} />
+            <Route path="/vsr" element={<VsrPage />} />
+            <Route path="/client-testimonials" element={<ClientTestimonialsPage />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/blogs" element={<Navigate to="/blog" replace />} />

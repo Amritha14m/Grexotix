@@ -9,6 +9,7 @@ const {
 const { AppError } = require('../utils/errors');
 const { hashIp } = require('../utils/security');
 const { createEnquiry, subscribeNewsletter } = require('../services/enquiryService');
+const { saveResumeFile, deleteResumeFile } = require('../middleware/uploadResume');
 
 function assertNotSpam(parsed) {
   if (parsed.website && parsed.website.trim().length > 0) {
@@ -131,9 +132,14 @@ async function submitEventRegistration(req, res, next) {
 }
 
 async function submitCareer(req, res, next) {
+  let savedResume = null;
   try {
     const data = careerApplicationSchema.parse(req.body);
     assertNotSpam(data);
+
+    if (req.file) {
+      savedResume = await saveResumeFile(req.file);
+    }
 
     const saved = await createEnquiry(
       {
@@ -145,10 +151,12 @@ async function submitCareer(req, res, next) {
         interestedService: data.position,
         message: data.message,
         sourcePage: data.sourcePage || '/careers',
+        resume: savedResume,
         metadata: {
           experienceLevel: data.experienceLevel,
           yearsOfExperience: data.yearsOfExperience || null,
           portfolioUrl: data.portfolioUrl || null,
+          resumeOriginalName: savedResume?.originalName || null,
         },
       },
       getContext(req),
@@ -159,6 +167,9 @@ async function submitCareer(req, res, next) {
       message: `Application received for ${data.position}. Reference number: ${saved.referenceCode}.`,
     });
   } catch (err) {
+    if (savedResume?.storageKey) {
+      await deleteResumeFile(savedResume.storageKey);
+    }
     return next(err);
   }
 }

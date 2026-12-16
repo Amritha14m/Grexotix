@@ -31,15 +31,15 @@ export default function SkillHubPage() {
   return (
     <>
       <Seo
-        title="Skill Hub — 45 Technical, Non-Technical & Management Courses"
-        description="Explore Grexotix Skill Hub's 45 practical courses spanning Web Development, AI, Python, Digital Marketing, Communicative English, Leadership, and Project Management."
+        title="Skill Hub — Technical, Non-Technical & Management Courses"
+        description="Explore Grexotix Skill Hub practical courses spanning Web Development, AI, Python, Digital Marketing, Communicative English, Leadership, and Project Management."
         path="/skill-hub"
       />
       <PageHero
         eyebrow="Grexotix Skill Hub"
-        title="45 Career-Focused Courses Built for"
+        title="Career-Focused Courses Built for"
         highlight="Real-World Skills"
-        description="Hands-on mentorship spanning 15 Technical, 15 Non-Technical, and 15 Management courses designed for students, graduates, freelancers, and working professionals."
+        description="Hands-on mentorship across Technical, Non-Technical, and Management tracks designed for students, graduates, freelancers, and working professionals."
         breadcrumbs={[{ label: 'Skill Hub' }]}
         actions={
           <Button to="/register-for-events" variant="primary" size="lg">

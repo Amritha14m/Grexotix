@@ -2,6 +2,7 @@ const { query } = require('../database/pool');
 const { AppError } = require('../utils/errors');
 const { generateReferenceCode, sanitizeCsvCell } = require('../utils/security');
 const { sendEnquiryNotification } = require('./mailService');
+const { deleteResumeFile } = require('../middleware/uploadResume');
 
 function mapEnquiryRow(row) {
   let metadata = null;
@@ -39,6 +40,14 @@ function mapEnquiryRow(row) {
     status: row.status,
     adminNotes: row.admin_notes,
     notificationSent: Boolean(row.notification_sent),
+    resume: row.resume_storage_key
+      ? {
+          originalName: row.resume_original_name || 'resume',
+          mimeType: row.resume_mime_type || 'application/octet-stream',
+          sizeBytes: row.resume_size_bytes || 0,
+          downloadUrl: `/api/admin/enquiries/${row.id}/resume`,
+        }
+      : null,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -66,8 +75,10 @@ async function createEnquiry(record, { idempotencyKey, ipHash }) {
         reference_code, enquiry_type, full_name, organization, email, phone, whatsapp,
         country, interested_service, training_program, participants_count,
         training_format, preferred_duration, preferred_date, message,
-        metadata_json, source_page, status, idempotency_key, ip_hash
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'NEW', ?, ?)`,
+        metadata_json, source_page, status,
+        resume_original_name, resume_storage_key, resume_mime_type, resume_size_bytes,
+        idempotency_key, ip_hash
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'NEW', ?, ?, ?, ?, ?, ?)`,
       [
         referenceCode,
         record.enquiryType,
@@ -86,6 +97,10 @@ async function createEnquiry(record, { idempotencyKey, ipHash }) {
         record.message || '',
         record.metadata ? JSON.stringify(record.metadata) : null,
         record.sourcePage || null,
+        record.resume?.originalName || null,
+        record.resume?.storageKey || null,
+        record.resume?.mimeType || null,
+        record.resume?.sizeBytes || null,
         cleanKey,
         ipHash || null,
       ],
@@ -107,6 +122,9 @@ async function createEnquiry(record, { idempotencyKey, ipHash }) {
       referenceCode,
       enquiryType: record.enquiryType,
       notificationSent: mailResult.sent,
+      ...(record.resume
+        ? { resume: { originalName: record.resume.originalName, sizeBytes: record.resume.sizeBytes } }
+        : {}),
     };
   } catch (err) {
     if (err.code === 'ER_DUP_ENTRY' && cleanKey) {
@@ -261,16 +279,42 @@ async function updateEnquiry(id, updates, adminUserId, ipHash) {
   return getEnquiryById(id);
 }
 
+async function getResumeDownloadInfo(id) {
+  const rows = await query(
+    'SELECT id, resume_original_name, resume_storage_key, resume_mime_type FROM enquiries WHERE id = ? LIMIT 1',
+    [id],
+  );
+  if (rows.length === 0) {
+    throw new AppError(404, 'NOT_FOUND', 'Enquiry not found.');
+  }
+  const row = rows[0];
+  if (!row.resume_storage_key) {
+    throw new AppError(404, 'RESUME_NOT_FOUND', 'No resume attachment exists for this application.');
+  }
+  return {
+    originalName: row.resume_original_name || 'resume',
+    storageKey: row.resume_storage_key,
+    mimeType: row.resume_mime_type || 'application/octet-stream',
+  };
+}
+
 async function deleteEnquiry(id, adminUserId, ipHash) {
-  const existing = await getEnquiryById(id);
+  const rows = await query('SELECT id, reference_code, enquiry_type, resume_storage_key FROM enquiries WHERE id = ? LIMIT 1', [id]);
+  if (rows.length === 0) {
+    throw new AppError(404, 'NOT_FOUND', 'Enquiry not found.');
+  }
+  const existing = rows[0];
   await query('DELETE FROM enquiries WHERE id = ?', [id]);
+  if (existing.resume_storage_key) {
+    await deleteResumeFile(existing.resume_storage_key);
+  }
   await query(
     `INSERT INTO audit_logs (admin_user_id, action, entity_type, entity_id, details_json, ip_hash)
      VALUES (?, 'ENQUIRY_DELETED', 'enquiries', ?, ?, ?)`,
     [
       adminUserId,
       String(id),
-      JSON.stringify({ referenceCode: existing.referenceCode, enquiryType: existing.enquiryType }),
+      JSON.stringify({ referenceCode: existing.reference_code, enquiryType: existing.enquiry_type }),
       ipHash || null,
     ],
   );
@@ -352,6 +396,7 @@ module.exports = {
   getDashboardStats,
   listEnquiries,
   getEnquiryById,
+  getResumeDownloadInfo,
   updateEnquiry,
   deleteEnquiry,
   exportEnquiriesCsv,

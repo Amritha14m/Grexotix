@@ -52,11 +52,18 @@ test('Workflow 1: Website visitor explores hero, Services, Campus to Corporate, 
   expect(logoBox?.height).toBeGreaterThanOrEqual(42);
   await assertNoBrokenImages(page);
 
-  // Hero has no 01/07 counter and no play/pause buttons
+  // Hero has no Contact Grexotix button, no 7th Grexotix scene, no counters, and no play/pause buttons
   const hero = page.locator('section').first();
   await expect(hero.getByRole('heading', { level: 1 })).toContainText(/building digital experiences/i);
-  await expect(hero.getByText(/\b0[1-7]\s*\/\s*07\b/)).toHaveCount(0);
+  await expect(hero.getByRole('link', { name: /contact grexotix/i })).toHaveCount(0);
+  await expect(hero.getByRole('tab', { name: 'Grexotix' })).toHaveCount(0);
+  await expect(hero.getByText(/01\s*\/\s*07/)).toHaveCount(0);
   await expect(hero.getByRole('button', { name: /play|pause|resume/i })).toHaveCount(0);
+  await expect(hero.getByText('Serving in 9 Countries')).toBeVisible();
+  await expect(hero.getByText(/google rating/i)).toHaveCount(0);
+
+  // Floating WhatsApp Business button visible
+  await expect(page.getByRole('link', { name: /whatsapp business/i })).toBeVisible();
 
   // Capture desktop hero + header screenshot for visual verification
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'home-desktop-1440.png') });
@@ -114,11 +121,31 @@ test('Workflow 1: Website visitor explores hero, Services, Campus to Corporate, 
   await expect(page.getByText(/enquiry submitted successfully/i)).toBeVisible();
   await expect(page.getByText(/Ref:\s*CNT-261215-E2E101/)).toBeVisible();
 
-  // Verify Our Network has no Global Presence / Regional Presence sections
+  // Verify Our Network shows Our Associates, Tally Globe, Omni Books, and tech ecosystem (no Astralcode/IT Infostar)
   await page.goto('/our-network');
-  await expect(page.getByText(/global presence/i)).toHaveCount(0);
-  await expect(page.getByText(/regional presence across india/i)).toHaveCount(0);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(/global collaboration/i);
+  await expect(page.getByRole('heading', { name: /our associates/i })).toBeVisible();
+  await expect(page.getByText(/astralcode/i)).toHaveCount(0);
+  await expect(page.getByText(/it infostar/i)).toHaveCount(0);
+  await expect(page.getByAltText('Tally Globe')).toBeVisible();
+  await expect(page.getByAltText('Omni Books')).toBeVisible();
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'our-network-desktop.png'), fullPage: true });
+
+  // Verify Our Achievement, VSR, and Client Testimonials routes
+  await page.goto('/our-achievement');
+  await expect(page.getByText(/media innovator awards 2026/i).first()).toBeVisible();
+  await page.goto('/vsr');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('VSR');
+  await page.goto('/client-testimonials');
+  await expect(page.getByText('Saranya Kanagaraj')).toBeVisible();
+
+  // Verify Services has both renamed headings and no "All 13" label
+  await page.goto('/services');
+  await expect(page.getByRole('heading', { name: /our technology & digital services/i })).toHaveCount(2);
+  await expect(page.getByText(/all 13/i)).toHaveCount(0);
+
+  // Verify Skill Hub has no "45" in main heading
+  await page.goto('/skill-hub');
+  await expect(page.getByRole('heading', { level: 1 })).not.toContainText('45');
 
   // Get a Quote route must render 404 (removed)
   await page.goto('/get-a-quote');
@@ -143,6 +170,8 @@ test('Workflow 3: Mobile visitor navigates drawer and submits contact enquiry wi
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/building digital experiences/i);
+  // Mobile header must not have standalone Register button
+  await expect(page.locator('header').getByRole('link', { name: /^Register$/ })).toHaveCount(0);
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'home-mobile-390.png') });
 
   const homeOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);

@@ -63,6 +63,20 @@ describe('frontend API service', () => {
 
     const exportUrl = api.adminExportUrl({ type: 'TRAINING', status: 'NEW', skip: undefined });
     expect(exportUrl).toBe('/api/admin/enquiries-export?type=TRAINING&status=NEW');
+    expect(api.adminResumeUrl(42)).toBe('/api/admin/enquiries/42/resume');
+  });
+
+  test('sends FormData without overriding Content-Type header for career resume uploads', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      mockJsonResponse(201, { data: { referenceCode: 'JOB-1' } }),
+    );
+    const fd = new FormData();
+    fd.append('fullName', 'Candidate');
+    await api.submitCareer(fd, 'idem-fd-123');
+    const opts = fetchSpy.mock.calls[0][1];
+    expect(opts.body).toBe(fd);
+    expect(opts.headers['Content-Type']).toBeUndefined();
+    expect(opts.headers['Idempotency-Key']).toBe('idem-fd-123');
   });
 
   test('throws structured ApiError for HTTP error JSON and non-JSON responses', async () => {

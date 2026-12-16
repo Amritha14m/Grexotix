@@ -8,6 +8,8 @@ frontend/dist/
 tests/reports/
 playwright-report/
 test-results/
+backend/uploads/resumes/*
+!backend/uploads/resumes/.htaccess
 *.log
 
 # Environment files & secrets (NEVER commit)

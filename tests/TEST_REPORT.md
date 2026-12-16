@@ -18,37 +18,38 @@
 
 | Suite | Files | Tests Passed | Result |
 | --- | --- | --- | --- |
-| **Frontend Unit (`Vitest` + RTL)** | 4 | **20 / 20** | PASS (`10.37s`) |
-| **Backend Unit (`Vitest`)** | 4 | **43 / 43** | PASS (`~0.5s`) |
-| **Backend Integration (`Vitest` + Supertest)** | 1 | **9 / 9** | PASS (`3.49s`) |
-| **End-to-End (`Playwright` Chromium)** | 1 | **6 / 6** | PASS (`9.8s`) |
-| **Static QA (`qa-check.mjs`)** | 55 FE / 18 BE | 0 missing images, 0 unused photos, 0 banned strings | PASS |
-| **Production Build (`vite build`)** | 1656 modules | Built cleanly (`HomePage` `11.21 kB` gzipped) | PASS (`9.99s`) |
+| **Frontend Unit (`Vitest` + RTL)** | 4 | **26 / 26** | PASS (`13.60s`) |
+| **Backend Unit (`Vitest`)** | 5 | **47 / 47** | PASS (`~0.5s`) |
+| **Backend Integration (`Vitest` + Supertest)** | 1 | **10 / 10** | PASS (`3.41s`) |
+| **End-to-End (`Playwright` Chromium)** | 1 | **6 / 6** | PASS (`12.6s`) |
+| **Static QA (`qa-check.mjs`)** | 60 FE / 19 BE | 0 missing images, 0 unused photos, 0 banned strings | PASS |
+| **Production Build (`vite build`)** | 1660 modules | Built cleanly (`HomePage` `11.32 kB` gzipped) | PASS (`2.96s`) |
 
 ## 3. Code Coverage (Vitest V8)
 
 ### Frontend Critical Modules (`tests/reports/coverage-frontend/`)
-- **Overall:** **85.80%** Statements · **77.32%** Branches · **84.61%** Functions · **88.62%** Lines
-- `services/api.js`: 96.00% stmts / 97.87% lines
+- **Overall:** **86.56%** Statements · **79.48%** Branches · **85.47%** Functions · **89.41%** Lines
+- `services/api.js`: 96.15% stmts / 97.95% lines
 - `pages/OurProductsPage.jsx`: 100% stmts / 100% lines
 - `pages/ContactPage.jsx`: 100% stmts / 100% lines
 - `pages/CampusToCorporatePage.jsx`: 100% stmts / 100% lines
 - `components/ui/Button.jsx`: 100% stmts / 100% lines
-- `components/ui/PageHero.jsx`: 100% stmts / 100% lines
-- `components/Footer.jsx`: 90.00% stmts / 94.73% lines
-- `components/Header.jsx`: 88.57% stmts / 92.18% lines
+- `components/ui/PageHero.jsx`: 100% stmts / 100% branch / 100% lines
+- `components/Header.jsx`: 91.42% stmts / 95.31% lines
+- `components/Footer.jsx`: 90.90% stmts / 95.23% lines
 - `components/EnquiryForm.jsx`: 83.60% stmts / 86.79% lines
-- `components/studio/DigitalStudioHero.jsx`: 61.66% stmts / 63.46% lines (timer/touch handlers covered visually in E2E)
+- `components/studio/DigitalStudioHero.jsx`: 61.01% stmts / 62.74% lines
 
 ### Backend REST API & Services (`tests/reports/coverage-backend/`)
-- **Overall:** **93.54%** Statements · **87.89%** Branches · **98.63%** Functions · **93.45%** Lines
-- `src/middleware/*`: 100% stmts / 100% branches / 100% lines
+- **Overall:** **88.44%** Statements · **82.63%** Branches · **96.51%** Functions · **88.44%** Lines
+- `src/middleware/uploadResume.js`: 84.05% stmts / 84.84% lines (PDF/DOC/DOCX magic bytes, UUID storage, path traversal guard)
+- `src/middleware/errorHandler.js`, `rateLimiters.js`, `requireAuth.js`: 100% stmts / 100% branches / 100% lines
 - `src/routes/index.js`: 100% stmts / 100% branches / 100% lines
 - `src/utils/*`: 100% stmts / 96.29% branches / 100% lines
 - `src/database/pool.js`: 100% stmts / 100% lines
 - `src/services/authService.js`: 100% stmts / 100% lines
 - `src/services/mailService.js`: 100% stmts / 100% lines
-- `src/services/enquiryService.js`: 96.42% stmts / 96.38% lines
+- `src/services/enquiryService.js`: 87.62% stmts / 87.50% lines
 - `src/app.js`: 96.66% stmts / 96.55% lines
 
 ## 4. Playwright E2E Results (`tests/e2e/grexotix.spec.js`)

@@ -17,8 +17,7 @@ export default function OurProductsPage() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="lg:col-span-7">
-              <p className="inline-flex items-center gap-2 rounded-full border border-cyan/35 bg-cyan/10 px-4 py-1.5 text-xs font-bold tracking-[0.16em] text-cyan uppercase sm:text-sm">
-                <span className="h-2 w-2 rounded-full bg-cyan gx-pulse-dot" aria-hidden="true" />
+              <p className="inline-flex items-center rounded-full border border-cyan/35 bg-cyan/10 px-4 py-1.5 text-xs font-bold tracking-[0.16em] text-cyan uppercase backdrop-blur-sm sm:text-sm">
                 Grexotix Edutech LLP
               </p>
 

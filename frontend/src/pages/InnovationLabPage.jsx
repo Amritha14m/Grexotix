@@ -48,10 +48,10 @@ export default function InnovationLabPage() {
                 <div className="flex-1">
                   <h3 className="text-lg font-bold text-navy group-hover:text-brand-blue">Education Research</h3>
                   <p className="mt-1 text-sm text-body-muted">
-                    6 evidence-based tracks modernizing curriculum, pedagogy, competency assessment, and global benchmarking for Pre-KG to Grade 12.
+                    Evidence-based tracks modernizing curriculum, pedagogy, competency assessment, and global benchmarking for Pre-KG to Grade 12.
                   </p>
                   <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-brand-blue">
-                    Explore 6 Tracks <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    Explore Tracks <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </div>
               </Link>
@@ -66,10 +66,10 @@ export default function InnovationLabPage() {
                 <div className="flex-1">
                   <h3 className="text-lg font-bold text-navy group-hover:text-brand-blue">Technology Research</h3>
                   <p className="mt-1 text-sm text-body-muted">
-                    15 hands-on domains spanning AI, SaaS, RPA automation, IoT, robotics, data science, cybersecurity, cloud, AR/VR, and green tech.
+                    Hands-on domains spanning AI, SaaS, RPA automation, IoT, robotics, data science, cybersecurity, cloud, AR/VR, and green tech.
                   </p>
                   <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-brand-blue">
-                    Explore 15 Domains <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    Explore Domains <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </div>
               </Link>
