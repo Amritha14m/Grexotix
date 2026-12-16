@@ -21,13 +21,12 @@ describe('Header component', () => {
     expect(logo.className).toMatch(/object-contain/);
   });
 
-  test('renders About Us as a direct link (no dropdown) and exact 11-item navigation order', () => {
+  test('renders About Us as a direct link (no dropdown) and exact 10-item navigation order without top-level Education & Training', () => {
     renderWithRouter(<Header />);
     const nav = screen.getByRole('navigation', { name: /primary navigation/i });
     const expectedLabels = [
       'About Us',
       'Services',
-      'Education & Training',
       'Innovation Lab',
       'Our Products',
       'Skill Hub',
@@ -38,6 +37,7 @@ describe('Header component', () => {
       'Contact Us',
     ];
     expectedLabels.forEach((lbl) => expect(within(nav).getByText(lbl)).toBeVisible());
+    expect(within(nav).queryByText(/education & training/i)).not.toBeInTheDocument();
     expect(within(nav).queryByText(/register for events/i)).not.toBeInTheDocument();
     expect(within(nav).queryByText(/get a quote/i)).not.toBeInTheDocument();
 
@@ -70,14 +70,20 @@ describe('Header component', () => {
     expect(screen.getByRole('menuitem', { name: /technology research/i })).toHaveAttribute('href', '/technology-research');
   });
 
-  test('opens mobile navigation drawer with direct About Us link and expands Education dropdown', async () => {
+  test('opens mobile navigation drawer with direct About Us link and Education & Training nested under Services', async () => {
     const user = userEvent.setup();
     renderWithRouter(<Header />);
     await user.click(screen.getByRole('button', { name: /open navigation menu/i }));
     const mobileNav = screen.getByRole('navigation', { name: /mobile navigation/i });
     expect(within(mobileNav).getByRole('link', { name: 'About Us' })).toHaveAttribute('href', '/about-us');
     expect(within(mobileNav).getByRole('link', { name: /our products/i })).toHaveAttribute('href', '/our-products');
-    await user.click(within(mobileNav).getByRole('button', { name: /education & training/i }));
+    expect(within(mobileNav).queryByRole('button', { name: /^education & training$/i })).not.toBeInTheDocument();
+    await user.click(within(mobileNav).getByRole('button', { name: /^services$/i }));
+    expect(within(mobileNav).getByRole('link', { name: /^education & training$/i })).toHaveAttribute(
+      'href',
+      '/education',
+    );
+    await user.click(within(mobileNav).getByRole('button', { name: /toggle education & training items/i }));
     expect(within(mobileNav).getByRole('link', { name: /campus to corporate/i })).toHaveAttribute(
       'href',
       '/campus-to-corporate',
@@ -136,7 +142,9 @@ describe('Footer component', () => {
     expect(within(socialGroup).getByRole('link', { name: 'Instagram' })).toBeInTheDocument();
     expect(within(socialGroup).queryByRole('link', { name: /whatsapp/i })).not.toBeInTheDocument();
 
-    expect(screen.getByRole('link', { name: /whatsapp/i })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /whatsapp/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /info@grexotix\.com/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /\+91-9345 389 135/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /refrens/i })).toHaveAttribute(
       'href',
       'https://www.refrens.com/free-online-invoicing-software',

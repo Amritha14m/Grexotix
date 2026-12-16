@@ -230,7 +230,8 @@ test('Workflow 3: Mobile visitor navigates drawer and submits contact enquiry wi
 
   await page.getByRole('button', { name: /open navigation menu/i }).click();
   const mobileNav = page.getByRole('navigation', { name: /mobile navigation/i });
-  await mobileNav.getByRole('button', { name: /education & training/i }).click();
+  await mobileNav.getByRole('button', { name: /^services$/i }).click();
+  await mobileNav.getByRole('button', { name: /toggle education & training items/i }).click();
   await mobileNav.getByRole('link', { name: /campus to corporate/i }).click();
   await expect(page).toHaveURL(/\/campus-to-corporate/);
 

@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { SITE } from '../data/site';
 import { api } from '../services/api';
-import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppGlyphIcon } from './BrandIcons';
+import { FacebookIcon, InstagramIcon, LinkedInIcon } from './BrandIcons';
 
 const QUICK_LINKS = [
   ['Home', '/'],
@@ -192,15 +192,6 @@ export default function Footer() {
                 >
                   <Mail className="h-4 w-4 text-white" aria-hidden="true" />
                   <span>{SITE.emailPrimary}</span>
-                </a>
-                <a
-                  href={SITE.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[#4ADE80] transition-colors hover:underline"
-                >
-                  <WhatsAppGlyphIcon className="h-4.5 w-4.5" />
-                  <span>WhatsApp</span>
                 </a>
               </div>
             </div>

@@ -3,10 +3,11 @@ import Seo from '../components/Seo';
 import PageHero from '../components/ui/PageHero';
 import CtaBanner from '../components/CtaBanner';
 import { EDUCATION_RESEARCH_TRACKS } from '../data/educationAndLab';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function EducationResearchPage() {
   return (
-    <>
+    <div className="gx-purple-page text-white">
       <Seo
         title="Education Research — Grexotix Innovation Lab"
         description="Six research tracks exploring curriculum innovation, experiential pedagogy, competency-based assessment, EdTech AI, socio-emotional learning, and global benchmarks."
@@ -22,6 +23,50 @@ export default function EducationResearchPage() {
           { label: 'Education Research' },
         ]}
       />
+
+      {/* Balanced Overview & Education Research Photograph */}
+      <section className="py-12 sm:py-14">
+        <div className="gx-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-6">
+            <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
+              Innovation Lab · Education R&amp;D
+            </p>
+            <h2 className="mt-2.5 text-[26px] leading-tight font-extrabold text-white sm:text-[32px]">
+              Collaborative Digital Learning &amp; Pedagogical Research
+            </h2>
+            <p className="mt-4 text-[16px] leading-relaxed text-[#D0CCD8] sm:text-[17.5px]">
+              Our education researchers partner with faculty, schools, and academic leaders to evaluate modern teaching
+              methodologies, digital learning environments, competency-based assessment, and socio-emotional frameworks
+              built for measurable classroom outcomes.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              {['Curriculum Innovation', 'Experiential Pedagogy', 'Competency Assessment', 'EdTech & AI Literacy'].map(
+                (tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md border border-white/15 bg-[#200142] px-3.5 py-1.5 font-heading text-[13px] font-semibold text-white"
+                  >
+                    {tag}
+                  </span>
+                ),
+              )}
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="gx-img-zoom-wrap rounded-2xl border border-white/15 bg-[#200142]">
+              <img
+                src={assetUrl('/images/photos/format-hybrid.jpg')}
+                alt="Educators and researchers collaborating with laptops and a remote mentor on digital learning frameworks and curriculum research"
+                className="aspect-[16/9] w-full object-cover"
+                width="1280"
+                height="720"
+                loading="eager"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="gx-section-alt py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -65,6 +110,6 @@ export default function EducationResearchPage() {
         title="Interested in Piloting Research-Backed Pedagogy?"
         description="Connect with our education research team to explore collaborations for your school or institution."
       />
-    </>
+    </div>
   );
 }

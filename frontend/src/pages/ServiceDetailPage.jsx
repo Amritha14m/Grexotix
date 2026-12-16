@@ -44,7 +44,7 @@ export default function ServiceDetailPage() {
 
       <section className="py-12 sm:py-16">
         <div className="gx-container grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-7">
             <p className="mb-8 text-[17px] leading-relaxed text-white/90 sm:text-[18.5px]">
               {service.overview}
             </p>
@@ -76,24 +76,14 @@ export default function ServiceDetailPage() {
             </div>
           </div>
 
-          <aside className="space-y-5 lg:col-span-4">
-            <div className="gx-purple-card rounded-xl p-6">
-              <h3 className="font-heading text-[15px] font-bold tracking-wider text-[#D0CCD8] uppercase">
-                Other Services
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {related.map((r) => (
-                  <li key={r.slug}>
-                    <Link
-                      to={`/services/${r.slug}`}
-                      className="gx-card-hover block rounded-lg border border-white/12 bg-white/[0.04] px-4 py-3 text-[15.5px] font-semibold text-white hover:text-white"
-                    >
-                      {r.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <aside id="service-enquiry" className="scroll-mt-24 lg:col-span-5">
+            <EnquiryForm
+              defaultEnquiryType="Technology Services"
+              defaultService={service.title}
+              sourcePage={`/services/${service.slug}`}
+              title={`Enquire About ${service.title}`}
+              subtitle="Tell us about your project goals, timeline, and scope to receive a tailored proposal."
+            />
           </aside>
         </div>
       </section>
@@ -138,15 +128,45 @@ export default function ServiceDetailPage() {
         </section>
       )}
 
-      <section id="service-enquiry" className="scroll-mt-20 border-t border-white/10 py-14 sm:py-16">
-        <div className="gx-container max-w-3xl">
-          <EnquiryForm
-            defaultEnquiryType="Technology Services"
-            defaultService={service.title}
-            sourcePage={`/services/${service.slug}`}
-            title={`Enquire About ${service.title}`}
-            subtitle="Tell us about your project goals, timeline, and scope to receive a tailored proposal."
-          />
+      <section aria-labelledby="other-services-heading" className="border-t border-white/15 py-14 sm:py-16">
+        <div className="gx-container">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
+                Explore More
+              </p>
+              <h2 id="other-services-heading" className="mt-1.5 text-[24px] font-extrabold text-white sm:text-[30px]">
+                Other Services
+              </h2>
+            </div>
+            <Button to="/services" variant="outlineLight" size="sm">
+              All Services
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </div>
+
+          <ul className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((r) => (
+              <li key={r.slug}>
+                <Link
+                  to={`/services/${r.slug}`}
+                  className="gx-purple-card gx-card-hover group flex h-full flex-col justify-between rounded-xl p-6"
+                >
+                  <div>
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-[#D0CCD8] transition-colors group-hover:bg-[#2C0657] group-hover:text-white">
+                      <DynamicIcon name={r.icon} className="h-5 w-5" />
+                    </span>
+                    <h3 className="mt-4 text-[18px] font-bold text-white sm:text-[19px]">{r.title}</h3>
+                    <p className="mt-1.5 text-[14.5px] leading-relaxed text-[#D0CCD8]">{r.shortDesc}</p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 font-heading text-[13px] font-bold text-[#D0CCD8] uppercase transition-colors group-hover:text-white">
+                    View Service
+                    <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

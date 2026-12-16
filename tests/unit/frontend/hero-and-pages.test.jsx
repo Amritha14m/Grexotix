@@ -1,11 +1,14 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import DigitalStudioHero from '../../../frontend/src/components/studio/DigitalStudioHero';
 import HomePage from '../../../frontend/src/pages/HomePage';
 import AboutPage from '../../../frontend/src/pages/AboutPage';
 import ServicesPage from '../../../frontend/src/pages/ServicesPage';
+import ServiceDetailPage from '../../../frontend/src/pages/ServiceDetailPage';
 import InnovationLabPage from '../../../frontend/src/pages/InnovationLabPage';
+import EducationResearchPage from '../../../frontend/src/pages/EducationResearchPage';
+import TechnologyResearchPage from '../../../frontend/src/pages/TechnologyResearchPage';
 import OurProductsPage from '../../../frontend/src/pages/OurProductsPage';
 import CampusToCorporatePage from '../../../frontend/src/pages/CampusToCorporatePage';
 import OurAchievementPage from '../../../frontend/src/pages/OurAchievementPage';
@@ -239,5 +242,38 @@ describe('CampusToCorporatePage', () => {
     expect(within(dialog).getByText(/key modules/i)).toBeInTheDocument();
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});
+
+describe('ServiceDetailPage & Innovation Lab research images', () => {
+  test('ServiceDetailPage places Appointment Form in sidebar above bottom Other Services section with no duplicate forms', () => {
+    render(
+      <MemoryRouter initialEntries={['/services/wordpress-development']}>
+        <Routes>
+          <Route path="/services/:slug" element={<ServiceDetailPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    const enquiryAside = document.getElementById('service-enquiry');
+    const otherServicesHeading = screen.getByRole('heading', { name: /^other services$/i });
+    expect(enquiryAside.tagName).toBe('ASIDE');
+    expect(within(enquiryAside).getByRole('heading', { name: /enquire about wordpress development/i })).toBeInTheDocument();
+    expect(document.querySelectorAll('form')).toHaveLength(1);
+    // Appointment Form appears before Other Services in document order
+    expect(enquiryAside.compareDocumentPosition(otherServicesHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  test('EducationResearchPage and TechnologyResearchPage render distinct photographs with descriptive alt text', () => {
+    const edu = renderWithRouter(<EducationResearchPage />, '/education-research');
+    const eduImg = edu.getByRole('img', { name: /educators and researchers/i });
+    const eduSrc = eduImg.getAttribute('src');
+    expect(eduSrc).toContain('format-hybrid.jpg');
+    edu.unmount();
+
+    const tech = renderWithRouter(<TechnologyResearchPage />, '/technology-research');
+    const techImg = tech.getByRole('img', { name: /technology researchers and developers/i });
+    const techSrc = techImg.getAttribute('src');
+    expect(techSrc).toContain('innovation-lab.jpg');
+    expect(techSrc).not.toBe(eduSrc);
   });
 });

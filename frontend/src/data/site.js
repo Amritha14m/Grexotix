@@ -221,15 +221,6 @@ export const NAVIGATION = [
     ],
   },
   {
-    label: 'Education & Training',
-    to: '/education',
-    dropdown: [
-      { label: 'Education Overview', to: '/education' },
-      { label: 'Schools', to: '/schools' },
-      { label: 'Campus To Corporate (C2C)', to: '/campus-to-corporate' },
-    ],
-  },
-  {
     label: 'Innovation Lab',
     to: '/innovation-lab',
     dropdown: [
