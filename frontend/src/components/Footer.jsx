@@ -233,19 +233,8 @@ export default function Footer() {
 
       {/* Bottom Copyright Strip */}
       <div className="border-t border-white/15 bg-black/15">
-        <div className="gx-container flex flex-col items-center justify-between gap-2 py-4 pr-16 text-center text-[13.5px] text-white/85 sm:flex-row sm:pr-20 sm:text-left">
+        <div className="gx-container py-4 text-center text-[13.5px] text-white/85">
           <p>© {new Date().getFullYear()} Grexotix Edutech. All Rights Reserved.</p>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link to="/our-achievement" className="transition-colors hover:text-brand-teal-light">
-              Our Achievement
-            </Link>
-            <Link to="/campus-to-corporate" className="transition-colors hover:text-brand-teal-light">
-              Campus to Corporate
-            </Link>
-            <Link to="/our-products" className="transition-colors hover:text-brand-teal-light">
-              Our Products
-            </Link>
-          </div>
         </div>
       </div>
     </footer>

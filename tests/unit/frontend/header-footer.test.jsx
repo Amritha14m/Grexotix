@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import Header from '../../../frontend/src/components/Header';
 import Footer from '../../../frontend/src/components/Footer';
+import FloatingWhatsApp from '../../../frontend/src/components/FloatingWhatsApp';
 import { api } from '../../../frontend/src/services/api';
 
 function renderWithRouter(ui, initialEntry = '/') {
@@ -123,6 +124,17 @@ describe('Footer component', () => {
       'href',
       'https://www.refrens.com/free-online-invoicing-software',
     );
+    expect(screen.queryByRole('link', { name: /^our achievement$/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /^campus to corporate$/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /^our products$/i })).not.toBeInTheDocument();
+  });
+
+  test('FloatingWhatsApp renders official bottom-left green icon with correct accessible label and href', () => {
+    renderWithRouter(<FloatingWhatsApp />);
+    const waLink = screen.getByRole('link', { name: 'Chat with Grexotix on WhatsApp' });
+    expect(waLink).toHaveAttribute('href', expect.stringContaining('phone=919345389135'));
+    expect(waLink.className).toMatch(/left-4/);
+    expect(waLink.className).toMatch(/bg-\[#25D366\]/);
   });
 
   test('handles newsletter subscription success and error honestly', async () => {

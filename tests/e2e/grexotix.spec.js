@@ -62,8 +62,17 @@ test('Workflow 1: Website visitor explores hero, Services, Campus to Corporate, 
   await expect(hero.getByText('Serving in 10 Countries')).toBeVisible();
   await expect(hero.getByText(/google rating/i)).toHaveCount(0);
 
-  // Floating WhatsApp Business button visible
-  await expect(page.getByRole('link', { name: /whatsapp business/i })).toBeVisible();
+  // Floating official WhatsApp button visible at bottom-left with no duplicates
+  const waBtn = page.getByRole('link', { name: 'Chat with Grexotix on WhatsApp' });
+  await expect(waBtn).toHaveCount(1);
+  await expect(waBtn).toBeVisible();
+  const waBox = await waBtn.boundingBox();
+  expect(waBox?.x).toBeLessThan(80);
+  // Bottom footer bar must not include the 3 removed links
+  const footer = page.locator('footer');
+  await expect(footer.getByRole('link', { name: 'Our Achievement' })).toHaveCount(0);
+  await expect(footer.getByRole('link', { name: 'Campus to Corporate' })).toHaveCount(0);
+  await expect(footer.getByRole('link', { name: 'Our Products' })).toHaveCount(0);
 
   // Header has direct About Us link (no dropdown)
   const primaryNav = page.getByRole('navigation', { name: /primary navigation/i });
