@@ -41,7 +41,7 @@ export default function ServicesPage() {
         description="Technology delivery, structured education & training, and strategic consulting tailored for businesses, institutions, and learners."
         breadcrumbs={[{ label: 'Services' }]}
         actions={
-          <Button to="/contact-us" variant="white" size="lg">
+          <Button to="/contact-us" variant="primary" size="lg">
             Discuss Your Project
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>

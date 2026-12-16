@@ -159,7 +159,7 @@ export default function DigitalStudioHero() {
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
-              <Button to="/services" variant="white" size="md" className="px-6 py-3 text-[15px] sm:text-[16px]">
+              <Button to="/services" variant="primary" size="md" className="px-6 py-3 text-[15px] sm:text-[16px]">
                 Explore Our Services
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
@@ -202,8 +202,8 @@ export default function DigitalStudioHero() {
                     aria-selected={idx === active}
                     className={`cursor-pointer rounded border px-1.5 py-1 font-heading text-[11px] font-semibold whitespace-nowrap transition-colors 2xl:px-2.5 2xl:text-[11.5px] ${
                       idx === active
-                        ? 'border-brand-teal-light bg-brand-teal text-white'
-                        : 'border-white/25 bg-white/8 text-white/90 hover:border-white hover:text-white'
+                        ? 'border-cyan bg-cyan text-navy-deep'
+                        : 'border-white/25 bg-white/8 text-white/90 hover:border-cyan hover:text-white'
                     }`}
                   >
                     {s.shortLabel}

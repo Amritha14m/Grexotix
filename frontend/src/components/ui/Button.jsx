@@ -2,19 +2,19 @@ import { Link } from 'react-router-dom';
 
 const VARIANTS = {
   primary:
-    'bg-brand-primary text-white hover:bg-brand-primary-hover shadow-sm border border-transparent',
+    'bg-orange-cta text-white hover:bg-orange-hover shadow-sm border border-transparent',
   cyan:
-    'bg-brand-teal text-white hover:bg-brand-teal-dark shadow-sm border border-transparent',
+    'bg-cyan text-navy-deep hover:bg-[#19d6f2] shadow-sm border border-transparent',
   navy:
-    'bg-brand-dark text-white hover:bg-brand-charcoal shadow-sm border border-transparent',
+    'bg-navy text-white hover:bg-navy-deep shadow-sm border border-transparent',
   white:
-    'bg-white text-brand-primary hover:bg-brand-lavender shadow-sm border border-transparent',
+    'bg-white text-navy hover:bg-surface-light shadow-sm border border-transparent',
   outline:
-    'bg-transparent text-brand-primary border border-brand-primary/40 hover:border-brand-primary hover:bg-brand-lavender/60',
+    'bg-transparent text-navy border border-navy/30 hover:border-navy hover:bg-surface-light',
   outlineLight:
-    'bg-transparent text-white border border-white/45 hover:bg-white/12 hover:border-white',
+    'bg-transparent text-white border border-white/40 hover:bg-white/12 hover:border-white',
   ghost:
-    'bg-transparent text-brand-dark hover:bg-brand-lavender/70 border border-transparent',
+    'bg-transparent text-navy hover:bg-surface-light border border-transparent',
 };
 
 const SIZES = {
@@ -34,7 +34,7 @@ export default function Button({
   ...props
 }) {
   const classes = [
-    'inline-flex items-center justify-center gap-2 rounded-lg font-heading font-semibold leading-none whitespace-nowrap transition-colors duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal',
+    'inline-flex items-center justify-center gap-2 rounded-lg font-heading font-semibold leading-none whitespace-nowrap transition-colors duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan',
     VARIANTS[variant] || VARIANTS.primary,
     SIZES[size] || SIZES.md,
     className,

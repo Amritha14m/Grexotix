@@ -186,14 +186,7 @@ export const TESTIMONIALS = [
 ];
 
 export const NAVIGATION = [
-  {
-    label: 'About Us',
-    to: '/about-us',
-    dropdown: [
-      { label: 'About Grexotix', to: '/about-us' },
-      { label: 'Our Achievement', to: '/our-achievement' },
-    ],
-  },
+  { label: 'About Us', to: '/about-us' },
   {
     label: 'Services',
     to: '/services',

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import DigitalStudioHero from '../../../frontend/src/components/studio/DigitalStudioHero';
 import HomePage from '../../../frontend/src/pages/HomePage';
+import AboutPage from '../../../frontend/src/pages/AboutPage';
 import ServicesPage from '../../../frontend/src/pages/ServicesPage';
 import InnovationLabPage from '../../../frontend/src/pages/InnovationLabPage';
 import OurProductsPage from '../../../frontend/src/pages/OurProductsPage';
@@ -95,6 +96,21 @@ describe('OurProductsPage', () => {
 });
 
 describe('New pages: Our Achievement, VSR, Client Testimonials, Our Network', () => {
+  test('AboutPage consolidates About Grexotix, Our Achievement, and Media Innovator Awards 2026', () => {
+    renderWithRouter(<AboutPage />, '/about-us');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/empowering growth/i);
+    expect(screen.getByRole('heading', { level: 2, name: /who we are/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /our achievement/i })).toBeInTheDocument();
+    expect(screen.getByText('Serving in 10 Countries')).toBeInTheDocument();
+    const officialLinks = screen.getAllByRole('link', { name: /media innovator awards 2026|view official listing/i });
+    officialLinks.forEach((link) => {
+      expect(link).toHaveAttribute(
+        'href',
+        'https://www.corporatevision-news.com/winners/grexotix-edutech-llp-2/',
+      );
+    });
+  });
+
   test('OurAchievementPage links Media Innovator Awards 2026 to official winners listing without pending warning', () => {
     renderWithRouter(<OurAchievementPage />, '/our-achievement');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/our achievement/i);

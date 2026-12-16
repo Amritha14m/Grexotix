@@ -65,19 +65,25 @@ test('Workflow 1: Website visitor explores hero, Services, Campus to Corporate, 
   // Floating WhatsApp Business button visible
   await expect(page.getByRole('link', { name: /whatsapp business/i })).toBeVisible();
 
-  // Capture desktop launch screenshots
-  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'launch-home-1440.png') });
+  // Header has direct About Us link (no dropdown)
+  const primaryNav = page.getByRole('navigation', { name: /primary navigation/i });
+  await expect(primaryNav.getByRole('link', { name: 'About Us' })).toHaveAttribute('href', '/about-us');
+  await expect(primaryNav.getByRole('button', { name: /about us/i })).toHaveCount(0);
+
+  // Capture restored dark-purple & cyan launch screenshots
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'restored-home-1440.png') });
   await assertNoBrokenImages(page);
-  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'launch-home-full-1440.png'), fullPage: true });
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'restored-home-full-1440.png'), fullPage: true });
   await page.goto('/about-us');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/empowering growth/i);
-  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'launch-about-1440.png'), fullPage: true });
+  await expect(page.getByRole('heading', { level: 2, name: /our achievement/i })).toBeVisible();
+  await expect(page.getByText(/media innovator awards 2026/i).first()).toBeVisible();
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'restored-about-1440.png'), fullPage: true });
   await page.goto('/services');
   await expect(page.getByRole('link', { name: /explore more/i })).toHaveCount(3);
-  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'launch-services-1440.png'), fullPage: true });
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'restored-services-1440.png'), fullPage: true });
   await page.goto('/innovation-lab');
   await expect(page.getByRole('link', { name: /explore more/i })).toHaveCount(2);
-  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'launch-innovation-1440.png'), fullPage: true });
   await page.goto('/');
 
   // Scene tab switching (including new Education slide)
@@ -122,7 +128,7 @@ test('Workflow 1: Website visitor explores hero, Services, Campus to Corporate, 
   await expect(page.getByRole('link', { name: /open in google maps/i })).toBeVisible();
   await expect(page.getByRole('link', { name: /get directions/i })).toHaveCount(0);
   await expect(page.getByRole('link', { name: /chat on whatsapp/i })).toHaveCount(0);
-  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'launch-contact-1440.png'), fullPage: true });
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'restored-contact-1440.png'), fullPage: true });
 
   await page.getByLabel(/full name/i).fill('Arjun Kumar');
   await page.getByLabel(/organisation/i).fill('Nilgiris Tech');
@@ -192,7 +198,7 @@ test('Workflow 3: Mobile visitor navigates drawer and submits contact enquiry wi
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/building digital experiences/i);
   // Mobile header must not have standalone Register button
   await expect(page.locator('header').getByRole('link', { name: /^Register$/ })).toHaveCount(0);
-  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'home-mobile-390.png') });
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'restored-home-mobile-390.png') });
   await page.goto('/about-us');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/empowering growth/i);
   const aboutMobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);

@@ -30,7 +30,7 @@ export default function OurProductsPage() {
               </p>
 
               <div className="gx-purple-card mt-7 rounded-2xl p-6 sm:p-8">
-                <span className="inline-flex items-center rounded-md bg-brand-teal px-3.5 py-1.5 font-heading text-xs font-bold tracking-[0.12em] text-white uppercase sm:text-sm">
+                <span className="inline-flex items-center rounded-md bg-orange-cta px-3.5 py-1.5 font-heading text-xs font-bold tracking-[0.12em] text-white uppercase sm:text-sm">
                   Coming Soon
                 </span>
 
@@ -48,7 +48,7 @@ export default function OurProductsPage() {
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   Back to Home
                 </Button>
-                <Button to="/contact-us?type=General+Enquiry" variant="white" size="lg">
+                <Button to="/contact-us?type=General+Enquiry" variant="primary" size="lg">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   Enquire / Contact Us
                 </Button>

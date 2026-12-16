@@ -145,11 +145,11 @@ export default function CampusToCorporatePage() {
               industry-oriented learning.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
-              <Button href="#programs" variant="white" size="lg">
+              <Button href="#programs" variant="cyan" size="lg">
                 Explore Programs
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
-              <Button href="#proposal-form" variant="outlineLight" size="lg">
+              <Button href="#proposal-form" variant="primary" size="lg">
                 Partner With Us
               </Button>
             </div>
@@ -409,7 +409,7 @@ export default function CampusToCorporatePage() {
                 polished communication.
               </p>
             </div>
-            <Button href="#proposal-form" variant="white" size="md">
+            <Button href="#proposal-form" variant="primary" size="md">
               Request Institutional Training
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>

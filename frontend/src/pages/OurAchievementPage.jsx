@@ -101,7 +101,7 @@ export default function OurAchievementPage() {
                     href={AWARD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 font-heading text-sm font-bold text-brand-primary transition-colors hover:bg-brand-lavender"
+                    className="inline-flex items-center gap-2 rounded-lg bg-cyan px-5 py-3 font-heading text-sm font-bold text-navy-deep transition-colors hover:bg-[#19d6f2]"
                   >
                     View Official Listing
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />

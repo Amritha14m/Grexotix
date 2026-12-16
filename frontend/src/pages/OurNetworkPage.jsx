@@ -23,7 +23,7 @@ export default function OurNetworkPage() {
         description="Serving businesses, institutions, and learners across India and 10 countries alongside approved associates and leading technology platforms."
         breadcrumbs={[{ label: 'Our Network' }]}
         actions={
-          <Button to="/contact-us?type=Partnership" variant="white" size="lg">
+          <Button to="/contact-us?type=Partnership" variant="primary" size="lg">
             Collaborate With Us
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>

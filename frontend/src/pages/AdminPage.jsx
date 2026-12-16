@@ -249,7 +249,7 @@ export default function AdminPage() {
               </Button>
               <a
                 href={api.adminExportUrl({ search: filters.search, type: filters.type, status: filters.status })}
-                className="inline-flex items-center gap-2 rounded-lg bg-brand-teal px-4 py-2 font-heading text-sm font-semibold text-white transition-colors hover:bg-brand-teal-dark"
+                className="inline-flex items-center gap-2 rounded-lg bg-cyan px-4 py-2 font-heading text-sm font-semibold text-navy-deep transition-colors hover:bg-[#19d6f2]"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Export CSV

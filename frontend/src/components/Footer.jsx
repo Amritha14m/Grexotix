@@ -9,8 +9,10 @@ const FOOTER_LINKS = [
   ['Home', '/'],
   ['About Us', '/about-us'],
   ['Services', '/services'],
+  ['Education & Training', '/education'],
   ['Innovation Lab', '/innovation-lab'],
   ['Opportunities', '/opportunities'],
+  ['Our Network', '/our-network'],
 ];
 
 const FOOTER_SUPPORT = [
@@ -52,15 +54,15 @@ export default function Footer() {
         <div className="lg:col-span-4">
           <Link
             to="/"
-            className="inline-flex items-center rounded-md bg-white px-3.5 py-2"
+            className="inline-flex items-center rounded-md bg-white px-3 py-1.5"
             aria-label="Grexotix Home"
           >
             <img
               src={SITE.logo}
               alt="Grexotix — Enhancing Innovation"
-              className="h-10 w-auto object-contain"
-              width="160"
-              height="58"
+              className="h-8 w-auto object-contain"
+              width="128"
+              height="46"
             />
           </Link>
 
@@ -107,7 +109,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-brand-primary transition-colors hover:bg-brand-teal hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-navy transition-colors hover:bg-cyan hover:text-navy-deep"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -116,10 +118,10 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Col 2: LINKS */}
+        {/* Col 2: Quick Links */}
         <div className="lg:col-span-2">
           <h3 className="font-heading text-[16px] font-bold tracking-wider text-white uppercase">
-            Links
+            Quick Links
           </h3>
           <ul className="mt-5 space-y-3 text-[14.5px]">
             {FOOTER_LINKS.map(([label, to]) => (

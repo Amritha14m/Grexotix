@@ -202,7 +202,7 @@ export default function HomePage() {
               ))}
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button to="/services/it-services" variant="white">
+              <Button to="/services/it-services" variant="cyan">
                 Explore IT Services
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
@@ -371,7 +371,7 @@ export default function HomePage() {
               digital experiences.
             </p>
           </div>
-          <Button to="/our-products" variant="white" size="lg">
+          <Button to="/our-products" variant="cyan" size="lg">
             View Our Products
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>

@@ -41,7 +41,7 @@ export default function ServiceDetailPage() {
         }
         actions={
           <>
-            <Button href="#service-enquiry" variant="white" size="lg">
+            <Button href="#service-enquiry" variant="primary" size="lg">
               Enquire Now
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>

@@ -33,7 +33,7 @@ export default function CtaBanner({
           </p>
         )}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
-          <Button to={primaryTo} variant="white" size="lg">
+          <Button to={primaryTo} variant="primary" size="lg">
             {primaryLabel}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>

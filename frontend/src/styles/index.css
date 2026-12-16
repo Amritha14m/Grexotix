@@ -1,54 +1,57 @@
 @import "tailwindcss";
 
 @theme {
-  /* Official Grexotix Brand Colour Palette */
-  --color-brand-primary: #81017E;
-  --color-brand-primary-hover: #640162;
-  --color-brand-dark: #3B123B;
-  --color-brand-lavender: #F2E8F3;
-  --color-brand-background: #FAF8FA;
-  --color-brand-charcoal: #24212A;
-  --color-brand-teal: #168C88;
-  --color-brand-teal-dark: #106A67;
-  --color-brand-teal-light: #7AD7D2;
+  /* Restored Original Grexotix Palette & Dark-Purple Gradient */
+  --color-navy: #101F3D;
+  --color-navy-deep: #08172F;
+  --color-navy-soft: #182C54;
+  --color-cyan: #00C9E8;
+  --color-cyan-dark: #0095AD;
+  --color-brand-blue: #168BC5;
+  --color-orange-cta: #F47721;
+  --color-orange-hover: #DC6210;
+  --color-surface-light: #F5F8FC;
+  --color-surface-muted: #ECF2F9;
+  --color-border-subtle: #DCE5F0;
+  --color-body: #263449;
+  --color-body-muted: #52627A;
+  --color-brand-purple: #140034;
 
-  /* Semantic tokens aligned strictly to the official palette */
-  --color-navy: #3B123B;
-  --color-navy-deep: #24212A;
-  --color-navy-soft: #5A1E59;
-  --color-cyan: #168C88;
-  --color-cyan-dark: #106A67;
-  --color-brand-blue: #81017E;
-  --color-orange-cta: #81017E;
-  --color-orange-hover: #640162;
-  --color-surface-light: #F2E8F3;
-  --color-surface-muted: #FAF8FA;
-  --color-border-subtle: #E2D4E4;
-  --color-body: #24212A;
-  --color-body-muted: #524B5A;
-  --color-brand-purple: #81017E;
+  /* Compatibility mappings — strictly mapped to original palette (no aubergine/lavender) */
+  --color-brand-primary: #101F3D;
+  --color-brand-primary-hover: #08172F;
+  --color-brand-dark: #101F3D;
+  --color-brand-lavender: #F5F8FC;
+  --color-brand-background: #FFFFFF;
+  --color-brand-charcoal: #263449;
+  --color-brand-teal: #00C9E8;
+  --color-brand-teal-dark: #0095AD;
+  --color-brand-teal-light: #00C9E8;
 
-  /* Official Typography: Montserrat headings/nav/buttons + Century Gothic body */
+  /* Typography */
   --font-heading: "Montserrat", system-ui, -apple-system, sans-serif;
   --font-body: "Century Gothic", "Questrial", system-ui, -apple-system, sans-serif;
 
-  /* Clean corporate shadows (restrained, editorial) */
-  --shadow-card: 0 2px 12px -4px rgba(36, 33, 42, 0.08);
-  --shadow-card-hover: 0 8px 24px -8px rgba(59, 18, 59, 0.14);
-  --shadow-header: 0 2px 12px -4px rgba(36, 33, 42, 0.1);
+  /* Clean corporate shadows */
+  --shadow-card: 0 2px 14px -4px rgba(6, 0, 36, 0.08);
+  --shadow-card-hover: 0 10px 28px -10px rgba(6, 0, 36, 0.16);
+  --shadow-header: 0 2px 14px -4px rgba(6, 0, 36, 0.1);
 }
 
 :root {
-  --brand-primary: #81017E;
-  --brand-dark: #3B123B;
-  --brand-lavender: #F2E8F3;
-  --brand-background: #FAF8FA;
-  --brand-charcoal: #24212A;
-  --brand-teal: #168C88;
-  --brand-gradient: linear-gradient(110deg, #3B123B 0%, #81017E 100%);
+  /* Exact original Grexotix dark-purple gradient reference */
+  --grexotix-purple-start: #060024;
+  --grexotix-purple-middle: #140034;
+  --grexotix-purple-end: #200142;
+  --brand-gradient: linear-gradient(
+    110deg,
+    var(--grexotix-purple-start) 0%,
+    var(--grexotix-purple-middle) 48%,
+    var(--grexotix-purple-end) 100%
+  );
 
-  --gx-surface-on-dark: rgba(255, 255, 255, 0.06);
-  --gx-border-on-dark: rgba(255, 255, 255, 0.16);
+  --gx-surface-on-dark: rgba(32, 1, 66, 0.45);
+  --gx-border-on-dark: rgba(255, 255, 255, 0.14);
 }
 
 @layer base {
@@ -56,13 +59,13 @@
     scroll-behavior: smooth;
     font-family: var(--font-body);
     color: var(--color-body);
-    background-color: var(--brand-background);
+    background-color: #FFFFFF;
     overflow-x: clip;
   }
 
   body {
     overflow-x: clip;
-    background-color: var(--brand-background);
+    background-color: #FFFFFF;
   }
 
   h1, h2, h3, h4, h5, h6,
@@ -77,7 +80,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--brand-teal);
+    outline: 2px solid var(--color-cyan);
     outline-offset: 2px;
   }
 }
@@ -90,7 +93,7 @@
   padding-inline: clamp(16px, 3vw, 48px);
 }
 
-/* Unified Official Brand Gradient Surfaces */
+/* Unified Original Dark-Purple Gradient Surfaces */
 .gx-hero-surface,
 .gx-cta-gradient,
 .gx-purple-gradient,
@@ -98,13 +101,13 @@
   background: var(--brand-gradient);
 }
 
-/* Clean corporate panels on dark aubergine/plum gradient */
+/* Subtle card surface over the dark-purple gradient */
 .gx-purple-card {
   background: var(--gx-surface-on-dark);
   border: 1px solid var(--gx-border-on-dark);
 }
 
-/* Clean editorial surfaces (replaced heavy glassmorphism) */
+/* Clean corporate surfaces */
 .gx-glass-light {
   background: #FFFFFF;
   border: 1px solid var(--color-border-subtle);
@@ -119,7 +122,7 @@
 .gx-glass-dropdown {
   background: #FFFFFF;
   border: 1px solid var(--color-border-subtle);
-  box-shadow: 0 12px 32px -10px rgba(36, 33, 42, 0.18);
+  box-shadow: 0 14px 36px -12px rgba(6, 0, 36, 0.22);
 }
 
 /* Content sections stay visible immediately to prevent blank bands on fast scroll */
@@ -136,10 +139,5 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .gx-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }
