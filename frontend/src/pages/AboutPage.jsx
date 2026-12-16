@@ -64,7 +64,7 @@ export default function AboutPage() {
               From humble beginnings to becoming a recognized Edutech LLP, Grexotix serves businesses, colleges,
               schools, and professionals across India and 10 countries worldwide.
             </p>
-            <p className="gx-purple-card mt-5 rounded-lg border-l-4 border-l-white/40 px-4 py-3 text-sm font-semibold text-white">
+            <p className="mt-5 text-sm font-semibold text-white">
               At Grexotix, growth is not an option. It’s a Promise.
             </p>
           </Reveal>
