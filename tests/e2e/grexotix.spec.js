@@ -52,11 +52,12 @@ test('Workflow 1: Website visitor explores hero, Services, Campus to Corporate, 
   expect(logoBox?.height).toBeGreaterThanOrEqual(42);
   await assertNoBrokenImages(page);
 
-  // Hero checks: 8 slides, 10 Countries, no Contact Grexotix / counters / play-pause
+  // Hero checks: 7 slides (no Consulting slide), 10 Countries, no Contact Grexotix / counters / play-pause
   const hero = page.locator('section').first();
   await expect(hero.getByRole('heading', { level: 1 })).toContainText(/building digital experiences/i);
   await expect(hero.getByRole('link', { name: /contact grexotix/i })).toHaveCount(0);
-  await expect(hero.getByRole('tab')).toHaveCount(8);
+  await expect(hero.getByRole('tab')).toHaveCount(7);
+  await expect(hero.getByRole('tab', { name: 'Consulting' })).toHaveCount(0);
   await expect(hero.getByText(/01\s*\/\s*07/)).toHaveCount(0);
   await expect(hero.getByRole('button', { name: /pause|play|resume/i })).toHaveCount(0);
   await expect(hero.getByText('Serving in 10 Countries')).toBeVisible();
@@ -95,11 +96,11 @@ test('Workflow 1: Website visitor explores hero, Services, Campus to Corporate, 
   await expect(page.getByRole('link', { name: /explore more/i })).toHaveCount(2);
   await page.goto('/');
 
-  // Scene tab switching (including new Education slide)
+  // Scene tab switching (including Education slide, wrapping to Web Dev)
   await hero.getByRole('tab', { name: 'Education' }).click();
   await expect(hero.getByText(/structured school skill development/i)).toBeVisible();
   await hero.getByRole('button', { name: /next studio scene/i }).click();
-  await expect(hero.getByText(/business, educational, and technology advisory/i)).toBeVisible();
+  await expect(hero.getByText(/custom websites, react engineering/i)).toBeVisible();
 
   // Services dropdown click stays open and links to IT Services overview
   const servicesBtn = page.getByRole('navigation', { name: /primary navigation/i }).getByRole('button', { name: /services/i });

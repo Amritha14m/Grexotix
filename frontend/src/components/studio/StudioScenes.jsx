@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  Briefcase,
   Database,
   Globe,
   GraduationCap,
@@ -464,53 +463,6 @@ export function EducationTrainingMonitor() {
               <p className="font-heading text-[11px] font-bold">500+ Students Trained</p>
               <p className="text-[10px] text-white/90">Practical, project-driven cohorts</p>
             </div>
-          </div>
-        </div>
-      </div>
-    </WorkstationFrame>
-  );
-}
-
-/* SCENE 8: Consulting & Strategy */
-export function ConsultingMonitor() {
-  return (
-    <WorkstationFrame label="Strategic Consulting" badge="BUSINESS · EDTECH · TECH">
-      <div className="grid h-full grid-cols-1 gap-3 sm:grid-cols-12">
-        <div className="flex flex-col gap-2.5 rounded-lg border border-white/10 bg-[#050318] p-3.5 sm:col-span-7">
-          <div className="flex items-center gap-2.5 border-b border-white/10 pb-2.5">
-            <Briefcase className="h-5 w-5 text-cyan" aria-hidden="true" />
-            <p className="font-heading text-[12px] font-bold text-white">Advisory &amp; Execution Roadmap</p>
-          </div>
-          <div className="grid grid-cols-2 gap-2.5">
-            {[
-              ['01', 'Discovery', 'Goals & institutional audit'],
-              ['02', 'Strategy', 'Digital & training roadmap'],
-              ['03', 'Execution', 'Systems & team rollout'],
-              ['04', 'Review', 'Outcome evaluation & scale'],
-            ].map(([num, label, desc]) => (
-              <div key={label} className="rounded border border-white/12 bg-[#120A38] p-2.5">
-                <span className="font-heading text-[10px] font-bold text-cyan">{num}</span>
-                <p className="mt-0.5 font-heading text-[11px] font-bold text-white">{label}</p>
-                <p className="mt-0.5 text-[10px] text-slate-300">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex flex-col justify-between gap-2.5 sm:col-span-5">
-          <div className="flex-1 rounded-lg border border-cyan/25 bg-[#120A38] p-4">
-            <p className="font-heading text-[10px] font-bold tracking-wider text-cyan uppercase">
-              Who We Advise
-            </p>
-            <ul className="mt-2.5 space-y-2 text-[11px] text-slate-100">
-              <li className="border-b border-white/10 pb-1.5">Startups &amp; SMEs</li>
-              <li className="border-b border-white/10 pb-1.5">Schools &amp; Colleges</li>
-              <li className="border-b border-white/10 pb-1.5">Corporate Teams</li>
-              <li>Entrepreneurs &amp; Founders</li>
-            </ul>
-          </div>
-          <div className="rounded-lg bg-[#168BC5] px-3.5 py-2.5 text-center font-heading text-[11px] font-bold text-white">
-            16+ Years Combined Team Expertise
           </div>
         </div>
       </div>

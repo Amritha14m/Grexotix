@@ -3,7 +3,6 @@ import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import Button from '../ui/Button';
 import {
   AiAgentsMonitor,
-  ConsultingMonitor,
   EducationTrainingMonitor,
   GraphicDesignMonitor,
   MetaAdsMonitor,
@@ -54,12 +53,6 @@ const SCENES = [
     shortLabel: 'Education',
     caption: 'Structured school skill development, Campus to Corporate programs, and faculty empowerment.',
     Component: EducationTrainingMonitor,
-  },
-  {
-    id: 'consulting',
-    shortLabel: 'Consulting',
-    caption: 'Business, educational, and technology advisory from strategy through execution.',
-    Component: ConsultingMonitor,
   },
 ];
 
@@ -170,7 +163,7 @@ export default function DigitalStudioHero() {
             </p>
           </div>
 
-          {/* RIGHT: 8-Slide Service Showcase */}
+          {/* RIGHT: 7-Slide Service Showcase */}
           <div className="relative z-10 lg:col-span-6">
             <div className="relative mx-auto h-[300px] w-full sm:h-[345px] lg:h-[385px]">
               {SCENES.map((scene, idx) => {

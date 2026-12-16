@@ -22,11 +22,12 @@ function renderWithRouter(ui, initialEntry = '/') {
 }
 
 describe('DigitalStudioHero', () => {
-  test('renders 8 service slides including Education, 10 Countries stat, and omits boxed eyebrow/Contact/controls', () => {
+  test('renders 7 service slides including Education, omits Consulting slide, and shows 10 Countries stat', () => {
     renderWithRouter(<DigitalStudioHero />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/building digital experiences/i);
     expect(screen.getByRole('link', { name: /explore our services/i })).toHaveAttribute('href', '/services');
     expect(screen.queryByRole('link', { name: /contact grexotix/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: 'Consulting' })).not.toBeInTheDocument();
 
     // No 01/07 counter, no play/pause, no Google Rating
     expect(screen.queryByText(/01\s*\/\s*07/)).not.toBeInTheDocument();
@@ -40,14 +41,14 @@ describe('DigitalStudioHero', () => {
     expect(screen.getByText('Team Expertise')).toBeInTheDocument();
   });
 
-  test('switches between all 8 slides via tabs including Education and Consulting', async () => {
+  test('switches between all 7 slides via tabs including Education and wraps cleanly to Web Dev', async () => {
     const user = userEvent.setup();
     renderWithRouter(<DigitalStudioHero />);
-    expect(screen.getAllByRole('tab')).toHaveLength(8);
+    expect(screen.getAllByRole('tab')).toHaveLength(7);
     await user.click(screen.getByRole('tab', { name: 'Education' }));
     expect(screen.getByText(/structured school skill development/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /next studio scene/i }));
-    expect(screen.getByText(/business, educational, and technology advisory/i)).toBeInTheDocument();
+    expect(screen.getByText(/custom websites, react engineering/i)).toBeInTheDocument();
   });
 });
 
