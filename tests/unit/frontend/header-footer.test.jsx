@@ -115,8 +115,10 @@ describe('Footer component', () => {
       ['Our Network', '/our-network'],
     ]);
 
-    expect(screen.getByRole('heading', { name: /^support$/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /subscribe to our newsletter/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^our core services$/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^education & contact$/i })).toBeInTheDocument();
+    expect(screen.getByLabelText(/subscribe for updates/i)).toBeInTheDocument();
+    expect(screen.getByText(/across india and 10 countries/i)).toBeInTheDocument();
 
     const socialGroup = screen.getByLabelText(/social media links/i);
     expect(within(socialGroup).getByRole('link', { name: 'Facebook' })).toBeInTheDocument();
@@ -150,7 +152,7 @@ describe('Footer component', () => {
     renderWithRouter(<Footer />);
     const input = screen.getByPlaceholderText(/enter your email address/i);
     await user.type(input, 'visitor@example.com');
-    await user.click(screen.getByRole('button', { name: /submit/i }));
+    await user.click(screen.getByRole('button', { name: /subscribe/i }));
     expect(await screen.findByText(/you are subscribed/i)).toBeInTheDocument();
     expect(spy).toHaveBeenCalledWith(
       expect.objectContaining({ email: 'visitor@example.com', source: 'footer' }),
@@ -158,7 +160,7 @@ describe('Footer component', () => {
 
     spy.mockRejectedValueOnce(new Error('Service temporarily unavailable.'));
     await user.type(input, 'fail@example.com');
-    await user.click(screen.getByRole('button', { name: /submit/i }));
+    await user.click(screen.getByRole('button', { name: /subscribe/i }));
     expect(await screen.findByRole('alert')).toHaveTextContent(/temporarily unavailable/i);
   });
 });
