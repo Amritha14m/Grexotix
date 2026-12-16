@@ -9,9 +9,17 @@ export default function CtaBanner({
   primaryTo = '/contact-us',
   secondaryLabel = 'Explore Our Services',
   secondaryTo = '/services',
+  surface = 'default',
 }) {
+  const surfaceClass =
+    surface === 'transparent'
+      ? 'bg-transparent border-t border-white/12'
+      : surface === 'purple'
+        ? 'gx-purple-gradient'
+        : 'gx-cta-gradient';
+
   return (
-    <section className="gx-cta-gradient relative overflow-hidden py-12 text-white sm:py-14 lg:py-16">
+    <section className={`${surfaceClass} relative overflow-hidden py-12 text-white sm:py-14 lg:py-16`}>
       <div className="gx-container relative text-center">
         {eyebrow && (
           <p className="mb-2.5 text-sm font-bold tracking-[0.14em] text-cyan uppercase">{eyebrow}</p>

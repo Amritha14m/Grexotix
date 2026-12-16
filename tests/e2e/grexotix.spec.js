@@ -65,8 +65,14 @@ test('Workflow 1: Website visitor explores hero, Services, Campus to Corporate, 
   // Floating WhatsApp Business button visible
   await expect(page.getByRole('link', { name: /whatsapp business/i })).toBeVisible();
 
-  // Capture desktop hero + header screenshot for visual verification
+  // Capture desktop hero + full homepage + About Us dark-purple screenshots
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'home-desktop-1440.png') });
+  await assertNoBrokenImages(page);
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'home-full-purple-1440.png'), fullPage: true });
+  await page.goto('/about-us');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/empowering growth/i);
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'about-purple-1440.png'), fullPage: true });
+  await page.goto('/');
 
   // Scene tab switching
   await hero.getByRole('tab', { name: 'SEO' }).click();
@@ -173,6 +179,12 @@ test('Workflow 3: Mobile visitor navigates drawer and submits contact enquiry wi
   // Mobile header must not have standalone Register button
   await expect(page.locator('header').getByRole('link', { name: /^Register$/ })).toHaveCount(0);
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'home-mobile-390.png') });
+  await page.goto('/about-us');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/empowering growth/i);
+  const aboutMobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+  expect(aboutMobileOverflow).toBe(false);
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'about-mobile-390.png'), fullPage: true });
+  await page.goto('/');
 
   const homeOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   expect(homeOverflow).toBe(false);

@@ -8,9 +8,17 @@ export default function PageHero({
   description,
   breadcrumbs = [],
   actions = null,
+  surface = 'default',
 }) {
+  const surfaceClass =
+    surface === 'transparent'
+      ? 'bg-transparent'
+      : surface === 'purple'
+        ? 'gx-purple-gradient'
+        : 'gx-hero-surface';
+
   return (
-    <section className="gx-hero-surface relative overflow-hidden text-white">
+    <section className={`${surfaceClass} relative overflow-hidden text-white`}>
       <div className="gx-container relative py-10 sm:py-12 lg:py-14">
         {breadcrumbs.length > 0 && (
           <nav

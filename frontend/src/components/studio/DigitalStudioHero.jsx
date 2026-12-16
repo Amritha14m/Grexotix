@@ -139,20 +139,16 @@ export default function DigitalStudioHero() {
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      className="relative overflow-hidden bg-[#061124] text-white select-none focus:outline-none"
+      className="gx-purple-gradient relative overflow-hidden text-white select-none focus:outline-none"
     >
       {/* Architectural 3D Perspective Studio Floor */}
-      <div className="gx-studio-floor pointer-events-none absolute inset-x-0 bottom-0 h-[55%]" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_68%_32%,rgba(0,201,232,0.16),transparent_52%),radial-gradient(ellipse_at_15%_20%,rgba(22,139,197,0.18),transparent_48%)]"
-        aria-hidden="true"
-      />
+      <div className="gx-studio-floor pointer-events-none absolute inset-x-0 bottom-0 h-[55%] opacity-70" aria-hidden="true" />
 
       <div className="gx-container relative py-10 sm:py-12 lg:py-14">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* LEFT: Clean Brand Headline + Primary CTA */}
           <div className="relative z-20 lg:col-span-6">
-            <p className="inline-flex rounded-md border border-cyan/30 bg-navy-deep/75 px-3 py-1.5 text-xs font-bold tracking-[0.14em] text-cyan uppercase backdrop-blur-sm">
+            <p className="inline-flex rounded-md border border-cyan/30 bg-white/8 px-3 py-1.5 text-xs font-bold tracking-[0.14em] text-cyan uppercase backdrop-blur-sm">
               {current.title}
             </p>
 
@@ -259,7 +255,7 @@ export default function DigitalStudioHero() {
       </div>
 
       {/* Company Statistics Strip — Refined Glassmorphism */}
-      <div className="relative border-t border-white/15 bg-navy/75 backdrop-blur-md">
+      <div className="relative border-t border-white/15 bg-black/20 backdrop-blur-md">
         <div className="gx-container grid grid-cols-2 divide-x divide-y divide-white/10 py-3.5 text-center sm:grid-cols-4 sm:divide-y-0">
           {HERO_STATS.map((stat) => (
             <div key={stat.label} className="px-3 py-2">

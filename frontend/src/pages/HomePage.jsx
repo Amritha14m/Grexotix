@@ -180,7 +180,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. TECHNOLOGY & DEVELOPMENT SOLUTIONS */}
-      <section className="bg-navy py-12 text-white sm:py-14 lg:py-16">
+      <section className="gx-purple-gradient py-12 text-white sm:py-14 lg:py-16">
         <div className="gx-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-6">
             <p className="text-sm font-bold tracking-[0.14em] text-cyan uppercase">Technology &amp; Development</p>
@@ -345,7 +345,7 @@ export default function HomePage() {
       </section>
 
       {/* 8. OUR PRODUCTS (Coming Soon Banner — NO invented products) */}
-      <section className="gx-cta-gradient py-10 text-white sm:py-12">
+      <section className="gx-purple-gradient py-10 text-white sm:py-12">
         <div className="gx-container flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
           <div className="max-w-3xl">
             <p className="text-xs font-bold tracking-[0.16em] text-cyan uppercase">Our Products · Coming Soon</p>
@@ -398,7 +398,7 @@ export default function HomePage() {
             to="/our-achievement"
             className="gx-glass-light group flex items-start gap-4 rounded-2xl p-5 transition-all hover:-translate-y-0.5 hover:border-cyan/60 hover:shadow-[var(--shadow-card-hover)]"
           >
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy text-cyan">
+            <span className="gx-purple-gradient inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-cyan">
               <Award className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
@@ -579,6 +579,7 @@ export default function HomePage() {
 
       {/* 13. FINAL ENQUIRY CTA */}
       <CtaBanner
+        surface="purple"
         eyebrow="Start a Conversation"
         title="Ready to Build, Market, or Upskill With Grexotix?"
         description="Connect with our team for Web & App Development, Digital Marketing, AI Automation, Consulting, or Campus to Corporate training."
