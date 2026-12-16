@@ -105,7 +105,7 @@ export default function EnquiryForm({
     <div className="gx-purple-card rounded-2xl p-6 sm:p-8">
       <div className="mb-6">
         <h2 className="text-[24px] font-extrabold text-white sm:text-[28px]">{title}</h2>
-        <p className="mt-1.5 text-[16px] text-slate-300 sm:text-[17px]">{subtitle}</p>
+        <p className="mt-1.5 text-[16px] text-[#D0CCD8] sm:text-[17px]">{subtitle}</p>
       </div>
 
       {state.status === 'success' && (

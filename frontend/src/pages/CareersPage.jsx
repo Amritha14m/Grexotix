@@ -161,7 +161,7 @@ export default function CareersPage() {
         <div className="gx-container">
           <div className="flex flex-wrap gap-2">
             {VALUES.map((v) => (
-              <span key={v} className="rounded-full border border-cyan/30 bg-cyan/10 px-4 py-1.5 text-xs font-bold text-navy-deep">
+              <span key={v} className="rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold text-white">
                 {v}
               </span>
             ))}
@@ -170,7 +170,7 @@ export default function CareersPage() {
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_WORK.map((w) => (
               <div key={w.num} className="gx-glass-light rounded-xl p-5">
-                <span className="font-heading text-xl font-extrabold text-cyan-dark">{w.num}</span>
+                <span className="font-heading text-xl font-extrabold text-[#D0CCD8]">{w.num}</span>
                 <h2 className="mt-2 text-base font-bold text-white">{w.title}</h2>
                 <p className="mt-1.5 text-sm text-body-muted">{w.desc}</p>
               </div>
@@ -189,11 +189,11 @@ export default function CareersPage() {
                   </span>
                 </div>
                 <h3 className="mt-4 text-xl font-extrabold text-white">{job.title}</h3>
-                <p className="mt-1 text-xs font-semibold text-brand-blue">Experience Needed: {job.experience}</p>
+                <p className="mt-1 text-xs font-semibold text-[#D0CCD8]">Experience Needed: {job.experience}</p>
                 <ul className="mt-4 space-y-1.5 text-sm text-body">
                   {job.skills.map((sk) => (
                     <li key={sk} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-dark" aria-hidden="true" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
                       <span>{sk}</span>
                     </li>
                   ))}
@@ -214,9 +214,9 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section id="apply-form" className="scroll-mt-20 border-t border-border-subtle bg-white/[0.045] py-14 sm:py-16">
+      <section id="apply-form" className="scroll-mt-20 border-t border-white/15 bg-white/[0.045] py-14 sm:py-16">
         <div className="gx-container max-w-3xl">
-          <div className="gx-glass-light rounded-2xl bg-[#120636] p-6 sm:p-8">
+          <div className="gx-glass-light rounded-2xl bg-[#200142] p-6 sm:p-8">
             <h2 className="text-2xl font-extrabold text-white">Submit Your Application</h2>
             <p className="mt-1 text-sm text-body-muted">
               Upload your resume or portfolio in PDF, DOC, or DOCX format (maximum 5 MB). Files are stored privately
@@ -287,7 +287,7 @@ export default function CareersPage() {
                   <button
                     type="button"
                     onClick={triggerReplace}
-                    className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border-subtle bg-white/[0.045] px-4 py-6 text-center transition-colors hover:border-cyan-dark hover:bg-cyan/10"
+                    className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-white/15 bg-white/[0.045] px-4 py-6 text-center transition-colors hover:border-white/40-dark hover:bg-[#2C0657]"
                   >
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-primary text-white">
                       <Upload className="h-5 w-5" aria-hidden="true" />
@@ -312,7 +312,7 @@ export default function CareersPage() {
                       <button
                         type="button"
                         onClick={triggerReplace}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border-subtle bg-[#120636] px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/[0.1]"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-[#200142] px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/[0.1]"
                       >
                         <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                         Replace
@@ -321,7 +321,7 @@ export default function CareersPage() {
                         type="button"
                         onClick={removeFile}
                         aria-label="Remove selected resume"
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-400/35 bg-[#120636] px-3 py-1.5 text-xs font-semibold text-red-300 hover:bg-red-500/15"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-400/35 bg-[#200142] px-3 py-1.5 text-xs font-semibold text-red-300 hover:bg-red-500/15"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         Remove

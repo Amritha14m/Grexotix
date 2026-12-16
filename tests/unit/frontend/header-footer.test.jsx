@@ -115,7 +115,17 @@ describe('Footer component', () => {
       ['Our Network', '/our-network'],
     ]);
 
-    expect(screen.getByRole('heading', { name: /^our core services$/i })).toBeInTheDocument();
+    const supportHeading = screen.getByRole('heading', { name: /^support$/i });
+    expect(supportHeading).toBeInTheDocument();
+    const supportLinks = within(supportHeading.nextElementSibling).getAllByRole('link');
+    expect(supportLinks.map((l) => [l.textContent.trim(), l.getAttribute('href')])).toEqual([
+      ['Terms & Conditions', '/terms-conditions'],
+      ['Privacy Policy', '/privacy-policy'],
+      ['FAQ', '/faqs'],
+      ['Blog', '/blog'],
+      ['Contact Us', '/contact-us'],
+    ]);
+    expect(screen.queryByRole('heading', { name: /^our core services$/i })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /^education & contact$/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/subscribe for updates/i)).toBeInTheDocument();
     expect(screen.getByText(/across india and 10 countries/i)).toBeInTheDocument();

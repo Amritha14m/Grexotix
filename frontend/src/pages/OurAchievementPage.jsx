@@ -28,7 +28,7 @@ export default function OurAchievementPage() {
             <h2 className="text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">
               Verified Milestones
             </h2>
-            <p className="mt-2.5 text-[16px] text-slate-300 sm:text-[18px]">
+            <p className="mt-2.5 text-[16px] text-[#D0CCD8] sm:text-[18px]">
               Built steadily since 2024 on combined team expertise in software, marketing, and education.
             </p>
           </div>
@@ -36,9 +36,9 @@ export default function OurAchievementPage() {
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {SITE.stats.map((stat) => (
               <div key={stat.label} className="gx-purple-card gx-card-hover rounded-2xl p-6">
-                <p className="font-heading text-3xl font-extrabold text-cyan sm:text-4xl">{stat.value}</p>
+                <p className="font-heading text-3xl font-extrabold text-[#D0CCD8] sm:text-4xl">{stat.value}</p>
                 <p className="mt-2 font-heading text-[17px] font-bold text-white">{stat.label}</p>
-                <p className="mt-1.5 text-[15px] text-slate-300">{stat.detail}</p>
+                <p className="mt-1.5 text-[15px] text-[#D0CCD8]">{stat.detail}</p>
               </div>
             ))}
           </div>
@@ -52,21 +52,21 @@ export default function OurAchievementPage() {
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <div className="flex flex-col items-center justify-center rounded-xl border border-white/15 bg-black/30 p-8 text-center">
-                  <span className="inline-flex h-16 w-16 items-center justify-center rounded-xl bg-cyan/15 text-cyan">
+                  <span className="inline-flex h-16 w-16 items-center justify-center rounded-xl bg-white/10 text-[#D0CCD8]">
                     <Award className="h-9 w-9" aria-hidden="true" />
                   </span>
-                  <p className="mt-4 font-heading text-xs font-bold tracking-[0.14em] text-cyan uppercase">
+                  <p className="mt-4 font-heading text-xs font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
                     Corporate Vision News
                   </p>
                   <p className="mt-1.5 font-heading text-xl font-extrabold text-white">
                     Media Innovator Awards 2026
                   </p>
-                  <p className="mt-1 text-xs text-slate-300">Grexotix Edutech LLP</p>
+                  <p className="mt-1 text-xs text-[#D0CCD8]">Grexotix Edutech LLP</p>
                 </div>
               </div>
 
               <div className="lg:col-span-8">
-                <p className="font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
+                <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
                   Award Recognition
                 </p>
                 <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">
@@ -74,13 +74,13 @@ export default function OurAchievementPage() {
                     href={AWARD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-wrap items-center gap-2.5 underline-offset-4 transition-colors hover:text-cyan hover:underline"
+                    className="inline-flex flex-wrap items-center gap-2.5 underline-offset-4 transition-colors hover:text-white hover:underline"
                   >
                     <span>Media Innovator Awards 2026</span>
-                    <ExternalLink className="h-6 w-6 shrink-0 text-cyan" aria-hidden="true" />
+                    <ExternalLink className="h-6 w-6 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
                   </a>
                 </h2>
-                <p className="mt-4 text-[16.5px] leading-relaxed text-slate-200 sm:text-[18px]">
+                <p className="mt-4 text-[16.5px] leading-relaxed text-white/90 sm:text-[18px]">
                   <strong className="text-white">Grexotix Edutech LLP</strong> is listed under the{' '}
                   <strong className="text-white">Media Innovator Awards 2026</strong> winners directory published by{' '}
                   <strong className="text-white">Corporate Vision News</strong>. View the official winner listing for
@@ -92,7 +92,7 @@ export default function OurAchievementPage() {
                     href={AWARD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="gx-btn-hover inline-flex items-center gap-2 rounded-lg bg-cyan px-5 py-3 font-heading text-[15px] font-bold text-navy-deep hover:bg-[#19d6f2]"
+                    className="gx-btn-hover inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#200142] px-5 py-3 font-heading text-[15px] font-bold text-white hover:border-white/45 hover:bg-[#2C0657]"
                   >
                     View Official Listing
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />

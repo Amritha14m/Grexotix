@@ -112,7 +112,7 @@ export default function RegisterEventsPage() {
 
       <section className="gx-section-alt py-12 sm:py-14">
         <div className="gx-container max-w-4xl">
-          <div className="rounded-2xl border border-border-subtle bg-[#120636] p-6 shadow-[var(--shadow-card)] gx-card-hover sm:p-9">
+          <div className="rounded-2xl border border-white/15 bg-[#200142] p-6 shadow-[var(--shadow-card)] gx-card-hover sm:p-9">
             <h2 className="text-2xl font-extrabold text-white">Event / Training / Workshop Registration Form</h2>
             <p className="mt-1.5 text-sm text-body-muted">Fields marked with * are required.</p>
 
@@ -218,7 +218,7 @@ export default function RegisterEventsPage() {
                         type="button"
                         onClick={() => toggleCategory(cat)}
                         className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                          active ? 'border-brand-primary bg-brand-primary text-white' : 'border-border-subtle bg-brand-lavender text-white hover:border-brand-primary'
+                          active ? 'border-white/60 bg-[#2C0657] text-white' : 'border-white/15 bg-[#200142] text-white hover:border-white/40'
                         }`}
                       >
                         {cat}
@@ -249,11 +249,11 @@ export default function RegisterEventsPage() {
                     type="checkbox"
                     checked={form.agreeTerms}
                     onChange={(e) => setForm((p) => ({ ...p, agreeTerms: e.target.checked }))}
-                    className="mt-1 h-4 w-4 rounded border-border-subtle accent-navy"
+                    className="mt-1 h-4 w-4 rounded border-white/15 accent-navy"
                   />
                   <span>
                     I agree to the{' '}
-                    <Link to="/terms-conditions" className="font-semibold text-brand-blue underline">
+                    <Link to="/terms-conditions" className="font-semibold text-[#D0CCD8] underline">
                       Terms &amp; Conditions
                     </Link>
                     . *
@@ -264,7 +264,7 @@ export default function RegisterEventsPage() {
                     type="checkbox"
                     checked={form.agreeUpdates}
                     onChange={(e) => setForm((p) => ({ ...p, agreeUpdates: e.target.checked }))}
-                    className="mt-1 h-4 w-4 rounded border-border-subtle accent-navy"
+                    className="mt-1 h-4 w-4 rounded border-white/15 accent-navy"
                   />
                   <span>I agree to receive event updates and training materials.</span>
                 </label>

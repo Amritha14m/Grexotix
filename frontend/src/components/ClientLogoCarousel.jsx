@@ -63,7 +63,7 @@ export default function ClientLogoCarousel({ clients = [], label = 'Prestigious 
                       loading="eager"
                     />
                   </div>
-                  <p className="mt-2.5 text-center font-heading text-[13.5px] font-semibold text-[#263449]">
+                  <p className="mt-2.5 text-center font-heading text-[13.5px] font-semibold text-[#200142]">
                     {client.name}
                   </p>
                 </div>
@@ -75,7 +75,7 @@ export default function ClientLogoCarousel({ clients = [], label = 'Prestigious 
 
       {totalPages > 1 && (
         <div className="mt-6 flex items-center justify-between gap-4">
-          <p className="font-heading text-[14px] font-semibold text-slate-300">
+          <p className="font-heading text-[14px] font-semibold text-[#D0CCD8]">
             Showing {index * perView + 1}–{Math.min((index + 1) * perView, clients.length)} of {clients.length}
           </p>
 
@@ -84,7 +84,7 @@ export default function ClientLogoCarousel({ clients = [], label = 'Prestigious 
               type="button"
               onClick={goPrev}
               aria-label="Previous client logos"
-              className="gx-btn-hover inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-white/8 text-white hover:border-cyan hover:bg-cyan hover:text-navy-deep"
+              className="gx-btn-hover inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-[#200142] text-white hover:border-white/45 hover:bg-[#2C0657]"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -92,7 +92,7 @@ export default function ClientLogoCarousel({ clients = [], label = 'Prestigious 
               type="button"
               onClick={goNext}
               aria-label="Next client logos"
-              className="gx-btn-hover inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-white/8 text-white hover:border-cyan hover:bg-cyan hover:text-navy-deep"
+              className="gx-btn-hover inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-[#200142] text-white hover:border-white/45 hover:bg-[#2C0657]"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>

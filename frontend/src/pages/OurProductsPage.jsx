@@ -17,15 +17,15 @@ export default function OurProductsPage() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Copy */}
             <div className="lg:col-span-7">
-              <p className="font-heading text-xs font-bold tracking-[0.14em] text-brand-teal-light uppercase sm:text-sm">
+              <p className="font-heading text-xs font-bold tracking-[0.14em] text-[#D0CCD8] uppercase sm:text-sm">
                 Grexotix Edutech LLP
               </p>
 
               <h1 className="mt-3 text-[36px] leading-[1.08] font-extrabold tracking-tight text-white sm:text-[46px] lg:text-[56px]">
-                OUR <span className="text-brand-teal-light">PRODUCTS</span>
+                OUR <span className="text-[#D0CCD8]">PRODUCTS</span>
               </h1>
 
-              <p className="mt-3.5 font-heading text-lg font-semibold text-brand-lavender sm:text-2xl">
+              <p className="mt-3.5 font-heading text-lg font-semibold text-[#D0CCD8] sm:text-2xl">
                 Innovative Digital Products &amp; Solutions by Grexotix.
               </p>
 
@@ -38,7 +38,7 @@ export default function OurProductsPage() {
                   We are working on innovative digital products designed to simplify business operations, improve
                   productivity and create better digital experiences.
                 </p>
-                <p className="mt-4 text-[16px] font-medium leading-relaxed text-brand-teal-light sm:text-[18px]">
+                <p className="mt-4 text-[16px] font-medium leading-relaxed text-[#D0CCD8] sm:text-[18px]">
                   Stay connected with Grexotix. Exciting solutions are coming soon!
                 </p>
               </div>
@@ -54,11 +54,11 @@ export default function OurProductsPage() {
                 </Button>
               </div>
 
-              <p className="mt-6 text-sm text-brand-lavender/90">
+              <p className="mt-6 text-sm text-[#D0CCD8]">
                 Interested in early updates or custom product partnerships? Email{' '}
                 <a
                   href={`mailto:${SITE.emailPrimary}`}
-                  className="font-semibold text-brand-teal-light hover:underline"
+                  className="font-semibold text-white hover:underline"
                 >
                   {SITE.emailPrimary}
                 </a>
@@ -66,55 +66,55 @@ export default function OurProductsPage() {
               </p>
             </div>
 
-            {/* Right Clean Editorial Product Development Card (no floating AI dots) */}
+            {/* Right Clean Editorial Product Development Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-white/20 bg-white p-7 text-brand-dark shadow-lg sm:p-9">
-                <div className="flex items-center gap-4 border-b border-border-subtle pb-5">
+              <div className="gx-purple-card rounded-2xl p-7 text-white sm:p-9">
+                <div className="flex items-center gap-4 border-b border-white/15 pb-5">
                   <img
                     src={SITE.logoMark}
                     alt="Grexotix mark"
-                    className="h-14 w-14 rounded-lg border border-border-subtle object-contain p-1"
+                    className="h-14 w-14 rounded-lg border border-white/15 bg-white object-contain p-1"
                     width="56"
                     height="56"
                   />
                   <div>
-                    <p className="font-heading text-xs font-bold tracking-[0.12em] text-brand-teal-dark uppercase">
+                    <p className="font-heading text-xs font-bold tracking-[0.12em] text-[#D0CCD8] uppercase">
                       Status
                     </p>
-                    <h2 className="text-xl font-extrabold text-brand-dark">In Development</h2>
+                    <h2 className="text-xl font-extrabold text-white">In Development</h2>
                   </div>
                 </div>
 
                 <div className="mt-6 space-y-4">
                   <div className="flex items-start gap-3.5">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-lavender text-brand-primary">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white">
                       <Layers className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <h3 className="font-heading text-[15px] font-bold text-brand-dark">Business Operations</h3>
-                      <p className="mt-0.5 text-sm text-body-muted">
+                      <h3 className="font-heading text-[15px] font-bold text-white">Business Operations</h3>
+                      <p className="mt-0.5 text-sm text-[#D0CCD8]">
                         Tools engineered to streamline workflows and daily coordination.
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3.5">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-lavender text-brand-primary">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white">
                       <Cpu className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <h3 className="font-heading text-[15px] font-bold text-brand-dark">Productivity &amp; Automation</h3>
-                      <p className="mt-0.5 text-sm text-body-muted">
+                      <h3 className="font-heading text-[15px] font-bold text-white">Productivity &amp; Automation</h3>
+                      <p className="mt-0.5 text-sm text-[#D0CCD8]">
                         Practical software built to reduce repetitive manual effort.
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3.5">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-lavender text-brand-primary">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white">
                       <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <h3 className="font-heading text-[15px] font-bold text-brand-dark">Reliable Digital Experiences</h3>
-                      <p className="mt-0.5 text-sm text-body-muted">
+                      <h3 className="font-heading text-[15px] font-bold text-white">Reliable Digital Experiences</h3>
+                      <p className="mt-0.5 text-sm text-[#D0CCD8]">
                         Clean, responsive, security-focused architecture from day one.
                       </p>
                     </div>

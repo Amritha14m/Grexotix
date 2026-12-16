@@ -100,6 +100,9 @@ describe('New pages: Our Achievement, VSR, Client Testimonials, Our Network', ()
   test('AboutPage consolidates About Grexotix, Our Achievement, and Media Innovator Awards 2026', () => {
     renderWithRouter(<AboutPage />, '/about-us');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/empowering growth/i);
+    const heroSection = screen.getByRole('navigation', { name: /breadcrumb/i }).closest('section');
+    expect(within(heroSection).queryByRole('link', { name: /^contact us$/i })).not.toBeInTheDocument();
+    expect(within(heroSection).queryByRole('link', { name: /^explore services$/i })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /who we are/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /our achievement/i })).toBeInTheDocument();
     expect(screen.getByText('Serving in 10 Countries')).toBeInTheDocument();

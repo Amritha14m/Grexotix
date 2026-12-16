@@ -27,18 +27,18 @@ export default function EducationResearchPage() {
         <div className="gx-container grid grid-cols-1 gap-6 lg:grid-cols-2">
           {EDUCATION_RESEARCH_TRACKS.map((track, idx) => (
             <article key={track.title} className="gx-glass-light flex flex-col rounded-2xl p-6 sm:p-7">
-              <span className="font-heading text-xs font-extrabold tracking-widest text-brand-blue uppercase">
+              <span className="font-heading text-xs font-extrabold tracking-widest text-[#D0CCD8] uppercase">
                 Track {String(idx + 1).padStart(2, '0')}
               </span>
               <h2 className="mt-1.5 text-xl font-extrabold text-white">{track.title}</h2>
               <p className="mt-2.5 text-sm leading-relaxed text-body">{track.objective}</p>
 
-              <div className="mt-5 rounded-xl border border-cyan/25 bg-cyan/[0.05] p-4">
-                <h3 className="text-xs font-bold tracking-wider text-brand-blue uppercase">Research Focus</h3>
+              <div className="mt-5 rounded-xl border border-white/20 bg-white/10 p-4">
+                <h3 className="text-xs font-bold tracking-wider text-[#D0CCD8] uppercase">Research Focus</h3>
                 <ul className="mt-2.5 space-y-2 text-sm text-body">
                   {track.focus.map((f) => (
                     <li key={f} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-dark" aria-hidden="true" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
                       <span>{f}</span>
                     </li>
                   ))}

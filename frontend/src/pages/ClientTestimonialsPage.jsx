@@ -26,7 +26,7 @@ export default function ClientTestimonialsPage() {
               <h2 className="text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">
                 Verified Reviews &amp; Feedback
               </h2>
-              <p className="mt-2 text-[16px] text-slate-300 sm:text-[17.5px]">
+              <p className="mt-2 text-[16px] text-[#D0CCD8] sm:text-[17.5px]">
                 Genuine feedback published on the official Grexotix Google Business Profile.
               </p>
             </div>
@@ -40,7 +40,7 @@ export default function ClientTestimonialsPage() {
                 <p className="font-heading font-bold text-white">
                   {GOOGLE_REVIEWS_SUMMARY.score} / {GOOGLE_REVIEWS_SUMMARY.outOf} on Google
                 </p>
-                <p className="text-xs text-slate-300">{GOOGLE_REVIEWS_SUMMARY.totalReviews} verified reviews</p>
+                <p className="text-xs text-[#D0CCD8]">{GOOGLE_REVIEWS_SUMMARY.totalReviews} verified reviews</p>
               </div>
             </div>
           </div>
@@ -57,14 +57,14 @@ export default function ClientTestimonialsPage() {
                       <Star key={i} className="h-4 w-4 fill-amber-400" aria-hidden="true" />
                     ))}
                   </div>
-                  <span className="text-[13px] font-medium text-slate-300">{item.source}</span>
+                  <span className="text-[13px] font-medium text-[#D0CCD8]">{item.source}</span>
                 </div>
-                <blockquote className="mt-4 flex-1 text-[16px] leading-relaxed text-slate-200 sm:text-[17px]">
+                <blockquote className="mt-4 flex-1 text-[16px] leading-relaxed text-white/90 sm:text-[17px]">
                   “{item.quote}”
                 </blockquote>
                 <figcaption className="mt-5 border-t border-white/12 pt-4">
                   <p className="font-heading text-[17px] font-bold text-white">{item.name}</p>
-                  <p className="text-[13.5px] text-slate-300">{item.role}</p>
+                  <p className="text-[13.5px] text-[#D0CCD8]">{item.role}</p>
                 </figcaption>
               </figure>
             ))}
@@ -73,12 +73,12 @@ export default function ClientTestimonialsPage() {
           {/* Pending Corporate Client Quotes Note */}
           <div className="gx-purple-card mt-12 rounded-2xl p-6 sm:p-8">
             <div className="flex items-start gap-3.5">
-              <Info className="mt-1 h-5 w-5 shrink-0 text-cyan" aria-hidden="true" />
+              <Info className="mt-1 h-5 w-5 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
               <div>
                 <h3 className="text-[20px] font-bold text-white sm:text-[22px]">
                   Corporate Client Testimonials — Awaiting Management Approval
                 </h3>
-                <p className="mt-2 text-[16px] leading-relaxed text-slate-300 sm:text-[17px]">
+                <p className="mt-2 text-[16px] leading-relaxed text-[#D0CCD8] sm:text-[17px]">
                   Additional written quotes and authorized brand logos from corporate clients (including ERP,
                   hospitality, and institutional engagements) will be published here once approved by Grexotix
                   management.

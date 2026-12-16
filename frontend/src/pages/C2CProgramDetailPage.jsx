@@ -66,8 +66,8 @@ export default function C2CProgramDetailPage() {
               <h2 className="text-xl font-extrabold text-white sm:text-2xl">Key Modules</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {program.keyModules.map((mod, idx) => (
-                  <div key={mod.title} className="rounded-xl border border-border-subtle bg-white/[0.045] p-5">
-                    <span className="font-heading text-xs font-extrabold text-brand-blue">
+                  <div key={mod.title} className="rounded-xl border border-white/15 bg-white/[0.045] p-5">
+                    <span className="font-heading text-xs font-extrabold text-[#D0CCD8]">
                       MODULE {String(idx + 1).padStart(2, '0')}
                     </span>
                     <h3 className="mt-1.5 text-base font-bold text-white">{mod.title}</h3>
@@ -82,16 +82,16 @@ export default function C2CProgramDetailPage() {
               <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {program.whatYouLearn.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm text-body">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-dark" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-cyan/35 bg-cyan/10 p-6">
+            <div className="rounded-2xl border border-white/20 bg-white/10 p-6">
               <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-white uppercase">
-                <Target className="h-4 w-4 text-cyan-dark" aria-hidden="true" />
+                <Target className="h-4 w-4 text-[#D0CCD8]" aria-hidden="true" />
                 Expected Learning Outcomes
               </div>
               <p className="mt-2.5 text-[15px] font-medium leading-relaxed text-white">{program.outcome}</p>
@@ -100,18 +100,18 @@ export default function C2CProgramDetailPage() {
 
           {/* Sidebar Info */}
           <aside className="space-y-5 lg:col-span-5">
-            <div className="rounded-xl border border-border-subtle bg-white/[0.045] p-6">
+            <div className="rounded-xl border border-white/15 bg-white/[0.045] p-6">
               <h3 className="text-sm font-bold tracking-wider text-white uppercase">Program Snapshot</h3>
               <dl className="mt-4 space-y-4 text-sm">
                 <div className="flex items-start gap-3">
-                  <Users className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" aria-hidden="true" />
+                  <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
                   <div>
                     <dt className="font-semibold text-white">Target Audience</dt>
                     <dd className="mt-0.5 text-body-muted">{program.targetAudience}</dd>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" aria-hidden="true" />
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
                   <div>
                     <dt className="font-semibold text-white">Format &amp; Duration</dt>
                     <dd className="mt-0.5 text-body-muted">{program.format}</dd>
@@ -119,13 +119,13 @@ export default function C2CProgramDetailPage() {
                 </div>
               </dl>
 
-              <div className="mt-5 border-t border-border-subtle pt-4">
+              <div className="mt-5 border-t border-white/15 pt-4">
                 <p className="text-xs font-bold tracking-wider text-white uppercase">Program Highlights</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {program.highlights.map((h) => (
                     <span
                       key={h}
-                      className="rounded-full border border-border-subtle bg-[#120636] px-3 py-1 text-xs font-medium text-white"
+                      className="rounded-full border border-white/15 bg-[#200142] px-3 py-1 text-xs font-medium text-white"
                     >
                       {h}
                     </span>
@@ -135,16 +135,16 @@ export default function C2CProgramDetailPage() {
             </div>
 
             {related.length > 0 && (
-              <div className="rounded-xl border border-border-subtle bg-[#120636] p-6">
+              <div className="rounded-xl border border-white/15 bg-[#200142] p-6">
                 <h3 className="text-sm font-bold tracking-wider text-white uppercase">Related Programs</h3>
                 <ul className="mt-4 space-y-3">
                   {related.map((rel) => (
                     <li key={rel.slug}>
                       <Link
                         to={`/campus-to-corporate/${rel.slug}`}
-                        className="group block rounded-lg border border-border-subtle p-3.5 transition-colors hover:border-cyan/60 hover:bg-white/[0.1]"
+                        className="group block rounded-lg border border-white/15 p-3.5 transition-colors hover:border-white/40 hover:bg-white/[0.1]"
                       >
-                        <p className="text-sm font-bold text-white group-hover:text-brand-blue">{rel.name}</p>
+                        <p className="text-sm font-bold text-white group-hover:text-white">{rel.name}</p>
                         <p className="mt-1 text-xs text-body-muted">{rel.shortDesc}</p>
                       </Link>
                     </li>
@@ -156,7 +156,7 @@ export default function C2CProgramDetailPage() {
         </div>
       </section>
 
-      <section id="enquire" className="scroll-mt-20 border-t border-border-subtle bg-white/[0.045] py-11 sm:py-14">
+      <section id="enquire" className="scroll-mt-20 border-t border-white/15 bg-white/[0.045] py-11 sm:py-14">
         <div className="gx-container max-w-3xl">
           <TrainingEnquiryForm
             defaultProgram={program.name}

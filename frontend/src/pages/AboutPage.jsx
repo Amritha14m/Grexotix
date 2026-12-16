@@ -40,12 +40,6 @@ export default function AboutPage() {
         description="At Grexotix, we don't just follow trends — we build practical solutions that help businesses grow, students succeed, and organizations lead."
         breadcrumbs={[{ label: 'About Us' }]}
         surface="transparent"
-        actions={
-          <>
-            <Button to="/contact-us" variant="primary" size="lg">Contact Us</Button>
-            <Button to="/services" variant="outlineLight" size="lg">Explore Services</Button>
-          </>
-        }
       />
 
       {/* Who We Are */}
@@ -60,17 +54,17 @@ export default function AboutPage() {
           </Reveal>
           <Reveal delay={60} className="lg:col-span-6">
             <h2 className="text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">Who We Are</h2>
-            <p className="mt-4 text-[16px] leading-relaxed text-slate-200">
+            <p className="mt-4 text-[16px] leading-relaxed text-white/90">
               Founded in {SITE.foundedYear} in Udhagamandalam (Ooty), The Nilgiris, <strong className="text-white">{SITE.legalName}</strong>{' '}
               was built on one powerful idea: to empower people and organizations through technology and training. Our
               team brings over <strong className="text-white">{SITE.combinedExperienceYears} years</strong> of combined expertise in website
               design, software development, digital marketing, training, and consulting.
             </p>
-            <p className="mt-3 text-[16px] leading-relaxed text-slate-300">
+            <p className="mt-3 text-[16px] leading-relaxed text-[#D0CCD8]">
               From humble beginnings to becoming a recognized Edutech LLP, Grexotix serves businesses, colleges,
               schools, and professionals across India and 10 countries worldwide.
             </p>
-            <p className="gx-purple-card mt-5 rounded-lg border-l-4 border-l-cyan px-4 py-3 text-sm font-semibold text-white">
+            <p className="gx-purple-card mt-5 rounded-lg border-l-4 border-l-white/40 px-4 py-3 text-sm font-semibold text-white">
               At Grexotix, growth is not an option. It’s a Promise.
             </p>
           </Reveal>
@@ -81,26 +75,26 @@ export default function AboutPage() {
       <section className="border-t border-white/12 py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="gx-purple-card rounded-xl p-7 sm:p-8">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-cyan">
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-[#D0CCD8]">
               <Target className="h-5 w-5" aria-hidden="true" />
             </span>
             <h2 className="mt-4 text-2xl font-extrabold text-white">Our Mission</h2>
-            <p className="mt-3 text-[16px] leading-relaxed text-slate-200">
+            <p className="mt-3 text-[16px] leading-relaxed text-white/90">
               To empower education, businesses, and individuals through the seamless fusion of technology, training, and
               strategic consulting — transforming learning into an innovative, practical, and future-focused experience
               that prepares learners and organizations to lead in a digital-first world.
             </p>
           </div>
           <div className="gx-purple-card rounded-xl p-7 sm:p-8">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-cyan/15 text-cyan">
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-[#D0CCD8]">
               <Eye className="h-5 w-5" aria-hidden="true" />
             </span>
             <h2 className="mt-4 text-2xl font-extrabold text-white">Our Vision</h2>
-            <p className="mt-3 text-[16px] leading-relaxed text-slate-200">
+            <p className="mt-3 text-[16px] leading-relaxed text-white/90">
               To build a globally recognized ecosystem of innovation where education, technology, and consultation
               converge to shape a smarter, more sustainable future.
             </p>
-            <ul className="mt-4 space-y-2 border-t border-white/12 pt-4 text-sm text-slate-200">
+            <ul className="mt-4 space-y-2 border-t border-white/12 pt-4 text-sm text-white/90">
               <li>Next-generation education beyond textbooks</li>
               <li>Technology-driven business transformation</li>
               <li>Growth consulting for institutions, corporates &amp; startups</li>
@@ -115,7 +109,7 @@ export default function AboutPage() {
         <div className="gx-container">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">What We Do</h2>
-            <p className="mt-2.5 text-[15.5px] text-slate-300">
+            <p className="mt-2.5 text-[15.5px] text-[#D0CCD8]">
               More than a service provider — your long-term partners in progress.
             </p>
           </div>
@@ -123,7 +117,7 @@ export default function AboutPage() {
             {WHAT_WE_DO.map((item) => (
               <div key={item.title} className="gx-purple-card rounded-xl p-6">
                 <h3 className="text-lg font-bold text-white">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.desc}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#D0CCD8]">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -134,13 +128,13 @@ export default function AboutPage() {
       <section id="our-achievement" className="scroll-mt-24 border-t border-white/12 py-12 sm:py-16">
         <div className="gx-container">
           <div className="max-w-3xl">
-            <p className="font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
+            <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
               Recognition &amp; Milestones
             </p>
             <h2 className="mt-2 text-[28px] leading-tight font-extrabold text-white sm:text-[36px] lg:text-[42px]">
               Our Achievement
             </h2>
-            <p className="mt-2.5 text-[16px] leading-relaxed text-slate-200">
+            <p className="mt-2.5 text-[16px] leading-relaxed text-white/90">
               Celebrating the impact of Grexotix Edutech LLP across digital engineering, education, training, and
               innovation since 2024.
             </p>
@@ -149,36 +143,36 @@ export default function AboutPage() {
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {SITE.stats.map((stat) => (
               <div key={stat.label} className="gx-purple-card rounded-xl p-6">
-                <p className="font-heading text-3xl font-extrabold text-cyan sm:text-4xl">{stat.value}</p>
+                <p className="font-heading text-3xl font-extrabold text-[#D0CCD8] sm:text-4xl">{stat.value}</p>
                 <p className="mt-1.5 font-heading text-[16px] font-bold text-white">{stat.label}</p>
-                <p className="mt-1 text-sm text-slate-300">{stat.detail}</p>
+                <p className="mt-1 text-sm text-[#D0CCD8]">{stat.detail}</p>
               </div>
             ))}
           </div>
 
           {/* Media Innovator Awards 2026 */}
-          <div
-            id="media-innovator-awards-2026"
-            className="gx-purple-card mt-10 rounded-2xl border-cyan/30 p-7 sm:p-10"
-          >
+            <div
+              id="media-innovator-awards-2026"
+              className="gx-purple-card mt-10 rounded-2xl border-white/20 p-7 sm:p-10"
+            >
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <div className="flex flex-col items-center justify-center rounded-xl border border-white/15 bg-black/25 p-8 text-center">
-                  <span className="inline-flex h-16 w-16 items-center justify-center rounded-xl bg-cyan/15 text-cyan">
+                  <span className="inline-flex h-16 w-16 items-center justify-center rounded-xl bg-white/10 text-[#D0CCD8]">
                     <Award className="h-9 w-9" aria-hidden="true" />
                   </span>
-                  <p className="mt-4 font-heading text-xs font-bold tracking-[0.14em] text-cyan uppercase">
+                  <p className="mt-4 font-heading text-xs font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
                     Corporate Vision News
                   </p>
                   <p className="mt-1.5 font-heading text-xl font-extrabold text-white">
                     Media Innovator Awards 2026
                   </p>
-                  <p className="mt-1 text-xs text-slate-300">Grexotix Edutech LLP</p>
+                  <p className="mt-1 text-xs text-[#D0CCD8]">Grexotix Edutech LLP</p>
                 </div>
               </div>
 
               <div className="lg:col-span-8">
-                <p className="font-heading text-xs font-bold tracking-[0.14em] text-cyan uppercase sm:text-sm">
+                <p className="font-heading text-xs font-bold tracking-[0.14em] text-[#D0CCD8] uppercase sm:text-sm">
                   Award Recognition
                 </p>
                 <h3 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">
@@ -186,13 +180,13 @@ export default function AboutPage() {
                     href={AWARD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-wrap items-center gap-2.5 underline-offset-4 transition-colors hover:text-cyan hover:underline"
+                    className="inline-flex flex-wrap items-center gap-2.5 underline-offset-4 transition-colors hover:text-white hover:underline"
                   >
                     <span>Media Innovator Awards 2026</span>
-                    <ExternalLink className="h-6 w-6 shrink-0 text-cyan" aria-hidden="true" />
+                    <ExternalLink className="h-6 w-6 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
                   </a>
                 </h3>
-                <p className="mt-4 text-[15.5px] leading-relaxed text-slate-200 sm:text-[17px]">
+                <p className="mt-4 text-[15.5px] leading-relaxed text-white/90 sm:text-[17px]">
                   <strong>Grexotix Edutech LLP</strong> is listed under the{' '}
                   <strong>Media Innovator Awards 2026</strong> winners directory published by{' '}
                   <strong>Corporate Vision News</strong>. View the official winner listing for complete published
@@ -204,7 +198,7 @@ export default function AboutPage() {
                     href={AWARD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-cyan px-5 py-3 font-heading text-sm font-bold text-navy-deep transition-colors hover:bg-[#19d6f2]"
+                    className="gx-btn-hover inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#200142] px-5 py-3 font-heading text-sm font-bold text-white hover:border-white/45 hover:bg-[#2C0657]"
                   >
                     View Official Listing
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -229,13 +223,13 @@ export default function AboutPage() {
           <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_CHOOSE.map((w) => (
               <div key={w.title} className="gx-purple-card rounded-xl p-6">
-                <h3 className="text-base font-bold text-cyan">{w.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{w.desc}</p>
+                <h3 className="text-base font-bold text-[#D0CCD8]">{w.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#D0CCD8]">{w.desc}</p>
               </div>
             ))}
           </div>
           <div className="mt-9 text-center">
-            <Button to="/contact-us" variant="cyan">
+            <Button to="/contact-us" variant="purple">
               Speak With Our Team
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>

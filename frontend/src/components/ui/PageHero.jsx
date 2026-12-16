@@ -14,26 +14,26 @@ export default function PageHero({
   const currentLabel = breadcrumbs.length > 0 ? breadcrumbs[breadcrumbs.length - 1].label : title;
 
   return (
-    <section className="border-b border-white/10 bg-transparent text-white">
+    <section className="border-b border-white/15 bg-transparent text-white">
       <div className="gx-container flex flex-col gap-3 py-7 sm:flex-row sm:items-end sm:justify-between sm:py-9">
         <div>
           <h1 className="text-[30px] leading-[1.15] font-extrabold tracking-tight text-white sm:text-[36px] lg:text-[42px]">
             {title}
-            {highlight && <span className="text-cyan"> {highlight}</span>}
+            {highlight && <span className="text-[#D0CCD8]"> {highlight}</span>}
           </h1>
 
           {currentLabel && (
             <nav
               aria-label="Breadcrumb"
-              className="mt-2 flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-slate-300 sm:text-[13.5px]"
+              className="mt-2 flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-[#D0CCD8] sm:text-[13.5px]"
             >
-              <Link to="/" className="text-slate-200 transition-colors hover:text-cyan">
+              <Link to="/" className="text-[#D0CCD8] transition-colors hover:text-white">
                 Home
               </Link>
-              <span aria-hidden="true" className="text-slate-500">
+              <span aria-hidden="true" className="text-white/40">
                 /
               </span>
-              <span className="font-semibold text-cyan" aria-current="page">
+              <span className="font-semibold text-white" aria-current="page">
                 {currentLabel}
               </span>
             </nav>

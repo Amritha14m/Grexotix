@@ -18,11 +18,11 @@ import { SITE } from '../data/site';
 import { api } from '../services/api';
 
 const STATUS_BADGES = {
-  NEW: 'bg-cyan/20 text-white border-cyan/40',
+  NEW: 'bg-[#200142] text-white border-white/30',
   IN_PROGRESS: 'bg-amber-500/15 text-amber-200 border-amber-400/35',
-  CONTACTED: 'bg-blue-500/15 text-sky-300 border-blue-400/35',
+  CONTACTED: 'bg-white/12 text-[#D0CCD8] border-white/25',
   RESOLVED: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35',
-  ARCHIVED: 'bg-white/[0.06] text-slate-300 border-white/14',
+  ARCHIVED: 'bg-white/[0.06] text-[#D0CCD8] border-white/14',
 };
 
 const INPUT_CLASS = 'gx-input';
@@ -169,12 +169,12 @@ export default function AdminPage() {
       <>
         <Seo title="Admin Sign In" description="Protected Grexotix enquiry management portal." path="/admin" noIndex />
         <section className="flex min-h-[78vh] items-center justify-center gx-section-alt px-4 py-16">
-          <div className="w-full max-w-md rounded-2xl border border-border-subtle bg-[#120636] p-8 shadow-[var(--shadow-card)] gx-card-hover">
+          <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#200142] p-8 shadow-[var(--shadow-card)] gx-card-hover">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center rounded-md bg-white px-3 py-1.5">
                 <img src={SITE.logo} alt="Grexotix" className="h-8 w-auto object-contain" />
               </span>
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-cyan/15 text-cyan">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-[#D0CCD8]">
                 <Lock className="h-4 w-4" aria-hidden="true" />
               </span>
             </div>
@@ -250,7 +250,7 @@ export default function AdminPage() {
               </Button>
               <a
                 href={api.adminExportUrl({ search: filters.search, type: filters.type, status: filters.status })}
-                className="inline-flex items-center gap-2 rounded-lg bg-cyan px-4 py-2 font-heading text-sm font-semibold text-navy-deep transition-colors hover:bg-[#19d6f2]"
+                className="gx-btn-hover inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#200142] px-4 py-2 font-heading text-sm font-semibold text-white hover:border-white/45 hover:bg-[#2C0657]"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Export CSV
@@ -267,12 +267,12 @@ export default function AdminPage() {
             <div className="mt-7 grid grid-cols-2 gap-4 lg:grid-cols-5">
               {[
                 ['Total Enquiries', stats.totalEnquiries, 'text-white'],
-                ['New', stats.newEnquiries, 'text-brand-blue'],
+                ['New', stats.newEnquiries, 'text-[#D0CCD8]'],
                 ['Pending / Active', stats.pendingEnquiries, 'text-orange-cta'],
                 ['Resolved', stats.resolvedEnquiries, 'text-emerald-300'],
                 ['Subscribers', stats.activeSubscribers, 'text-white'],
               ].map(([label, val, color]) => (
-                <div key={label} className="rounded-xl border border-border-subtle bg-[#120636] p-5 shadow-[var(--shadow-card)] gx-card-hover">
+                <div key={label} className="rounded-xl border border-white/15 bg-[#200142] p-5 shadow-[var(--shadow-card)] gx-card-hover">
                   <p className="text-xs font-semibold tracking-wider text-body-muted uppercase">{label}</p>
                   <p className={`mt-2 font-heading text-3xl font-extrabold ${color}`}>{val}</p>
                 </div>
@@ -281,9 +281,9 @@ export default function AdminPage() {
           )}
 
           {/* Filters */}
-          <div className="mt-7 flex flex-col gap-3 rounded-xl border border-border-subtle bg-[#120636] p-4 shadow-[var(--shadow-card)] gx-card-hover md:flex-row md:items-center">
+          <div className="mt-7 flex flex-col gap-3 rounded-xl border border-white/15 bg-[#200142] p-4 shadow-[var(--shadow-card)] gx-card-hover md:flex-row md:items-center">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#D0CCD8]/80" aria-hidden="true" />
               <input
                 type="search"
                 value={filters.search}
@@ -329,10 +329,10 @@ export default function AdminPage() {
           )}
 
           {/* Table */}
-          <div className="mt-5 overflow-hidden rounded-xl border border-border-subtle bg-[#120636] shadow-[var(--shadow-card)] gx-card-hover">
+          <div className="mt-5 overflow-hidden rounded-xl border border-white/15 bg-[#200142] shadow-[var(--shadow-card)] gx-card-hover">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[820px] border-collapse text-left text-sm">
-                <thead className="bg-navy text-xs tracking-wider text-slate-200 uppercase">
+                <thead className="bg-[#200142] text-xs tracking-wider text-white/90 uppercase">
                   <tr>
                     <th className="px-4 py-3.5">Ref</th>
                     <th className="px-4 py-3.5">Type</th>
@@ -387,7 +387,7 @@ export default function AdminPage() {
                               type="button"
                               onClick={() => openDetail(row)}
                               aria-label={`View ${row.referenceCode}`}
-                              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-border-subtle text-white hover:bg-white/[0.1]"
+                              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/15 text-white hover:bg-white/[0.1]"
                             >
                               <Eye className="h-4 w-4" aria-hidden="true" />
                             </button>
@@ -409,7 +409,7 @@ export default function AdminPage() {
             </div>
 
             {/* Pagination */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle px-4 py-3 text-xs text-body-muted">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 px-4 py-3 text-xs text-body-muted">
               <span>
                 Showing page {pagination.page} of {pagination.totalPages} ({pagination.totalItems} total)
               </span>
@@ -418,7 +418,7 @@ export default function AdminPage() {
                   type="button"
                   disabled={pagination.page <= 1}
                   onClick={() => setFilters((p) => ({ ...p, page: Math.max(1, p.page - 1) }))}
-                  className="cursor-pointer rounded-md border border-border-subtle px-3 py-1 font-semibold text-white disabled:opacity-40"
+                  className="cursor-pointer rounded-md border border-white/15 px-3 py-1 font-semibold text-white disabled:opacity-40"
                 >
                   Previous
                 </button>
@@ -426,7 +426,7 @@ export default function AdminPage() {
                   type="button"
                   disabled={pagination.page >= pagination.totalPages}
                   onClick={() => setFilters((p) => ({ ...p, page: p.page + 1 }))}
-                  className="cursor-pointer rounded-md border border-border-subtle px-3 py-1 font-semibold text-white disabled:opacity-40"
+                  className="cursor-pointer rounded-md border border-white/15 px-3 py-1 font-semibold text-white disabled:opacity-40"
                 >
                   Next
                 </button>
@@ -439,29 +439,29 @@ export default function AdminPage() {
       {/* Detail Modal */}
       {selected && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-navy-deep/70 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#060024]/70 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           onClick={() => setSelected(null)}
         >
           <div
-            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border-subtle bg-[#120636] p-6 shadow-2xl sm:p-8"
+            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#200142] p-6 shadow-2xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelected(null)}
               aria-label="Close detail"
-              className="absolute top-4 right-4 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-border-subtle text-white hover:bg-white/[0.1]"
+              className="absolute top-4 right-4 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 text-white hover:bg-white/[0.1]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
 
-            <span className="font-mono text-xs font-bold text-brand-blue">{selected.referenceCode} · {selected.enquiryType}</span>
+            <span className="font-mono text-xs font-bold text-[#D0CCD8]">{selected.referenceCode} · {selected.enquiryType}</span>
             <h2 className="mt-1 text-2xl font-extrabold text-white">{selected.fullName}</h2>
             <p className="text-sm text-body-muted">{formatDate(selected.createdAt)} · Source: {selected.sourcePage || '—'}</p>
 
-            <dl className="mt-5 grid grid-cols-1 gap-3 rounded-xl border border-border-subtle bg-white/[0.045] p-4 text-sm sm:grid-cols-2">
+            <dl className="mt-5 grid grid-cols-1 gap-3 rounded-xl border border-white/15 bg-white/[0.045] p-4 text-sm sm:grid-cols-2">
               <div><dt className="text-xs font-bold text-body-muted uppercase">Email</dt><dd className="text-white">{selected.email}</dd></div>
               <div><dt className="text-xs font-bold text-body-muted uppercase">Phone</dt><dd className="text-white">{selected.phone}</dd></div>
               <div><dt className="text-xs font-bold text-body-muted uppercase">Organisation</dt><dd className="text-white">{selected.organization || '—'}</dd></div>
@@ -472,13 +472,13 @@ export default function AdminPage() {
 
             <div className="mt-5">
               <p className="text-xs font-bold tracking-wider text-white uppercase">Message / Requirements</p>
-              <p className="mt-1.5 whitespace-pre-line rounded-lg border border-border-subtle bg-[#120636] p-3.5 text-sm text-body">
+              <p className="mt-1.5 whitespace-pre-line rounded-lg border border-white/15 bg-[#200142] p-3.5 text-sm text-body">
                 {selected.message}
               </p>
             </div>
 
             {selected.resume && (
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan/35 bg-cyan/8 p-4">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/20 bg-white/10 p-4">
                 <div className="min-w-0">
                   <p className="text-xs font-bold tracking-wider text-white uppercase">Attached Resume / Portfolio</p>
                   <p className="mt-0.5 truncate text-sm font-semibold text-white">{selected.resume.originalName}</p>
@@ -488,7 +488,7 @@ export default function AdminPage() {
                 </div>
                 <a
                   href={api.adminResumeUrl(selected.id)}
-                  className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-blue"
+                  className="gx-btn-hover inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#200142] px-4 py-2 text-xs font-bold text-white hover:border-white/45 hover:bg-[#2C0657]"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   Download Resume
@@ -505,7 +505,7 @@ export default function AdminPage() {
               </div>
             )}
 
-            <div className="mt-6 space-y-4 border-t border-border-subtle pt-5">
+            <div className="mt-6 space-y-4 border-t border-white/15 pt-5">
               <div>
                 <label htmlFor="detail-status" className="mb-1.5 block text-xs font-bold text-white uppercase">
                   Enquiry Status

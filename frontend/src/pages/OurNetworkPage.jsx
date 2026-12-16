@@ -30,14 +30,14 @@ export default function OurNetworkPage() {
       <section id="global-collaboration" className="py-14 sm:py-16">
         <div className="gx-container">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
+            <p className="inline-flex items-center gap-2 font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
               <Globe className="h-4 w-4" aria-hidden="true" />
               International Reach &amp; Technology Platforms
             </p>
             <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[36px]">
               Our Global Collaboration
             </h2>
-            <p className="mt-3 text-[16px] leading-relaxed text-slate-300 sm:text-[18px]">
+            <p className="mt-3 text-[16px] leading-relaxed text-[#D0CCD8] sm:text-[18px]">
               Delivering web engineering, digital marketing, software systems, and training across India and 10
               countries, built on industry-leading cloud, AI, productivity, and commerce platforms.
             </p>
@@ -52,7 +52,7 @@ export default function OurNetworkPage() {
                 <div className="flex h-14 items-center justify-center">
                   <TechBrandLogo brand={tech.name} />
                 </div>
-                <p className="mt-3 text-[13px] leading-snug font-medium text-[#4A5568]">
+                <p className="mt-3 text-[13px] leading-snug font-medium text-[#200142]/80">
                   {tech.relationship}
                 </p>
               </div>
@@ -65,14 +65,14 @@ export default function OurNetworkPage() {
       <section id="our-associates" className="gx-section-alt scroll-mt-24 py-14 sm:py-16">
         <div className="gx-container">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
+            <p className="inline-flex items-center gap-2 font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
               <Handshake className="h-4 w-4" aria-hidden="true" />
               Associate Organizations
             </p>
             <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[36px]">
               Our Associates
             </h2>
-            <p className="mt-2.5 text-[16px] text-slate-300 sm:text-[17.5px]">
+            <p className="mt-2.5 text-[16px] text-[#D0CCD8] sm:text-[17.5px]">
               Dedicated hosting, digital payment, and digital media organizations associated with Grexotix.
             </p>
           </div>
@@ -87,14 +87,14 @@ export default function OurNetworkPage() {
                 className="gx-purple-card gx-card-hover group flex flex-col justify-between rounded-xl p-7"
               >
                 <div>
-                  <span className="font-heading text-xs font-bold tracking-wider text-cyan uppercase">
+                  <span className="font-heading text-xs font-bold tracking-wider text-[#D0CCD8] uppercase">
                     {associate.category}
                   </span>
-                  <h3 className="mt-2 text-[22px] font-extrabold text-white transition-colors group-hover:text-cyan">
+                  <h3 className="mt-2 text-[22px] font-extrabold text-white transition-colors group-hover:text-white">
                     {associate.name}
                   </h3>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-medium text-slate-300 transition-colors group-hover:text-cyan">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-medium text-[#D0CCD8] transition-colors group-hover:text-white">
                   {associate.domain}
                   <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </span>
@@ -108,13 +108,13 @@ export default function OurNetworkPage() {
       <section id="prestigious-clients" className="py-14 sm:py-16">
         <div className="gx-container">
           <div className="max-w-2xl">
-            <p className="font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
+            <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
               Brands We Work With
             </p>
             <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[36px]">
               Prestigious Clients
             </h2>
-            <p className="mt-2.5 text-[16px] text-slate-300 sm:text-[17.5px]">
+            <p className="mt-2.5 text-[16px] text-[#D0CCD8] sm:text-[17.5px]">
               Organizations, ERP platforms, startups, educational institutes, and hospitality brands that trust Grexotix.
             </p>
           </div>
@@ -133,7 +133,7 @@ export default function OurNetworkPage() {
                     loading="lazy"
                   />
                 </div>
-                <p className="mt-2.5 font-heading text-[13px] font-semibold text-[#263449]">
+                <p className="mt-2.5 font-heading text-[13px] font-semibold text-[#200142]">
                   {client.name}
                 </p>
               </div>

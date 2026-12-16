@@ -28,7 +28,7 @@ export default function FaqsPage() {
           {FAQ_CATEGORIES.map((cat, ci) => (
             <div key={cat.title}>
               <h2 className="text-xl font-extrabold text-white sm:text-2xl">{cat.title}</h2>
-              <div className="mt-4 divide-y divide-border-subtle overflow-hidden rounded-2xl border border-border-subtle bg-[#120636] shadow-[var(--shadow-card)] gx-card-hover">
+              <div className="mt-4 divide-y divide-border-subtle overflow-hidden rounded-2xl border border-white/15 bg-[#200142] shadow-[var(--shadow-card)] gx-card-hover">
                 {cat.items.map((item, ii) => {
                   const key = `${ci}-${ii}`;
                   const open = openKey === key;
@@ -42,7 +42,7 @@ export default function FaqsPage() {
                       >
                         <span className="text-[15px] font-bold text-white">{item.q}</span>
                         <ChevronDown
-                          className={`h-5 w-5 shrink-0 text-brand-blue transition-transform ${open ? 'rotate-180' : ''}`}
+                          className={`h-5 w-5 shrink-0 text-[#D0CCD8] transition-transform ${open ? 'rotate-180' : ''}`}
                           aria-hidden="true"
                         />
                       </button>

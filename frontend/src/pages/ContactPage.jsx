@@ -43,17 +43,17 @@ export default function ContactPage() {
           <div className="lg:col-span-5">
             <div className="gx-purple-card rounded-2xl p-6 sm:p-8">
               <h2 className="text-[24px] font-extrabold text-white sm:text-[28px]">Get in Touch</h2>
-              <p className="mt-2 text-[16px] leading-relaxed text-slate-300">
+              <p className="mt-2 text-[16px] leading-relaxed text-[#D0CCD8]">
                 Direct channels to reach the {SITE.legalName} team.
               </p>
 
               <div className="mt-7 space-y-6 text-[16px]">
                 <div className="flex items-start gap-4">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-cyan/15 text-cyan">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#D0CCD8]">
                     <MapPin className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="font-heading text-xs font-bold tracking-wider text-cyan uppercase">
+                    <p className="font-heading text-xs font-bold tracking-wider text-[#D0CCD8] uppercase">
                       Official Address
                     </p>
                     <p className="mt-1 leading-relaxed text-white">{SITE.address.full}</p>
@@ -61,16 +61,16 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-cyan/15 text-cyan">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#D0CCD8]">
                     <Phone className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="font-heading text-xs font-bold tracking-wider text-cyan uppercase">
+                    <p className="font-heading text-xs font-bold tracking-wider text-[#D0CCD8] uppercase">
                       Phone
                     </p>
                     <a
                       href={SITE.phoneHref}
-                      className="mt-1 block text-[17px] font-semibold text-white transition-colors hover:text-cyan"
+                      className="mt-1 block text-[17px] font-semibold text-white transition-colors hover:text-white"
                     >
                       {SITE.phoneDisplay}
                     </a>
@@ -78,22 +78,22 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-cyan/15 text-cyan">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#D0CCD8]">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="font-heading text-xs font-bold tracking-wider text-cyan uppercase">
+                    <p className="font-heading text-xs font-bold tracking-wider text-[#D0CCD8] uppercase">
                       Email
                     </p>
                     <a
                       href={`mailto:${SITE.emailPrimary}`}
-                      className="mt-1 block font-medium text-white transition-colors hover:text-cyan"
+                      className="mt-1 block font-medium text-white transition-colors hover:text-white"
                     >
                       {SITE.emailPrimary}
                     </a>
                     <a
                       href={`mailto:${SITE.emailSecondary}`}
-                      className="mt-0.5 block text-slate-300 transition-colors hover:text-cyan"
+                      className="mt-0.5 block text-[#D0CCD8] transition-colors hover:text-white"
                     >
                       {SITE.emailSecondary}
                     </a>
@@ -103,7 +103,7 @@ export default function ContactPage() {
 
               {/* Follow Us: Facebook, LinkedIn, Instagram & YouTube (unlinked) */}
               <div className="mt-7 border-t border-white/15 pt-5">
-                <p className="font-heading text-xs font-bold tracking-wider text-slate-300 uppercase">
+                <p className="font-heading text-xs font-bold tracking-wider text-[#D0CCD8] uppercase">
                   Follow Us
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-3" aria-label="Follow us on social media">
@@ -113,7 +113,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     aria-label="Facebook"
                     title="Facebook"
-                    className="gx-btn-hover inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#101F3D] hover:bg-cyan hover:text-navy-deep"
+                    className="gx-btn-hover inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#200142] border border-white/20 text-white hover:bg-[#2C0657] hover:border-white/40"
                   >
                     <FacebookIcon className="h-4.5 w-4.5" />
                   </a>
@@ -123,7 +123,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
                     title="LinkedIn"
-                    className="gx-btn-hover inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#101F3D] hover:bg-cyan hover:text-navy-deep"
+                    className="gx-btn-hover inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#200142] border border-white/20 text-white hover:bg-[#2C0657] hover:border-white/40"
                   >
                     <LinkedInIcon className="h-4.5 w-4.5" />
                   </a>
@@ -133,7 +133,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     aria-label="Instagram"
                     title="Instagram"
-                    className="gx-btn-hover inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#101F3D] hover:bg-cyan hover:text-navy-deep"
+                    className="gx-btn-hover inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#200142] border border-white/20 text-white hover:bg-[#2C0657] hover:border-white/40"
                   >
                     <InstagramIcon className="h-4.5 w-4.5" />
                   </a>
@@ -170,13 +170,13 @@ export default function ContactPage() {
         <div className="gx-container">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
+              <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
                 Visit Our Office
               </p>
               <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-white sm:text-[32px]">
                 Find Grexotix on Google Maps
               </h2>
-              <p className="mt-1.5 text-[16px] text-slate-300">{SITE.address.full}</p>
+              <p className="mt-1.5 text-[16px] text-[#D0CCD8]">{SITE.address.full}</p>
             </div>
             <Button
               href={MAPS_OPEN_URL}
@@ -206,7 +206,7 @@ export default function ContactPage() {
               <p className="font-heading text-[19px] font-extrabold text-white">
                 Planning a Campus Workshop or Institutional Program?
               </p>
-              <p className="mt-1 text-[16px] text-slate-300">
+              <p className="mt-1 text-[16px] text-[#D0CCD8]">
                 Use our dedicated Campus to Corporate training proposal form for batch sizing and formats.
               </p>
             </div>

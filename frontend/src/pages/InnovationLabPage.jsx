@@ -45,13 +45,13 @@ export default function InnovationLabPage() {
                   className="gx-purple-card gx-card-hover flex flex-col justify-between rounded-2xl p-8 sm:p-10"
                 >
                   <div>
-                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-cyan/15 text-cyan">
+                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-white/10 text-[#D0CCD8]">
                       <Icon className="h-7 w-7" aria-hidden="true" />
                     </span>
                     <h2 className="mt-6 text-[24px] leading-snug font-extrabold text-white sm:text-[28px]">
                       {wing.title}
                     </h2>
-                    <p className="mt-3 text-[16px] leading-relaxed text-slate-300 sm:text-[17.5px]">
+                    <p className="mt-3 text-[16px] leading-relaxed text-[#D0CCD8] sm:text-[17.5px]">
                       {wing.desc}
                     </p>
                   </div>
@@ -59,7 +59,7 @@ export default function InnovationLabPage() {
                   <div className="mt-8">
                     <Link
                       to={wing.to}
-                      className="gx-btn-hover inline-flex items-center gap-2 rounded-lg bg-cyan px-5 py-3 font-heading text-[15px] font-bold text-navy-deep hover:bg-[#19d6f2]"
+                      className="gx-btn-hover inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#200142] px-5 py-3 font-heading text-[15px] font-bold text-white hover:border-white/45 hover:bg-[#2C0657]"
                     >
                       Explore More
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />

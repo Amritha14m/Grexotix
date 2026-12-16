@@ -142,11 +142,11 @@ export default function DigitalStudioHero() {
           <div className="relative z-20 lg:col-span-6">
             <h1 className="font-heading text-[30px] leading-[1.12] font-extrabold tracking-tight text-white sm:text-[38px] lg:text-[46px] xl:text-[48px]">
               BUILDING DIGITAL EXPERIENCES.{' '}
-              <span className="text-brand-teal-light">EMPOWERING BUSINESSES.</span>{' '}
+              <span className="text-[#D0CCD8]">EMPOWERING BUSINESSES.</span>{' '}
               CREATING THE FUTURE.
             </h1>
 
-            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-slate-200 sm:text-[17.5px] lg:text-[18.5px]">
+            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-[#D0CCD8] sm:text-[17.5px] lg:text-[18.5px]">
               From web development, creative design, and digital marketing to AI automation, product engineering, and
               education &amp; training, Grexotix transforms ideas into practical solutions.
             </p>
@@ -195,8 +195,8 @@ export default function DigitalStudioHero() {
                     aria-selected={idx === active}
                     className={`cursor-pointer rounded border px-1.5 py-1 font-heading text-[11px] font-semibold whitespace-nowrap transition-colors 2xl:px-2.5 2xl:text-[11.5px] ${
                       idx === active
-                        ? 'border-cyan bg-cyan text-navy-deep'
-                        : 'border-white/25 bg-white/8 text-white/90 hover:border-cyan hover:text-white'
+                        ? 'border-white/70 bg-[#200142] text-white'
+                        : 'border-white/15 bg-white/[0.06] text-[#D0CCD8] hover:border-white/40 hover:text-white'
                     }`}
                   >
                     {s.shortLabel}
@@ -232,8 +232,8 @@ export default function DigitalStudioHero() {
         <div className="gx-container grid grid-cols-2 divide-x divide-y divide-white/10 py-3.5 text-center sm:grid-cols-4 sm:divide-y-0">
           {HERO_STATS.map((stat) => (
             <div key={stat.label} className="px-3 py-2">
-              <p className="font-heading text-2xl font-extrabold text-brand-teal-light sm:text-[28px]">{stat.value}</p>
-              <p className="mt-0.5 text-xs font-semibold text-white sm:text-sm">{stat.label}</p>
+              <p className="font-heading text-2xl font-extrabold text-white sm:text-[28px]">{stat.value}</p>
+              <p className="mt-0.5 text-xs font-semibold text-[#D0CCD8] sm:text-sm">{stat.label}</p>
             </div>
           ))}
         </div>

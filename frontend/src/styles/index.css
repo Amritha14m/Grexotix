@@ -1,43 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  /* Core Grexotix Dark-Purple Brand Palette (matching Our Products) */
-  --color-navy: #101F3D;
-  --color-navy-deep: #060024;
-  --color-navy-soft: #200142;
-  --color-cyan: #00C9E8;
-  --color-cyan-dark: #00C9E8;
-  --color-brand-blue: #38BDF8;
+  /* Approved Grexotix Dark-Purple Brand Palette */
+  --color-purple-midnight: #060024;
+  --color-purple-deep: #140034;
+  --color-purple-plum: #200142;
+  --color-purple-plum-hover: #2C0657;
   --color-orange-cta: #F47721;
   --color-orange-hover: #DC6210;
 
-  /* Dark-theme surfaces replacing all light/light-blue sections */
-  --color-surface-light: #10042E;
-  --color-surface-muted: #18063D;
-  --color-border-subtle: rgba(255, 255, 255, 0.14);
-  --color-body: #E6E9F4;
-  --color-body-muted: #BFC7DF;
+  /* Dark-purple surfaces & borders */
+  --color-surface-light: #200142;
+  --color-surface-muted: #140034;
+  --color-border-subtle: rgba(255, 255, 255, 0.15);
+  --color-body: #FFFFFF;
+  --color-body-muted: #D0CCD8;
   --color-brand-purple: #140034;
 
-  /* Compatibility mappings aligned strictly to dark theme */
-  --color-brand-primary: #101F3D;
-  --color-brand-primary-hover: #08172F;
+  /* Compatibility mappings aligned strictly to approved dark-purple palette */
+  --color-brand-primary: #200142;
+  --color-brand-primary-hover: #2C0657;
   --color-brand-dark: #FFFFFF;
-  --color-brand-lavender: #10042E;
+  --color-brand-lavender: #200142;
   --color-brand-background: #060024;
-  --color-brand-charcoal: #E6E9F4;
-  --color-brand-teal: #00C9E8;
-  --color-brand-teal-dark: #00C9E8;
-  --color-brand-teal-light: #00C9E8;
+  --color-brand-charcoal: #FFFFFF;
 
   /* Official Typography: Montserrat headings/nav/buttons + Century Gothic body */
   --font-heading: "Montserrat", system-ui, -apple-system, sans-serif;
   --font-body: "Century Gothic", "Questrial", system-ui, -apple-system, sans-serif;
 
-  /* Subtle dark-theme elevation shadows */
+  /* Subtle dark-purple elevation shadows */
   --shadow-card: 0 8px 28px -12px rgba(0, 0, 0, 0.55);
-  --shadow-card-hover: 0 18px 40px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(0, 201, 232, 0.25);
-  --shadow-header: 0 4px 20px -6px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 18px 40px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  --shadow-header: 0 4px 20px -6px rgba(6, 0, 36, 0.35);
 }
 
 :root {
@@ -50,9 +45,9 @@
     var(--grexotix-purple-middle) 48%,
     var(--grexotix-purple-end) 100%
   );
-  --gx-surface-on-dark: rgba(255, 255, 255, 0.045);
-  --gx-surface-on-dark-hover: rgba(255, 255, 255, 0.075);
-  --gx-border-on-dark: rgba(255, 255, 255, 0.13);
+  --gx-surface-on-dark: #200142;
+  --gx-surface-on-dark-hover: #2C0657;
+  --gx-border-on-dark: rgba(255, 255, 255, 0.15);
 }
 
 @layer base {
@@ -98,7 +93,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cyan);
+    outline: 2px solid #FFFFFF;
     outline-offset: 2px;
   }
 }
@@ -137,16 +132,16 @@
 
 .gx-glass-dropdown {
   background: #FFFFFF;
-  border: 1px solid #DCE5F0;
+  border: 1px solid rgba(32, 1, 66, 0.15);
   box-shadow: 0 18px 42px -12px rgba(6, 0, 36, 0.45);
 }
 
-/* Dark-theme form inputs */
+/* Dark-purple form inputs */
 .gx-input {
   width: 100%;
   border-radius: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(6, 0, 36, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #140034;
   padding: 0.7rem 0.9rem;
   font-size: 16px;
   color: #FFFFFF;
@@ -154,13 +149,13 @@
 }
 
 .gx-input::placeholder {
-  color: #9CA6C6;
+  color: rgba(208, 204, 216, 0.65);
 }
 
 .gx-input:focus {
-  border-color: #00C9E8;
-  background: rgba(6, 0, 36, 0.85);
-  box-shadow: 0 0 0 3px rgba(0, 201, 232, 0.18);
+  border-color: #FFFFFF;
+  background: #200142;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
   outline: none;
 }
 
@@ -172,7 +167,7 @@
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #E6E9F4;
+  color: #FFFFFF;
 }
 
 /* Content stays immediately visible (no blank mid-scroll bands) */
@@ -210,7 +205,7 @@
   right: 0.5rem;
   bottom: 0;
   height: 2px;
-  background-color: #00C9E8;
+  background-color: #200142;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -232,7 +227,7 @@
 @media (hover: hover) {
   .gx-card-hover:hover {
     transform: translateY(-4px);
-    border-color: rgba(0, 201, 232, 0.45);
+    border-color: rgba(255, 255, 255, 0.32);
     background-color: var(--gx-surface-on-dark-hover);
     box-shadow: var(--shadow-card-hover);
   }
@@ -248,8 +243,8 @@
 @media (hover: hover) {
   .gx-logo-tile:hover {
     transform: translateY(-3px);
-    border-color: rgba(0, 201, 232, 0.65);
-    box-shadow: 0 12px 28px -10px rgba(0, 201, 232, 0.28);
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 12px 28px -10px rgba(32, 1, 66, 0.55);
   }
 }
 
@@ -273,7 +268,7 @@
 
 @media (hover: hover) {
   .gx-footer-link:hover {
-    color: #00C9E8;
+    color: #FFFFFF;
     transform: translateX(4px);
   }
 }

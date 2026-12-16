@@ -23,17 +23,17 @@ export default function VsrPage() {
         <div className="gx-container max-w-4xl">
           <div className="gx-purple-card rounded-2xl p-8 sm:p-10">
             <div className="flex items-center gap-4">
-              <span className="inline-flex h-13 w-13 items-center justify-center rounded-xl bg-cyan/15 text-cyan">
+              <span className="inline-flex h-13 w-13 items-center justify-center rounded-xl bg-white/10 text-[#D0CCD8]">
                 <Layers className="h-6 w-6" aria-hidden="true" />
               </span>
               <div>
-                <p className="font-heading text-xs font-bold tracking-[0.14em] text-cyan uppercase">Dedicated Section</p>
+                <p className="font-heading text-xs font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">Dedicated Section</p>
                 <h2 className="text-[26px] font-extrabold text-white sm:text-[32px]">VSR</h2>
               </div>
             </div>
 
-            <div className="mt-6 flex items-start gap-3.5 rounded-xl border border-white/15 bg-black/25 p-5 text-[16px] leading-relaxed text-slate-200 sm:text-[17.5px]">
-              <Info className="mt-1 h-5 w-5 shrink-0 text-cyan" aria-hidden="true" />
+            <div className="mt-6 flex items-start gap-3.5 rounded-xl border border-white/15 bg-black/25 p-5 text-[16px] leading-relaxed text-white/90 sm:text-[17.5px]">
+              <Info className="mt-1 h-5 w-5 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
               <p>
                 Official VSR content, scope, and verified documentation are awaiting approval and submission by
                 Grexotix management. No unverified descriptions or assumptions are published on this page.
@@ -50,9 +50,9 @@ export default function VsrPage() {
               </Button>
             </div>
 
-            <p className="mt-5 text-[15px] text-slate-300">
+            <p className="mt-5 text-[15px] text-[#D0CCD8]">
               For direct assistance, contact{' '}
-              <a href={`mailto:${SITE.emailPrimary}`} className="font-semibold text-cyan hover:underline">
+              <a href={`mailto:${SITE.emailPrimary}`} className="font-semibold text-[#D0CCD8] hover:underline">
                 {SITE.emailPrimary}
               </a>
               .

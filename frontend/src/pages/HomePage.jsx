@@ -105,19 +105,19 @@ export default function HomePage() {
             </div>
           </div>
           <div className="lg:col-span-6">
-            <p className="font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
+            <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
               Who We Are
             </p>
             <h2 className="mt-2.5 text-[24px] leading-tight font-extrabold text-white sm:text-[30px] lg:text-[34px]">
               Technology, Training &amp; Consulting Built for Real Impact
             </h2>
-            <p className="mt-4 text-[16px] leading-relaxed text-slate-200 sm:text-[17.5px] lg:text-[18.5px]">
+            <p className="mt-4 text-[16px] leading-relaxed text-white/90 sm:text-[17.5px] lg:text-[18.5px]">
               Headquartered in Udhagamandalam (Ooty), The Nilgiris, <strong className="text-white">{SITE.legalName}</strong>{' '}
               partners with businesses, startups, schools, colleges, and entrepreneurs across India and international
               markets — delivering Web Development, Mobile App Development, Graphic Design, Digital Marketing, SEO
               Services, AI Automation, and structured Education &amp; Training.
             </p>
-            <p className="mt-3.5 text-[16px] leading-relaxed text-slate-300 sm:text-[17.5px]">
+            <p className="mt-3.5 text-[16px] leading-relaxed text-[#D0CCD8] sm:text-[17.5px]">
               Built on 16+ years of combined team experience, we blend practical engineering with clear business
               strategy from ideation to execution.
             </p>
@@ -136,13 +136,13 @@ export default function HomePage() {
         <div className="gx-container">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <p className="font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
+              <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
                 Our Core Services
               </p>
               <h2 className="mt-2 text-[24px] leading-tight font-extrabold text-white sm:text-[30px] lg:text-[34px]">
                 End-to-End Digital Capabilities
               </h2>
-              <p className="mt-2.5 text-[16px] leading-relaxed text-slate-300 sm:text-[17.5px]">
+              <p className="mt-2.5 text-[16px] leading-relaxed text-[#D0CCD8] sm:text-[17.5px]">
                 Every engagement focuses on clarity, speed, security, and measurable business growth.
               </p>
             </div>
@@ -160,15 +160,15 @@ export default function HomePage() {
                 className="gx-purple-card gx-card-hover group flex min-h-[225px] flex-col justify-between rounded-xl p-6"
               >
                 <div>
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-cyan/12 text-cyan transition-colors duration-200 group-hover:bg-cyan group-hover:text-navy-deep">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-white/10 text-[#D0CCD8] transition-colors duration-200 group-hover:bg-[#2C0657] group-hover:text-white">
                     <DynamicIcon name={svc.icon} className="h-6 w-6" />
                   </span>
-                  <h3 className="mt-5 text-[19px] font-bold text-white transition-colors group-hover:text-cyan sm:text-[21px]">
+                  <h3 className="mt-5 text-[19px] font-bold text-white transition-colors group-hover:text-white sm:text-[21px]">
                     {svc.title}
                   </h3>
-                  <p className="mt-2 text-[15.5px] leading-relaxed text-slate-300 sm:text-[16.5px]">{svc.shortDesc}</p>
+                  <p className="mt-2 text-[15.5px] leading-relaxed text-[#D0CCD8] sm:text-[16.5px]">{svc.shortDesc}</p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1 font-heading text-[13.5px] font-bold tracking-wide text-cyan uppercase">
+                <span className="mt-5 inline-flex items-center gap-1 font-heading text-[13.5px] font-bold tracking-wide text-[#D0CCD8] uppercase">
                   Learn More
                   <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </span>
@@ -182,26 +182,26 @@ export default function HomePage() {
       <section className="py-14 text-white sm:py-16 lg:py-20">
         <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
-            <p className="font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
+            <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
               Technology &amp; Development
             </p>
             <h2 className="mt-2 text-[24px] leading-tight font-extrabold text-white sm:text-[30px] lg:text-[34px]">
               Engineered Platforms Ready to Scale
             </h2>
-            <p className="mt-4 text-[16px] leading-relaxed text-slate-200 sm:text-[17.5px]">
+            <p className="mt-4 text-[16px] leading-relaxed text-white/90 sm:text-[17.5px]">
               We architect responsive corporate websites, WooCommerce &amp; Shopify stores, custom APIs, multi-tenant SaaS
               applications, Flutter/React Native mobile apps, and practical AI workflow integrations.
             </p>
             <ul className="mt-6 grid grid-cols-1 gap-3.5 text-[16px] text-white sm:grid-cols-2 sm:text-[17px]">
               {PLATFORM_CAPABILITIES.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-3 border-b border-white/12 pb-2.5">
-                  <Icon className="h-5 w-5 shrink-0 text-cyan" aria-hidden="true" />
+                  <Icon className="h-5 w-5 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
                   <span>{label}</span>
                 </li>
               ))}
             </ul>
             <div className="mt-7 flex flex-wrap gap-3.5">
-              <Button to="/services/it-services" variant="cyan" size="lg">
+              <Button to="/services/it-services" variant="purple" size="lg">
                 Explore IT Services
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
@@ -227,17 +227,17 @@ export default function HomePage() {
       <section className="gx-section-alt py-14 sm:py-16 lg:py-20">
         <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="order-2 lg:order-1 lg:col-span-6">
-            <p className="font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
+            <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
               Education &amp; Training
             </p>
             <h2 className="mt-2 text-[24px] leading-tight font-extrabold text-white sm:text-[30px] lg:text-[34px]">
               Holistic Skill Development From School to Corporate Teams
             </h2>
-            <p className="mt-4 text-[16px] leading-relaxed text-slate-200 sm:text-[17.5px]">
+            <p className="mt-4 text-[16px] leading-relaxed text-white/90 sm:text-[17.5px]">
               Grexotix equips schools, students, colleges, educators, and corporate teams with structured programs
               blending academics, coding, AI literacy, emotional intelligence, communication, and leadership.
             </p>
-            <div className="mt-5 space-y-3 border-l-2 border-cyan pl-4 text-[16px] text-slate-200 sm:text-[17px]">
+            <div className="mt-5 space-y-3 border-l-2 border-white/20 pl-4 text-[16px] text-white/90 sm:text-[17px]">
               <p><strong className="text-white">Schools &amp; Students:</strong> Grade-wise STEM, coding, life skills &amp; leadership development.</p>
               <p><strong className="text-white">Faculty Empowerment (FDP):</strong> Digital classroom tools, NEP alignment &amp; modern pedagogy.</p>
               <p><strong className="text-white">Colleges &amp; Corporate Teams:</strong> Placement readiness, upskilling workshops &amp; leadership tracks.</p>
@@ -285,7 +285,7 @@ export default function HomePage() {
             <h2 className="mt-2 text-[24px] leading-tight font-extrabold text-white sm:text-[30px] lg:text-[34px]">
               Campus to Corporate (C2C)
             </h2>
-            <p className="mt-3.5 text-[16px] leading-relaxed text-slate-200 sm:text-[17.5px]">
+            <p className="mt-3.5 text-[16px] leading-relaxed text-white/90 sm:text-[17.5px]">
               15 practical, industry-oriented training programs organized across five focused tracks — available
               on-campus, online, or hybrid for colleges, corporates, schools, and communities.
             </p>
@@ -293,7 +293,7 @@ export default function HomePage() {
               {C2C_CATEGORIES.map((cat) => (
                 <span
                   key={cat.id}
-                  className="rounded-md border border-white/18 bg-white/6 px-3.5 py-1.5 font-heading text-[13.5px] font-semibold text-slate-100 sm:text-[14.5px]"
+                  className="rounded-md border border-white/18 bg-white/6 px-3.5 py-1.5 font-heading text-[13.5px] font-semibold text-white sm:text-[14.5px]"
                 >
                   {cat.title}
                 </span>
@@ -316,37 +316,37 @@ export default function HomePage() {
       <section className="gx-section-alt py-14 sm:py-16 lg:py-20">
         <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
-            <p className="font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
+            <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
               Research &amp; Development
             </p>
             <h2 className="mt-2 text-[24px] leading-tight font-extrabold text-white sm:text-[30px] lg:text-[34px]">
               Grexotix Innovation Lab
             </h2>
-            <p className="mt-3.5 text-[16px] leading-relaxed text-slate-300 sm:text-[17.5px]">
+            <p className="mt-3.5 text-[16px] leading-relaxed text-[#D0CCD8] sm:text-[17.5px]">
               Where evidence-based pedagogy meets applied emerging technology research.
             </p>
             <div className="mt-6 divide-y divide-white/12 border-y border-white/12">
               <Link to="/education-research" className="group flex items-center justify-between py-5 transition-colors hover:bg-white/[0.03] px-2 rounded-lg">
                 <div>
-                  <h3 className="text-[19px] font-bold text-white transition-colors group-hover:text-cyan sm:text-[21px]">
+                  <h3 className="text-[19px] font-bold text-white transition-colors group-hover:text-white sm:text-[21px]">
                     Education Research
                   </h3>
-                  <p className="mt-1 text-[15.5px] text-slate-300 sm:text-[16.5px]">
+                  <p className="mt-1 text-[15.5px] text-[#D0CCD8] sm:text-[16.5px]">
                     Curriculum design, experiential pedagogy, assessment &amp; global benchmarks.
                   </p>
                 </div>
-                <ChevronRight className="h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-cyan" aria-hidden="true" />
+                <ChevronRight className="h-5 w-5 shrink-0 text-[#D0CCD8]/80 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white" aria-hidden="true" />
               </Link>
               <Link to="/technology-research" className="group flex items-center justify-between py-5 transition-colors hover:bg-white/[0.03] px-2 rounded-lg">
                 <div>
-                  <h3 className="text-[19px] font-bold text-white transition-colors group-hover:text-cyan sm:text-[21px]">
+                  <h3 className="text-[19px] font-bold text-white transition-colors group-hover:text-white sm:text-[21px]">
                     Technology Research
                   </h3>
-                  <p className="mt-1 text-[15.5px] text-slate-300 sm:text-[16.5px]">
+                  <p className="mt-1 text-[15.5px] text-[#D0CCD8] sm:text-[16.5px]">
                     AI, SaaS, RPA automation, IoT, robotics, data science &amp; cybersecurity.
                   </p>
                 </div>
-                <ChevronRight className="h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-cyan" aria-hidden="true" />
+                <ChevronRight className="h-5 w-5 shrink-0 text-[#D0CCD8]/80 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -368,18 +368,18 @@ export default function HomePage() {
         <div className="gx-container">
           <div className="gx-purple-card flex flex-col items-start justify-between gap-6 rounded-2xl p-8 lg:flex-row lg:items-center lg:p-10">
             <div className="max-w-3xl">
-              <p className="font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
+              <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
                 Our Products · Coming Soon
               </p>
               <h2 className="mt-2 text-[24px] font-extrabold text-white sm:text-[30px]">
                 Innovative Digital Products Under Development
               </h2>
-              <p className="mt-2.5 text-[16px] text-slate-200 sm:text-[17.5px]">
+              <p className="mt-2.5 text-[16px] text-white/90 sm:text-[17.5px]">
                 We are building digital solutions to simplify business operations, improve productivity and create better
                 digital experiences.
               </p>
             </div>
-            <Button to="/our-products" variant="cyan" size="lg">
+            <Button to="/our-products" variant="purple" size="lg">
               View Our Products
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
@@ -397,7 +397,7 @@ export default function HomePage() {
             <h2 className="mt-2 text-[24px] leading-tight font-extrabold text-white sm:text-[30px] lg:text-[34px]">
               Industry-Ready Career Courses
             </h2>
-            <p className="mt-2.5 text-[16px] text-slate-300 sm:text-[17.5px]">
+            <p className="mt-2.5 text-[16px] text-[#D0CCD8] sm:text-[17.5px]">
               Practical mentoring in Python, Web Apps, Digital Marketing, AI, Communicative English, Design Thinking,
               Agile, and Leadership.
             </p>
@@ -413,7 +413,7 @@ export default function HomePage() {
       <section className="py-14 sm:py-16 lg:py-20">
         <div className="gx-container">
           <div className="max-w-2xl">
-            <p className="font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
+            <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
               Why Choose Grexotix
             </p>
             <h2 className="mt-2 text-[24px] leading-tight font-extrabold text-white sm:text-[30px] lg:text-[34px]">
@@ -425,7 +425,7 @@ export default function HomePage() {
             {WHY_CHOOSE.map((w) => (
               <div key={w.title} className="border-b border-white/10 pb-6">
                 <h3 className="text-[20px] font-bold text-white sm:text-[22px]">{w.title}</h3>
-                <p className="mt-2 text-[16px] leading-relaxed text-slate-300 sm:text-[17.5px]">{w.desc}</p>
+                <p className="mt-2 text-[16px] leading-relaxed text-[#D0CCD8] sm:text-[17.5px]">{w.desc}</p>
               </div>
             ))}
           </div>
@@ -437,7 +437,7 @@ export default function HomePage() {
         <div className="gx-container">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
+              <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
                 Our Network
               </p>
               <h2 className="mt-2 text-[24px] leading-tight font-extrabold text-white sm:text-[30px] lg:text-[34px]">
@@ -461,7 +461,7 @@ export default function HomePage() {
         <div className="gx-container">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
+              <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
                 Verified Reviews
               </p>
               <h2 className="mt-2 text-[24px] leading-tight font-extrabold text-white sm:text-[30px] lg:text-[34px]">
@@ -478,7 +478,7 @@ export default function HomePage() {
                 <p className="font-heading font-bold text-white">
                   {GOOGLE_REVIEWS_SUMMARY.score} / {GOOGLE_REVIEWS_SUMMARY.outOf} on Google
                 </p>
-                <p className="text-xs text-slate-300">{GOOGLE_REVIEWS_SUMMARY.totalReviews} verified reviews</p>
+                <p className="text-xs text-[#D0CCD8]">{GOOGLE_REVIEWS_SUMMARY.totalReviews} verified reviews</p>
               </div>
             </div>
           </div>
@@ -495,14 +495,14 @@ export default function HomePage() {
                       <Star key={i} className="h-4 w-4 fill-amber-400" aria-hidden="true" />
                     ))}
                   </div>
-                  <span className="text-[13px] font-medium text-slate-300">{item.source}</span>
+                  <span className="text-[13px] font-medium text-[#D0CCD8]">{item.source}</span>
                 </div>
-                <blockquote className="mt-4 flex-1 text-[16px] leading-relaxed text-slate-200 sm:text-[17px]">
+                <blockquote className="mt-4 flex-1 text-[16px] leading-relaxed text-white/90 sm:text-[17px]">
                   “{item.quote}”
                 </blockquote>
                 <figcaption className="mt-5 border-t border-white/12 pt-4">
                   <p className="font-heading text-[17px] font-bold text-white">{item.name}</p>
-                  <p className="text-[13.5px] text-slate-300">{item.role}</p>
+                  <p className="text-[13.5px] text-[#D0CCD8]">{item.role}</p>
                 </figcaption>
               </figure>
             ))}
