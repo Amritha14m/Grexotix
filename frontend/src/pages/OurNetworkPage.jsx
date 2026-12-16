@@ -2,7 +2,6 @@ import { ArrowRight, ExternalLink, Globe, Handshake } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/ui/PageHero';
 import Button from '../components/ui/Button';
-import ClientLogoCarousel from '../components/ClientLogoCarousel';
 import CtaBanner from '../components/CtaBanner';
 import { TechBrandLogo } from '../components/BrandIcons';
 import { CLIENTS, OUR_ASSOCIATES, TECH_ECOSYSTEM } from '../data/site';
@@ -62,12 +61,6 @@ export default function OurNetworkPage() {
               </div>
             ))}
           </div>
-
-          <p className="mt-4 text-xs text-body-muted">
-            All product names and trademarks belong to their respective owners. Displayed strictly to represent
-            technology platforms supported in Grexotix deliverables, without implying official endorsement or certified
-            partnership status.
-          </p>
         </div>
       </section>
 
@@ -129,8 +122,25 @@ export default function OurNetworkPage() {
             </p>
           </div>
 
-          <div className="mt-8">
-            <ClientLogoCarousel clients={CLIENTS} label="Prestigious clients carousel" />
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+            {CLIENTS.map((client) => (
+              <div
+                key={client.name}
+                className="flex h-36 flex-col items-center justify-center rounded-xl border border-border-subtle bg-white px-4 py-5 text-center sm:h-40 sm:px-6"
+              >
+                <div className="flex h-20 w-full items-center justify-center sm:h-22">
+                  <img
+                    src={client.logo}
+                    alt={client.name}
+                    className="max-h-18 max-w-full object-contain sm:max-h-20"
+                    loading="lazy"
+                  />
+                </div>
+                <p className="mt-2.5 font-heading text-xs font-semibold text-body-muted sm:text-[13px]">
+                  {client.name}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

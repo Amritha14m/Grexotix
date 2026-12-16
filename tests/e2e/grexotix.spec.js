@@ -143,16 +143,25 @@ test('Workflow 1: Website visitor explores hero, Services, Campus to Corporate, 
   await expect(page.getByText(/enquiry submitted successfully/i)).toBeVisible();
   await expect(page.getByText(/Ref:\s*CNT-261215-E2E101/)).toBeVisible();
 
-  // Verify Our Network shows Global Collaboration, Our Associates, then Prestigious Clients (no Astralcode/IT Infostar)
+  // Verify Our Network shows Global Collaboration (no disclaimer), Our Associates, and static 24-logo Prestigious Clients grid
   await page.goto('/our-network');
   await expect(page.getByRole('heading', { name: /our global collaboration/i })).toBeVisible();
+  await expect(page.getByText(/all product names and trademarks/i)).toHaveCount(0);
   await expect(page.getByRole('heading', { name: /our associates/i })).toBeVisible();
   await expect(page.getByRole('heading', { name: /prestigious clients/i })).toBeVisible();
+  await expect(page.getByRole('button', { name: /next client logos/i })).toHaveCount(0);
   await expect(page.getByText(/astralcode/i)).toHaveCount(0);
   await expect(page.getByText(/it infostar/i)).toHaveCount(0);
   await expect(page.getByAltText('Tally Globe')).toBeVisible();
   await expect(page.getByAltText('Omni Books')).toBeVisible();
-  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'launch-network-1440.png'), fullPage: true });
+  await expect(page.locator('#prestigious-clients img')).toHaveCount(24);
+  await assertNoBrokenImages(page);
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'network-grid-1440.png'), fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  const netMobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+  expect(netMobileOverflow).toBe(false);
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'network-grid-mobile-390.png'), fullPage: true });
+  await page.setViewportSize({ width: 1440, height: 900 });
 
   // Verify Our Achievement, VSR, and Client Testimonials routes
   await page.goto('/our-achievement');

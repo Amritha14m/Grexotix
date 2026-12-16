@@ -137,7 +137,7 @@ describe('New pages: Our Achievement, VSR, Client Testimonials, Our Network', ()
     expect(screen.getByText(/corporate client testimonials/i)).toBeInTheDocument();
   });
 
-  test('OurNetworkPage shows Global Collaboration, Our Associates, then Prestigious Clients in order', () => {
+  test('OurNetworkPage shows Global Collaboration (no disclaimer), Our Associates, then static Prestigious Clients grid', () => {
     renderWithRouter(<OurNetworkPage />, '/our-network');
     const h2s = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(h2s.slice(0, 3)).toEqual([
@@ -145,10 +145,13 @@ describe('New pages: Our Achievement, VSR, Client Testimonials, Our Network', ()
       'Our Associates',
       'Prestigious Clients',
     ]);
+    expect(screen.queryByText(/all product names and trademarks/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /next client logos/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/astralcode/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/it infostar/i)).not.toBeInTheDocument();
     expect(screen.getByAltText('Tally Globe')).toBeInTheDocument();
     expect(screen.getByAltText('Omni Books')).toBeInTheDocument();
+    expect(screen.getByAltText('Mysa')).toBeInTheDocument();
     ['Google', 'Microsoft', 'AWS', 'Oracle', 'Shopify'].forEach((brand) => {
       expect(screen.getByLabelText(brand)).toBeInTheDocument();
     });
