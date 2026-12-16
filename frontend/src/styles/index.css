@@ -34,13 +34,18 @@
   --gx-body: #263449;
   --gx-purple: #7B0A7B;
 
-  /* Central dark-purple gradient tokens derived strictly from existing #7B0A7B, #08172F & #101F3D */
-  --gx-purple-deep: color-mix(in srgb, var(--gx-purple) 38%, var(--gx-navy-deep));
-  --gx-purple-rich: color-mix(in srgb, var(--gx-purple) 54%, var(--gx-navy-deep));
-  --gx-purple-surface: color-mix(in srgb, var(--gx-purple) 26%, rgba(16, 31, 61, 0.62));
-  --gx-purple-border: rgba(255, 255, 255, 0.14);
-  --gx-purple-gradient: linear-gradient(135deg, var(--gx-purple-rich) 0%, var(--gx-purple-deep) 52%, var(--gx-navy) 100%);
-  --gx-purple-page-gradient: linear-gradient(180deg, var(--gx-purple-rich) 0%, var(--gx-purple-deep) 44%, var(--gx-navy) 100%);
+  /* Exact Grexotix dark-purple gradient tokens */
+  --grexotix-purple-start: #060024;
+  --grexotix-purple-middle: #140034;
+  --grexotix-purple-end: #200142;
+  --gx-purple-gradient: linear-gradient(
+    110deg,
+    var(--grexotix-purple-start) 0%,
+    var(--grexotix-purple-middle) 48%,
+    var(--grexotix-purple-end) 100%
+  );
+  --gx-purple-surface: rgba(32, 1, 66, 0.44);
+  --gx-purple-border: rgba(255, 255, 255, 0.12);
 }
 
 @layer base {
@@ -104,7 +109,7 @@
 }
 
 .gx-purple-page {
-  background: var(--gx-purple-page-gradient);
+  background: var(--gx-purple-gradient);
 }
 
 .gx-purple-card {
