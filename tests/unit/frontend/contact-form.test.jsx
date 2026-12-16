@@ -13,7 +13,7 @@ function renderContact() {
 }
 
 describe('ContactPage and EnquiryForm', () => {
-  test('renders Google Maps iframe, directions link, and official contact details', () => {
+  test('renders Google Maps iframe, removes Get Directions & Chat on WhatsApp, shows Follow Us icons including unlinked YouTube', () => {
     renderContact();
     const mapFrame = screen.getByTitle(/grexotix edutech llp location/i);
     expect(mapFrame).toHaveAttribute('src', expect.stringContaining('maps.google.com'));
@@ -21,6 +21,13 @@ describe('ContactPage and EnquiryForm', () => {
       'href',
       expect.stringContaining('google.com/maps/search'),
     );
+    expect(screen.queryByRole('link', { name: /get directions/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /chat on whatsapp/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Facebook' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'LinkedIn' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Instagram' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /youtube/i })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /youtube/i })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /info@grexotix\.com/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /\+91-9345 389 135/i })).toBeInTheDocument();
   });

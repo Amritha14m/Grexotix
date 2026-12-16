@@ -1,16 +1,31 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpenCheck, ChevronRight, Cpu } from 'lucide-react';
+import { ArrowRight, BookOpenCheck, Cpu } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/ui/PageHero';
 import CtaBanner from '../components/CtaBanner';
 import { assetUrl } from '../utils/assetUrl';
+
+const LAB_WINGS = [
+  {
+    title: 'Innovation Lab for Education Research',
+    desc: 'Evidence-based tracks modernizing curriculum design, experiential pedagogy, competency assessment, faculty empowerment, and global educational benchmarks.',
+    icon: BookOpenCheck,
+    to: '/education-research',
+  },
+  {
+    title: 'Innovation Lab for Technology Research',
+    desc: 'Applied research domains spanning AI, SaaS, RPA automation, IoT, robotics, data science, cybersecurity, cloud systems, and sustainable green technology.',
+    icon: Cpu,
+    to: '/technology-research',
+  },
+];
 
 export default function InnovationLabPage() {
   return (
     <>
       <Seo
         title="Innovation Lab — Education & Technology Research"
-        description="Grexotix Innovation Lab pioneers modern Pre-KG to Grade 12 education research alongside hands-on technology R&D in AI, SaaS, automation, IoT, robotics, and EdTech."
+        description="Grexotix Innovation Lab pioneers modern education research alongside hands-on technology R&D in AI, SaaS, automation, IoT, robotics, and EdTech."
         path="/innovation-lab"
         image="/images/photos/innovation-lab.jpg"
       />
@@ -18,62 +33,53 @@ export default function InnovationLabPage() {
         eyebrow="Research & Development"
         title="Grexotix"
         highlight="Innovation Lab"
-        description="A hub where research-based pedagogy meets next-generation technology exploration — turning bold ideas into practical, measurable solutions."
+        description="A hub where research-based pedagogy meets applied technology exploration — turning bold ideas into practical, measurable solutions."
         breadcrumbs={[{ label: 'Innovation Lab' }]}
       />
 
-      <section className="bg-white py-11 sm:py-14">
-        <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+      <section className="bg-brand-background py-12 sm:py-16">
+        <div className="gx-container">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+            {LAB_WINGS.map((wing) => {
+              const Icon = wing.icon;
+              return (
+                <div
+                  key={wing.title}
+                  className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-brand-lavender/70 p-8 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary/50 hover:bg-white hover:shadow-[var(--shadow-card-hover)] sm:p-10"
+                >
+                  <div>
+                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-brand-primary text-white">
+                      <Icon className="h-7 w-7" aria-hidden="true" />
+                    </span>
+                    <h2 className="mt-6 text-[24px] leading-snug font-extrabold text-brand-dark sm:text-[28px]">
+                      {wing.title}
+                    </h2>
+                    <p className="mt-3 text-[15.5px] leading-relaxed text-body-muted sm:text-[16.5px]">
+                      {wing.desc}
+                    </p>
+                  </div>
+
+                  <div className="mt-8">
+                    <Link
+                      to={wing.to}
+                      className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-5 py-2.5 font-heading text-sm font-bold text-white transition-colors hover:bg-brand-primary-hover"
+                    >
+                      Explore More
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-10 overflow-hidden rounded-2xl border border-border-subtle bg-white">
             <img
               src={assetUrl('/images/photos/innovation-lab.jpg')}
               alt="Students and researchers prototyping in the Grexotix Innovation Lab"
-              className="aspect-[16/10] w-full rounded-2xl border border-border-subtle object-cover shadow-[var(--shadow-card)]"
+              className="aspect-[21/9] w-full object-cover"
+              loading="lazy"
             />
-          </div>
-          <div className="lg:col-span-6">
-            <h2 className="text-[26px] leading-tight font-extrabold text-navy sm:text-[34px]">Two Integrated Research Wings</h2>
-            <p className="mt-3 text-[16px] leading-relaxed text-body-muted">
-              Grexotix Innovation Lab bridges classroom learning and real-world engineering. Researchers, educators, and
-              students collaborate across two specialized modules to prototype future-ready models.
-            </p>
-            <div className="mt-6 space-y-4">
-              <Link
-                to="/education-research"
-                className="group flex items-start gap-4 rounded-xl border border-border-subtle bg-surface-light p-5 transition-all hover:border-cyan/60 hover:bg-white hover:shadow-sm"
-              >
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy text-cyan">
-                  <BookOpenCheck className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div className="flex-1">
-                  <h3 className="text-lg font-bold text-navy group-hover:text-brand-blue">Education Research</h3>
-                  <p className="mt-1 text-sm text-body-muted">
-                    Evidence-based tracks modernizing curriculum, pedagogy, competency assessment, and global benchmarking for Pre-KG to Grade 12.
-                  </p>
-                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-brand-blue">
-                    Explore Tracks <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
-
-              <Link
-                to="/technology-research"
-                className="group flex items-start gap-4 rounded-xl border border-border-subtle bg-surface-light p-5 transition-all hover:border-cyan/60 hover:bg-white hover:shadow-sm"
-              >
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan/20 text-navy">
-                  <Cpu className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div className="flex-1">
-                  <h3 className="text-lg font-bold text-navy group-hover:text-brand-blue">Technology Research</h3>
-                  <p className="mt-1 text-sm text-body-muted">
-                    Hands-on domains spanning AI, SaaS, RPA automation, IoT, robotics, data science, cybersecurity, cloud, AR/VR, and green tech.
-                  </p>
-                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-brand-blue">
-                    Explore Domains <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
-            </div>
           </div>
         </div>
       </section>

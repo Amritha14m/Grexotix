@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, Menu, X } from 'lucide-react';
 import { NAVIGATION, SITE } from '../data/site';
-import Button from './ui/Button';
 
 export default function Header() {
   const { pathname } = useLocation();
   const [openDropdown, setOpenDropdown] = useState(null);
+  const [openSubMenu, setOpenSubMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(null);
+  const [mobileSubExpanded, setMobileSubExpanded] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef(null);
   const hoverOpenedRef = useRef({ label: null, at: 0 });
 
   useEffect(() => {
     setOpenDropdown(null);
+    setOpenSubMenu(null);
     setMobileOpen(false);
   }, [pathname]);
 
@@ -28,11 +30,13 @@ export default function Header() {
     const onClickOutside = (e) => {
       if (navRef.current && !navRef.current.contains(e.target)) {
         setOpenDropdown(null);
+        setOpenSubMenu(null);
       }
     };
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         setOpenDropdown(null);
+        setOpenSubMenu(null);
         setMobileOpen(false);
       }
     };
@@ -47,7 +51,13 @@ export default function Header() {
   const isGroupActive = (item) => {
     if (pathname === item.to) return true;
     if (item.dropdown) {
-      return item.dropdown.some((sub) => pathname === sub.to || (sub.to !== '/' && pathname.startsWith(`${sub.to}/`)));
+      return item.dropdown.some((sub) => {
+        if (pathname === sub.to || (sub.to !== '/' && pathname.startsWith(`${sub.to}/`))) return true;
+        if (sub.children) {
+          return sub.children.some((c) => pathname === c.to || pathname.startsWith(`${c.to}/`));
+        }
+        return false;
+      });
     }
     if (item.to !== '/' && pathname.startsWith(`${item.to}/`)) return true;
     return false;
@@ -56,12 +66,14 @@ export default function Header() {
   return (
     <header
       ref={navRef}
-      className={`sticky top-0 z-50 border-b bg-white/92 backdrop-blur-md transition-shadow duration-200 ${
-        scrolled ? 'border-border-subtle shadow-[var(--shadow-header)]' : 'border-slate-100/90 shadow-[0_1px_8px_rgba(8,23,47,0.05)]'
+      className={`sticky top-0 z-50 border-b bg-white transition-shadow duration-200 ${
+        scrolled
+          ? 'border-border-subtle shadow-[var(--shadow-header)]'
+          : 'border-border-subtle/80'
       }`}
     >
-      <div className="mx-auto flex h-[78px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex shrink-0 items-center pr-2" aria-label="Grexotix Edutech LLP Home">
+      <div className="gx-container flex h-[76px] items-center justify-between gap-2 lg:gap-4">
+        <Link to="/" className="flex shrink-0 items-center pr-1" aria-label="Grexotix Edutech LLP Home">
           <img
             src={SITE.logo}
             alt="Grexotix — Enhancing Innovation"
@@ -71,13 +83,12 @@ export default function Header() {
           />
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 xl:flex 2xl:gap-1">
+        {/* Desktop Navigation — 11 items matching official Grexotix structure */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-0 xl:flex 2xl:gap-0.5">
           {NAVIGATION.map((item) => {
             const active = isGroupActive(item);
             if (item.dropdown) {
               const isOpen = openDropdown === item.label;
-              const isMega = item.dropdown.length > 8;
               return (
                 <div
                   key={item.label}
@@ -86,11 +97,13 @@ export default function Header() {
                     if (openDropdown !== item.label) {
                       hoverOpenedRef.current = { label: item.label, at: Date.now() };
                       setOpenDropdown(item.label);
+                      setOpenSubMenu(null);
                     }
                   }}
                   onMouseLeave={() => {
                     hoverOpenedRef.current = { label: null, at: 0 };
                     setOpenDropdown(null);
+                    setOpenSubMenu(null);
                   }}
                 >
                   <button
@@ -108,61 +121,103 @@ export default function Header() {
                       }
                       hoverOpenedRef.current = { label: null, at: 0 };
                       setOpenDropdown(isOpen ? null : item.label);
+                      setOpenSubMenu(null);
                     }}
-                    className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors 2xl:px-2.5 2xl:text-[15px] ${
-                      active ? 'text-brand-blue' : 'text-navy hover:text-brand-blue'
+                    className={`inline-flex cursor-pointer items-center gap-0.5 rounded-md px-2 py-2 font-heading text-[12.5px] font-semibold whitespace-nowrap transition-colors 2xl:gap-1 2xl:px-2.5 2xl:text-[13.5px] ${
+                      active
+                        ? 'text-brand-primary'
+                        : 'text-brand-dark hover:text-brand-primary'
                     }`}
                   >
                     <span>{item.label}</span>
                     <ChevronDown
-                      className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180 text-cyan-dark' : ''}`}
+                      className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-brand-primary' : ''
+                      }`}
                       aria-hidden="true"
                     />
                   </button>
                   {active && (
-                    <span className="pointer-events-none absolute right-2.5 bottom-0 left-2.5 h-0.5 rounded-full bg-cyan" />
+                    <span className="pointer-events-none absolute right-2 bottom-0 left-2 h-0.5 bg-brand-primary" />
                   )}
 
                   {isOpen && (
-                    <div
-                      role="menu"
-                      className={`absolute top-full left-1/2 z-50 -translate-x-1/2 pt-2 ${
-                        isMega ? 'w-[540px]' : 'w-[300px]'
-                      }`}
-                    >
-                      <div className="gx-glass-dropdown rounded-xl p-2.5">
-                        <div className={isMega ? 'grid grid-cols-2 gap-1' : 'flex flex-col gap-0.5'}>
-                          {item.dropdown.map((sub) => (
+                    <div role="menu" className="absolute top-full left-0 z-50 w-[235px] pt-2">
+                      <div className="gx-glass-dropdown rounded-lg py-1.5">
+                        {item.dropdown.map((sub) => {
+                          if (sub.children && sub.children.length > 0) {
+                            const subOpen = openSubMenu === sub.label;
+                            return (
+                              <div
+                                key={sub.label}
+                                className="relative"
+                                onMouseEnter={() => setOpenSubMenu(sub.label)}
+                                onMouseLeave={() => setOpenSubMenu(null)}
+                              >
+                                <div className="flex items-center">
+                                  <NavLink
+                                    to={sub.to}
+                                    role="menuitem"
+                                    className={({ isActive }) =>
+                                      `flex flex-1 items-center justify-between px-4 py-2.5 text-[13.5px] font-semibold transition-colors ${
+                                        isActive
+                                          ? 'bg-brand-lavender text-brand-primary'
+                                          : 'text-brand-dark hover:bg-brand-lavender/60 hover:text-brand-primary'
+                                      }`
+                                    }
+                                  >
+                                    <span>{sub.label}</span>
+                                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-body-muted" aria-hidden="true" />
+                                  </NavLink>
+                                </div>
+
+                                {subOpen && (
+                                  <div
+                                    role="menu"
+                                    aria-label={`${sub.label} submenu`}
+                                    className="absolute top-0 left-full z-50 w-[245px] pl-1"
+                                  >
+                                    <div className="gx-glass-dropdown rounded-lg py-1.5">
+                                      {sub.children.map((child) => (
+                                        <NavLink
+                                          key={child.to}
+                                          to={child.to}
+                                          role="menuitem"
+                                          className={({ isActive }) =>
+                                            `block px-4 py-2 text-[13px] font-medium transition-colors ${
+                                              isActive
+                                                ? 'bg-brand-lavender font-semibold text-brand-primary'
+                                                : 'text-brand-charcoal hover:bg-brand-lavender/60 hover:text-brand-primary'
+                                            }`
+                                          }
+                                        >
+                                          {child.label}
+                                        </NavLink>
+                                      ))}
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          }
+
+                          return (
                             <NavLink
                               key={sub.to + sub.label}
                               to={sub.to}
                               role="menuitem"
                               className={({ isActive }) =>
-                                `group rounded-lg px-3 py-2 transition-colors ${
+                                `block px-4 py-2.5 text-[13.5px] font-semibold transition-colors ${
                                   isActive
-                                    ? 'bg-cyan/10 text-navy'
-                                    : sub.highlight
-                                      ? 'bg-navy/[0.04] hover:bg-cyan/10'
-                                      : 'hover:bg-surface-light'
+                                    ? 'bg-brand-lavender text-brand-primary'
+                                    : 'text-brand-dark hover:bg-brand-lavender/60 hover:text-brand-primary'
                                 }`
                               }
                             >
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="text-[13px] font-semibold text-navy group-hover:text-brand-blue">
-                                  {sub.label}
-                                </span>
-                                {sub.highlight && (
-                                  <span className="rounded bg-cyan/20 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-navy uppercase">
-                                    Flagship
-                                  </span>
-                                )}
-                              </div>
-                              {sub.description && (
-                                <p className="mt-0.5 text-[11.5px] leading-snug text-body-muted">{sub.description}</p>
-                              )}
+                              {sub.label}
                             </NavLink>
-                          ))}
-                        </div>
+                          );
+                        })}
                       </div>
                     </div>
                   )}
@@ -175,8 +230,10 @@ export default function Header() {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `relative rounded-md px-2 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors 2xl:px-2.5 2xl:text-[15px] ${
-                    isActive ? 'text-brand-blue' : 'text-navy hover:text-brand-blue'
+                  `relative rounded-md px-2 py-2 font-heading text-[12.5px] font-semibold whitespace-nowrap transition-colors 2xl:px-2.5 2xl:text-[13.5px] ${
+                    isActive
+                      ? 'text-brand-primary'
+                      : 'text-brand-dark hover:text-brand-primary'
                   }`
                 }
               >
@@ -184,29 +241,23 @@ export default function Header() {
                   <>
                     {item.label}
                     {isActive && (
-                      <span className="pointer-events-none absolute right-2.5 bottom-0 left-2.5 h-0.5 rounded-full bg-cyan" />
+                      <span className="pointer-events-none absolute right-2 bottom-0 left-2 h-0.5 bg-brand-primary" />
                     )}
                   </>
                 )}
               </NavLink>
             );
           })}
-
-          <div className="ml-1.5 pl-2 border-l border-border-subtle 2xl:ml-2 2xl:pl-3">
-            <Button to="/register-for-events" variant="primary" size="sm" className="text-[13.5px] 2xl:text-[15px]">
-              Register for Events
-            </Button>
-          </div>
         </nav>
 
-        {/* Mobile / Tablet Trigger (Register button removed from mobile bar per management feedback) */}
+        {/* Mobile / Tablet Trigger */}
         <div className="flex items-center xl:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-border-subtle bg-white/85 text-navy backdrop-blur-sm transition-colors hover:bg-surface-light"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-border-subtle bg-white text-brand-dark transition-colors hover:bg-brand-lavender/60"
           >
             {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
@@ -217,41 +268,96 @@ export default function Header() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="gx-glass-dropdown max-h-[calc(100vh-74px)] overflow-y-auto px-4 pb-6 pt-3 xl:hidden"
+          className="max-h-[calc(100vh-76px)] overflow-y-auto border-t border-border-subtle bg-white px-4 pb-6 pt-2 shadow-lg xl:hidden"
         >
-          <div className="mx-auto max-w-2xl divide-y divide-slate-100">
+          <div className="mx-auto max-w-2xl divide-y divide-border-subtle/70">
             {NAVIGATION.map((item) => {
               if (item.dropdown) {
                 const expanded = mobileExpanded === item.label;
                 return (
-                  <div key={item.label} className="py-1.5">
+                  <div key={item.label} className="py-1">
                     <button
                       type="button"
                       aria-expanded={expanded}
-                      onClick={() => setMobileExpanded(expanded ? null : item.label)}
-                      className="flex w-full cursor-pointer items-center justify-between py-2 text-left text-[15px] font-semibold text-navy"
+                      onClick={() => {
+                        setMobileExpanded(expanded ? null : item.label);
+                        setMobileSubExpanded(null);
+                      }}
+                      className="flex w-full cursor-pointer items-center justify-between py-2.5 text-left font-heading text-[15px] font-semibold text-brand-dark"
                     >
                       <span>{item.label}</span>
                       <ChevronDown
-                        className={`h-4 w-4 text-body-muted transition-transform ${expanded ? 'rotate-180 text-cyan-dark' : ''}`}
+                        className={`h-4 w-4 text-body-muted transition-transform ${
+                          expanded ? 'rotate-180 text-brand-primary' : ''
+                        }`}
                         aria-hidden="true"
                       />
                     </button>
                     {expanded && (
-                      <div className="mt-1 mb-2 grid grid-cols-1 gap-1 pl-3 sm:grid-cols-2">
-                        {item.dropdown.map((sub) => (
-                          <NavLink
-                            key={sub.to + sub.label}
-                            to={sub.to}
-                            className={({ isActive }) =>
-                              `rounded-lg px-3 py-2 text-sm ${
-                                isActive ? 'bg-cyan/10 font-semibold text-navy' : 'text-body hover:bg-surface-light'
-                              }`
-                            }
-                          >
-                            {sub.label}
-                          </NavLink>
-                        ))}
+                      <div className="mb-2 space-y-1 pl-3">
+                        {item.dropdown.map((sub) => {
+                          if (sub.children && sub.children.length > 0) {
+                            const subExp = mobileSubExpanded === sub.label;
+                            return (
+                              <div key={sub.label} className="rounded-md bg-brand-background">
+                                <div className="flex items-center justify-between">
+                                  <NavLink
+                                    to={sub.to}
+                                    className="flex-1 px-3 py-2 text-sm font-semibold text-brand-dark hover:text-brand-primary"
+                                  >
+                                    {sub.label}
+                                  </NavLink>
+                                  <button
+                                    type="button"
+                                    aria-label={`Toggle ${sub.label} items`}
+                                    aria-expanded={subExp}
+                                    onClick={() => setMobileSubExpanded(subExp ? null : sub.label)}
+                                    className="cursor-pointer p-2 text-body-muted hover:text-brand-primary"
+                                  >
+                                    <ChevronDown
+                                      className={`h-4 w-4 transition-transform ${subExp ? 'rotate-180' : ''}`}
+                                      aria-hidden="true"
+                                    />
+                                  </button>
+                                </div>
+                                {subExp && (
+                                  <div className="grid grid-cols-1 gap-0.5 border-t border-border-subtle/60 px-3 py-1.5 sm:grid-cols-2">
+                                    {sub.children.map((child) => (
+                                      <NavLink
+                                        key={child.to}
+                                        to={child.to}
+                                        className={({ isActive }) =>
+                                          `rounded px-2.5 py-2 text-[13.5px] ${
+                                            isActive
+                                              ? 'bg-brand-lavender font-semibold text-brand-primary'
+                                              : 'text-body hover:bg-brand-lavender/50'
+                                          }`
+                                        }
+                                      >
+                                        {child.label}
+                                      </NavLink>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          }
+                          return (
+                            <NavLink
+                              key={sub.to + sub.label}
+                              to={sub.to}
+                              className={({ isActive }) =>
+                                `block rounded-md px-3 py-2 text-sm font-medium ${
+                                  isActive
+                                    ? 'bg-brand-lavender font-semibold text-brand-primary'
+                                    : 'text-body hover:bg-brand-lavender/50'
+                                }`
+                              }
+                            >
+                              {sub.label}
+                            </NavLink>
+                          );
+                        })}
                       </div>
                     )}
                   </div>
@@ -262,21 +368,15 @@ export default function Header() {
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `block py-3 text-[15px] font-semibold ${isActive ? 'text-brand-blue' : 'text-navy'}`
+                    `block py-3 font-heading text-[15px] font-semibold ${
+                      isActive ? 'text-brand-primary' : 'text-brand-dark'
+                    }`
                   }
                 >
                   {item.label}
                 </NavLink>
               );
             })}
-          </div>
-          <div className="mx-auto mt-5 flex max-w-2xl flex-col gap-2.5 sm:flex-row">
-            <Button to="/register-for-events" variant="primary" className="w-full">
-              Register for Events
-            </Button>
-            <Button to="/contact-us" variant="navy" className="w-full">
-              Contact Us
-            </Button>
           </div>
         </nav>
       )}

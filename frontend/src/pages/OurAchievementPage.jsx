@@ -1,16 +1,18 @@
-import { ArrowRight, Award, ExternalLink, Info } from 'lucide-react';
+import { ArrowRight, Award, ExternalLink } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/ui/PageHero';
 import Button from '../components/ui/Button';
 import CtaBanner from '../components/CtaBanner';
 import { SITE } from '../data/site';
 
+const AWARD_URL = 'https://www.corporatevision-news.com/winners/grexotix-edutech-llp-2/';
+
 export default function OurAchievementPage() {
   return (
     <>
       <Seo
         title="Our Achievement — Media Innovator Awards 2026 & Milestones"
-        description="Explore verified milestones and award showcases of Grexotix Edutech LLP, including our dedicated Media Innovator Awards 2026 section."
+        description="Explore verified milestones and the Media Innovator Awards 2026 recognition listing for Grexotix Edutech LLP on Corporate Vision News."
         path="/our-achievement"
       />
 
@@ -25,11 +27,11 @@ export default function OurAchievementPage() {
         ]}
       />
 
-      {/* Verified Company Milestones — Glassmorphism */}
-      <section className="bg-surface-light py-11 sm:py-14">
+      {/* Verified Company Milestones */}
+      <section className="bg-brand-lavender/60 py-11 sm:py-14">
         <div className="gx-container">
           <div className="max-w-2xl">
-            <h2 className="text-[26px] leading-tight font-extrabold text-navy sm:text-[34px]">
+            <h2 className="text-[26px] leading-tight font-extrabold text-brand-dark sm:text-[34px]">
               Verified Milestones
             </h2>
             <p className="mt-2 text-[15.5px] text-body-muted sm:text-[17px]">
@@ -37,14 +39,14 @@ export default function OurAchievementPage() {
             </p>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {SITE.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="gx-glass-light rounded-2xl p-6 transition-shadow hover:shadow-[var(--shadow-card-hover)]"
+                className="rounded-xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)]"
               >
-                <p className="font-heading text-3xl font-extrabold text-brand-blue sm:text-4xl">{stat.value}</p>
-                <p className="mt-1.5 text-[16px] font-bold text-navy">{stat.label}</p>
+                <p className="font-heading text-3xl font-extrabold text-brand-primary sm:text-4xl">{stat.value}</p>
+                <p className="mt-1.5 font-heading text-[16px] font-bold text-brand-dark">{stat.label}</p>
                 <p className="mt-1 text-sm text-body-muted">{stat.detail}</p>
               </div>
             ))}
@@ -52,55 +54,56 @@ export default function OurAchievementPage() {
         </div>
       </section>
 
-      {/* Media Innovator Awards 2026 Showcase */}
-      <section id="media-innovator-awards-2026" className="border-t border-border-subtle bg-white py-12 sm:py-16">
+      {/* Media Innovator Awards 2026 Recognition */}
+      <section id="media-innovator-awards-2026" className="border-t border-border-subtle bg-brand-background py-12 sm:py-16">
         <div className="gx-container">
-          <div className="gx-cta-gradient overflow-hidden rounded-3xl p-7 text-white shadow-[0_24px_54px_-18px_rgba(8,23,47,0.45)] sm:p-10 lg:p-12">
+          <div className="gx-purple-gradient overflow-hidden rounded-2xl p-7 text-white sm:p-10 lg:p-12">
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <div className="gx-glass-dark flex flex-col items-center justify-center rounded-2xl p-8 text-center">
-                  <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan/15 text-cyan ring-1 ring-cyan/35">
+                <div className="gx-purple-card flex flex-col items-center justify-center rounded-xl p-8 text-center">
+                  <span className="inline-flex h-16 w-16 items-center justify-center rounded-xl bg-white/12 text-brand-teal-light">
                     <Award className="h-9 w-9" aria-hidden="true" />
                   </span>
-                  <p className="mt-4 font-heading text-sm font-bold tracking-[0.14em] text-cyan uppercase">
-                    Award Showcase
+                  <p className="mt-4 font-heading text-xs font-bold tracking-[0.14em] text-brand-teal-light uppercase">
+                    Corporate Vision News
                   </p>
                   <p className="mt-1.5 font-heading text-xl font-extrabold text-white">
                     Media Innovator Awards 2026
                   </p>
-                  <p className="mt-1 text-xs text-slate-300">Hosted by Corporate Vision Magazine</p>
+                  <p className="mt-1 text-xs text-brand-lavender/85">Grexotix Edutech LLP</p>
                 </div>
               </div>
 
               <div className="lg:col-span-8">
-                <p className="text-xs font-bold tracking-[0.16em] text-cyan uppercase sm:text-sm">
-                  Featured Program
+                <p className="font-heading text-xs font-bold tracking-[0.14em] text-brand-teal-light uppercase sm:text-sm">
+                  Award Recognition
                 </p>
                 <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[34px] lg:text-[38px]">
-                  Media Innovator Awards 2026
+                  <a
+                    href={AWARD_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex flex-wrap items-center gap-2.5 underline-offset-4 transition-colors hover:text-brand-teal-light hover:underline"
+                  >
+                    <span>Media Innovator Awards 2026</span>
+                    <ExternalLink className="h-6 w-6 shrink-0 text-brand-teal-light" aria-hidden="true" />
+                  </a>
                 </h2>
-                <p className="mt-3 text-[15.5px] leading-relaxed text-slate-200 sm:text-[17px]">
-                  The Media Innovator Awards, hosted annually by <strong>Corporate Vision Magazine</strong>, recognizes
-                  organizations and teams shaping digital media, communications, and creative innovation worldwide.
+                <p className="mt-4 text-[15.5px] leading-relaxed text-brand-lavender sm:text-[17px]">
+                  <strong>Grexotix Edutech LLP</strong> is listed under the{' '}
+                  <strong>Media Innovator Awards 2026</strong> winners directory published by{' '}
+                  <strong>Corporate Vision News</strong>. View the official winner listing for complete published
+                  details.
                 </p>
-
-                <div className="mt-5 flex items-start gap-3 rounded-xl border border-amber-300/35 bg-amber-500/10 p-4 text-sm text-amber-100 backdrop-blur-sm">
-                  <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
-                  <p>
-                    <strong>Recognition details pending management verification:</strong> Specific award category,
-                    citation text, and official badge artwork will be published here once confirmed with official
-                    supporting documentation from Grexotix management.
-                  </p>
-                </div>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <a
-                    href="https://www.corporatevision-news.com/awards/media-innovator-awards/"
+                    href={AWARD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-cyan px-5 py-3 text-sm font-bold text-navy-deep transition-colors hover:bg-[#19d6f2]"
+                    className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 font-heading text-sm font-bold text-brand-primary transition-colors hover:bg-brand-lavender"
                   >
-                    Official Award Program
+                    View Official Listing
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </a>
                   <Button to="/contact-us?type=General+Enquiry" variant="outlineLight">

@@ -1,51 +1,54 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #101F3D;
-  --color-navy-deep: #08172F;
-  --color-navy-soft: #182C54;
-  --color-cyan: #00C9E8;
-  --color-cyan-dark: #00A5BF;
-  --color-brand-blue: #168BC5;
-  --color-orange-cta: #F47721;
-  --color-orange-hover: #DC6210;
-  --color-surface-light: #F5F8FC;
-  --color-surface-muted: #ECF2F9;
-  --color-border-subtle: #DCE5F0;
-  --color-body: #263449;
-  --color-body-muted: #52627A;
-  --color-brand-purple: #7B0A7B;
+  /* Official Grexotix Brand Colour Palette */
+  --color-brand-primary: #81017E;
+  --color-brand-primary-hover: #640162;
+  --color-brand-dark: #3B123B;
+  --color-brand-lavender: #F2E8F3;
+  --color-brand-background: #FAF8FA;
+  --color-brand-charcoal: #24212A;
+  --color-brand-teal: #168C88;
+  --color-brand-teal-dark: #106A67;
+  --color-brand-teal-light: #7AD7D2;
 
-  --font-heading: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  /* Semantic tokens aligned strictly to the official palette */
+  --color-navy: #3B123B;
+  --color-navy-deep: #24212A;
+  --color-navy-soft: #5A1E59;
+  --color-cyan: #168C88;
+  --color-cyan-dark: #106A67;
+  --color-brand-blue: #81017E;
+  --color-orange-cta: #81017E;
+  --color-orange-hover: #640162;
+  --color-surface-light: #F2E8F3;
+  --color-surface-muted: #FAF8FA;
+  --color-border-subtle: #E2D4E4;
+  --color-body: #24212A;
+  --color-body-muted: #524B5A;
+  --color-brand-purple: #81017E;
 
-  --shadow-card: 0 4px 20px -4px rgba(8, 23, 47, 0.08);
-  --shadow-card-hover: 0 14px 36px -10px rgba(8, 23, 47, 0.16);
-  --shadow-header: 0 2px 16px -4px rgba(8, 23, 47, 0.09);
+  /* Official Typography: Montserrat headings/nav/buttons + Century Gothic body */
+  --font-heading: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-body: "Century Gothic", "Questrial", system-ui, -apple-system, sans-serif;
+
+  /* Clean corporate shadows (restrained, editorial) */
+  --shadow-card: 0 2px 12px -4px rgba(36, 33, 42, 0.08);
+  --shadow-card-hover: 0 8px 24px -8px rgba(59, 18, 59, 0.14);
+  --shadow-header: 0 2px 12px -4px rgba(36, 33, 42, 0.1);
 }
 
 :root {
-  --gx-navy: #101F3D;
-  --gx-navy-deep: #08172F;
-  --gx-cyan: #00C9E8;
-  --gx-blue: #168BC5;
-  --gx-orange: #F47721;
-  --gx-light: #F5F8FC;
-  --gx-body: #263449;
-  --gx-purple: #7B0A7B;
+  --brand-primary: #81017E;
+  --brand-dark: #3B123B;
+  --brand-lavender: #F2E8F3;
+  --brand-background: #FAF8FA;
+  --brand-charcoal: #24212A;
+  --brand-teal: #168C88;
+  --brand-gradient: linear-gradient(110deg, #3B123B 0%, #81017E 100%);
 
-  /* Exact Grexotix dark-purple gradient tokens */
-  --grexotix-purple-start: #060024;
-  --grexotix-purple-middle: #140034;
-  --grexotix-purple-end: #200142;
-  --gx-purple-gradient: linear-gradient(
-    110deg,
-    var(--grexotix-purple-start) 0%,
-    var(--grexotix-purple-middle) 48%,
-    var(--grexotix-purple-end) 100%
-  );
-  --gx-purple-surface: rgba(32, 1, 66, 0.44);
-  --gx-purple-border: rgba(255, 255, 255, 0.12);
+  --gx-surface-on-dark: rgba(255, 255, 255, 0.06);
+  --gx-border-on-dark: rgba(255, 255, 255, 0.16);
 }
 
 @layer base {
@@ -53,155 +56,81 @@
     scroll-behavior: smooth;
     font-family: var(--font-body);
     color: var(--color-body);
-    background-color: #ffffff;
+    background-color: var(--brand-background);
     overflow-x: clip;
   }
 
   body {
     overflow-x: clip;
+    background-color: var(--brand-background);
+  }
+
+  h1, h2, h3, h4, h5, h6,
+  nav,
+  button,
+  .font-heading {
+    font-family: var(--font-heading);
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
     letter-spacing: -0.02em;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cyan);
+    outline: 2px solid var(--brand-teal);
     outline-offset: 2px;
   }
 }
 
+/* Wider, balanced corporate container */
 .gx-container {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1500px;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: clamp(16px, 3vw, 48px);
 }
 
-@media (min-width: 640px) {
-  .gx-container {
-    padding-inline: 1.75rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .gx-container {
-    padding-inline: 2rem;
-  }
-}
-
-.gx-hero-surface {
-  background:
-    radial-gradient(circle at 82% 24%, rgba(0, 201, 232, 0.16), transparent 44%),
-    radial-gradient(circle at 12% 85%, rgba(22, 139, 197, 0.18), transparent 48%),
-    linear-gradient(135deg, #08172F 0%, #101F3D 58%, #0E254B 100%);
-}
-
-.gx-cta-gradient {
-  background:
-    radial-gradient(circle at 88% 50%, rgba(0, 201, 232, 0.25), transparent 42%),
-    linear-gradient(110deg, #08172F 0%, #101F3D 55%, #0D3C63 100%);
-}
-
-.gx-purple-gradient {
-  background: var(--gx-purple-gradient);
-}
-
+/* Unified Official Brand Gradient Surfaces */
+.gx-hero-surface,
+.gx-cta-gradient,
+.gx-purple-gradient,
 .gx-purple-page {
-  background: var(--gx-purple-gradient);
+  background: var(--brand-gradient);
 }
 
+/* Clean corporate panels on dark aubergine/plum gradient */
 .gx-purple-card {
-  background: var(--gx-purple-surface);
-  border: 1px solid var(--gx-purple-border);
-  box-shadow: 0 12px 32px -16px rgba(8, 23, 47, 0.55);
+  background: var(--gx-surface-on-dark);
+  border: 1px solid var(--gx-border-on-dark);
 }
 
+/* Clean editorial surfaces (replaced heavy glassmorphism) */
 .gx-glass-light {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(220, 229, 240, 0.85);
-  box-shadow: 0 8px 30px -12px rgba(8, 23, 47, 0.12);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-card);
 }
 
 .gx-glass-dark {
-  background: rgba(16, 31, 61, 0.56);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 12px 34px -14px rgba(0, 0, 0, 0.45);
+  background: var(--gx-surface-on-dark);
+  border: 1px solid var(--gx-border-on-dark);
 }
 
 .gx-glass-dropdown {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(220, 229, 240, 0.9);
-  box-shadow: 0 18px 45px -12px rgba(8, 23, 47, 0.18);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: 0 12px 32px -10px rgba(36, 33, 42, 0.18);
 }
 
-@keyframes gx-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
+/* Content sections stay visible immediately to prevent blank bands on fast scroll */
 .gx-reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  opacity: 1;
+  transform: none;
 }
 
 .gx-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
-}
-
-@keyframes gx-kenburns {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.06);
-  }
-}
-
-.gx-kenburns {
-  animation: gx-kenburns 6s ease-out forwards;
-}
-
-@keyframes gx-orbit {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.gx-orbit {
-  animation: gx-orbit 22s linear infinite;
-}
-
-.gx-orbit-reverse {
-  animation: gx-orbit 16s linear infinite reverse;
-}
-
-.gx-studio-floor {
-  background-image:
-    linear-gradient(to right, rgba(0, 201, 232, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 201, 232, 0.14) 1px, transparent 1px);
-  background-size: 56px 56px;
-  transform: perspective(600px) rotateX(68deg);
-  transform-origin: center bottom;
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 88%);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -212,10 +141,5 @@
     opacity: 1;
     transform: none;
     transition: none;
-  }
-  .gx-kenburns,
-  .gx-orbit,
-  .gx-orbit-reverse {
-    animation: none;
   }
 }

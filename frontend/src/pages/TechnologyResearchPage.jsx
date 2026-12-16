@@ -8,7 +8,7 @@ export default function TechnologyResearchPage() {
     <>
       <Seo
         title="Technology Research — AI, SaaS, Automation & Emerging Tech"
-        description="Hands-on technology research domains inside Grexotix Innovation Lab covering AI, SaaS, RPA automation, IoT, robotics, data science, cybersecurity, cloud, AR/VR, and Web3."
+        description="Hands-on technology research domains inside Grexotix Innovation Lab covering AI, SaaS, RPA automation, IoT, robotics, data science, cybersecurity, cloud, and green technology."
         path="/technology-research"
       />
       <PageHero

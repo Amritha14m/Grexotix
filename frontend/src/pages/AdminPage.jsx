@@ -173,7 +173,7 @@ export default function AdminPage() {
           <div className="w-full max-w-md rounded-2xl border border-border-subtle bg-white p-8 shadow-[var(--shadow-card)]">
             <div className="flex items-center justify-between">
               <img src={SITE.logo} alt="Grexotix" className="h-8 w-auto" />
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-navy text-cyan">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-dark text-brand-teal-light">
                 <Lock className="h-4 w-4" aria-hidden="true" />
               </span>
             </div>
@@ -249,7 +249,7 @@ export default function AdminPage() {
               </Button>
               <a
                 href={api.adminExportUrl({ search: filters.search, type: filters.type, status: filters.status })}
-                className="inline-flex items-center gap-2 rounded-lg bg-cyan px-4 py-2 text-sm font-semibold text-navy-deep transition-colors hover:bg-[#19d6f2]"
+                className="inline-flex items-center gap-2 rounded-lg bg-brand-teal px-4 py-2 font-heading text-sm font-semibold text-white transition-colors hover:bg-brand-teal-dark"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Export CSV

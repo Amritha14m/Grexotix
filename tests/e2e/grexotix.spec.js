@@ -52,40 +52,47 @@ test('Workflow 1: Website visitor explores hero, Services, Campus to Corporate, 
   expect(logoBox?.height).toBeGreaterThanOrEqual(42);
   await assertNoBrokenImages(page);
 
-  // Hero has no Contact Grexotix button, no 7th Grexotix scene, no counters, and no play/pause buttons
+  // Hero checks: 8 slides, 10 Countries, no Contact Grexotix / counters / play-pause
   const hero = page.locator('section').first();
   await expect(hero.getByRole('heading', { level: 1 })).toContainText(/building digital experiences/i);
   await expect(hero.getByRole('link', { name: /contact grexotix/i })).toHaveCount(0);
-  await expect(hero.getByRole('tab', { name: 'Grexotix' })).toHaveCount(0);
+  await expect(hero.getByRole('tab')).toHaveCount(8);
   await expect(hero.getByText(/01\s*\/\s*07/)).toHaveCount(0);
-  await expect(hero.getByRole('button', { name: /play|pause|resume/i })).toHaveCount(0);
-  await expect(hero.getByText('Serving in 9 Countries')).toBeVisible();
+  await expect(hero.getByRole('button', { name: /pause|play|resume/i })).toHaveCount(0);
+  await expect(hero.getByText('Serving in 10 Countries')).toBeVisible();
   await expect(hero.getByText(/google rating/i)).toHaveCount(0);
 
   // Floating WhatsApp Business button visible
   await expect(page.getByRole('link', { name: /whatsapp business/i })).toBeVisible();
 
-  // Capture desktop hero + full homepage + About Us dark-purple screenshots
-  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'home-desktop-1440.png') });
+  // Capture desktop launch screenshots
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'launch-home-1440.png') });
   await assertNoBrokenImages(page);
-  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'home-full-purple-1440.png'), fullPage: true });
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'launch-home-full-1440.png'), fullPage: true });
   await page.goto('/about-us');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/empowering growth/i);
-  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'about-purple-1440.png'), fullPage: true });
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'launch-about-1440.png'), fullPage: true });
+  await page.goto('/services');
+  await expect(page.getByRole('link', { name: /explore more/i })).toHaveCount(3);
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'launch-services-1440.png'), fullPage: true });
+  await page.goto('/innovation-lab');
+  await expect(page.getByRole('link', { name: /explore more/i })).toHaveCount(2);
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'launch-innovation-1440.png'), fullPage: true });
   await page.goto('/');
 
-  // Scene tab switching
-  await hero.getByRole('tab', { name: 'SEO' }).click();
-  await expect(hero.getByText(/seo & search visibility/i).first()).toBeVisible();
+  // Scene tab switching (including new Education slide)
+  await hero.getByRole('tab', { name: 'Education' }).click();
+  await expect(hero.getByText(/structured school skill development/i)).toBeVisible();
   await hero.getByRole('button', { name: /next studio scene/i }).click();
-  await expect(hero.getByText(/ai agents & automation/i).first()).toBeVisible();
+  await expect(hero.getByText(/business, educational, and technology advisory/i)).toBeVisible();
 
-  // Services dropdown click stays open (verifies hover/click UX fix)
+  // Services dropdown click stays open and links to IT Services overview
   const servicesBtn = page.getByRole('navigation', { name: /primary navigation/i }).getByRole('button', { name: /services/i });
   await servicesBtn.click();
   await expect(servicesBtn).toHaveAttribute('aria-expanded', 'true');
-  await page.getByRole('menuitem', { name: /web development/i }).click();
-  await expect(page).toHaveURL(/\/services\/web-development/);
+  await page.getByRole('menuitem', { name: /^it services$/i }).click();
+  await expect(page).toHaveURL(/\/services\/it-services/);
+  await expect(page.getByRole('heading', { name: /our technology & digital services/i })).toBeVisible();
   await expect(page.getByRole('navigation', { name: /breadcrumb/i })).toBeVisible();
 
   // Navigate to Campus to Corporate and verify all 15 programs exist + accordion works
@@ -113,6 +120,9 @@ test('Workflow 1: Website visitor explores hero, Services, Campus to Corporate, 
   await page.goto('/contact-us');
   await expect(page.locator('iframe[title*="Grexotix"]')).toBeVisible();
   await expect(page.getByRole('link', { name: /open in google maps/i })).toBeVisible();
+  await expect(page.getByRole('link', { name: /get directions/i })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /chat on whatsapp/i })).toHaveCount(0);
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'launch-contact-1440.png'), fullPage: true });
 
   await page.getByLabel(/full name/i).fill('Arjun Kumar');
   await page.getByLabel(/organisation/i).fill('Nilgiris Tech');
@@ -127,26 +137,30 @@ test('Workflow 1: Website visitor explores hero, Services, Campus to Corporate, 
   await expect(page.getByText(/enquiry submitted successfully/i)).toBeVisible();
   await expect(page.getByText(/Ref:\s*CNT-261215-E2E101/)).toBeVisible();
 
-  // Verify Our Network shows Our Associates, Tally Globe, Omni Books, and tech ecosystem (no Astralcode/IT Infostar)
+  // Verify Our Network shows Global Collaboration, Our Associates, then Prestigious Clients (no Astralcode/IT Infostar)
   await page.goto('/our-network');
+  await expect(page.getByRole('heading', { name: /our global collaboration/i })).toBeVisible();
   await expect(page.getByRole('heading', { name: /our associates/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /prestigious clients/i })).toBeVisible();
   await expect(page.getByText(/astralcode/i)).toHaveCount(0);
   await expect(page.getByText(/it infostar/i)).toHaveCount(0);
   await expect(page.getByAltText('Tally Globe')).toBeVisible();
   await expect(page.getByAltText('Omni Books')).toBeVisible();
-  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'our-network-desktop.png'), fullPage: true });
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'launch-network-1440.png'), fullPage: true });
 
   // Verify Our Achievement, VSR, and Client Testimonials routes
   await page.goto('/our-achievement');
   await expect(page.getByText(/media innovator awards 2026/i).first()).toBeVisible();
+  await expect(page.getByText(/pending management verification/i)).toHaveCount(0);
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'launch-achievement-1440.png'), fullPage: true });
   await page.goto('/vsr');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('VSR');
   await page.goto('/client-testimonials');
   await expect(page.getByText('Saranya Kanagaraj')).toBeVisible();
 
-  // Verify Services has both renamed headings and no "All 13" label
+  // Verify Services has 3 primary cards and /services/it-services has renamed directory heading
   await page.goto('/services');
-  await expect(page.getByRole('heading', { name: /our technology & digital services/i })).toHaveCount(2);
+  await expect(page.getByRole('link', { name: /explore more/i })).toHaveCount(3);
   await expect(page.getByText(/all 13/i)).toHaveCount(0);
 
   // Verify Skill Hub has no "45" in main heading
@@ -355,15 +369,17 @@ test('Workflow 5: Error handling covers validation, API 503, network failure, an
   await expect(page.getByText(/404/)).toBeVisible();
 });
 
-test('Responsive sweep: zero horizontal overflow across 8 target viewports', async ({ page }) => {
+test('Responsive sweep: zero horizontal overflow across 10 target viewports', async ({ page }) => {
   const viewports = [
     [1920, 1080],
+    [1600, 900],
     [1440, 900],
     [1366, 768],
     [1024, 768],
     [768, 1024],
     [430, 932],
     [390, 844],
+    [375, 812],
     [360, 800],
   ];
 

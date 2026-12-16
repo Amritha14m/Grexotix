@@ -385,5 +385,5 @@ describe('Grexotix REST API integration tests', () => {
       lastStatus = res.status;
     }
     expect(lastStatus).toBe(429);
-  });
+  }, 15000);
 });

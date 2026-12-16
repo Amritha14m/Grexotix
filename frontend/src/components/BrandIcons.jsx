@@ -39,11 +39,27 @@ export function InstagramIcon({ className = 'h-4 w-4' }) {
   );
 }
 
+export function YouTubeIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+      <path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.26 5 12 5 12 5s-6.26 0-7.82.42A2.5 2.5 0 0 0 2.42 7.2 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.74 19 12 19 12 19s6.26 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81ZM10 15V9l5.2 3L10 15Z" />
+    </svg>
+  );
+}
+
+export function WhatsAppGlyphIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.12c-.25.69-1.45 1.32-1.99 1.4-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.62-2.98-1.28-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.02.53-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.41Z" />
+    </svg>
+  );
+}
+
 export function TechBrandLogo({ brand }) {
   if (brand === 'Google') {
     return (
-      <span className="inline-flex items-center gap-2 font-heading text-lg font-extrabold tracking-tight" aria-label="Google">
-        <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" aria-hidden="true">
+      <span className="inline-flex items-center gap-2 font-heading text-xl font-extrabold tracking-tight" aria-label="Google">
+        <svg viewBox="0 0 24 24" className="h-7 w-7 shrink-0" aria-hidden="true">
           <path fill="#4285F4" d="M21.8 12.23c0-.68-.06-1.36-.18-2.02H12v3.83h5.5a4.7 4.7 0 0 1-2.04 3.08v2.56h3.3c1.93-1.78 3.04-4.4 3.04-7.45Z" />
           <path fill="#34A853" d="M12 22c2.75 0 5.06-.91 6.75-2.47l-3.3-2.56c-.91.61-2.08.97-3.45.97-2.65 0-4.9-1.79-5.7-4.2H2.89v2.64A10 10 0 0 0 12 22Z" />
           <path fill="#FBBC05" d="M6.3 13.74a5.98 5.98 0 0 1 0-3.48V7.62H2.89a10 10 0 0 0 0 8.76l3.41-2.64Z" />
@@ -55,8 +71,8 @@ export function TechBrandLogo({ brand }) {
   }
   if (brand === 'Microsoft') {
     return (
-      <span className="inline-flex items-center gap-2 font-heading text-lg font-bold tracking-tight text-slate-800" aria-label="Microsoft">
-        <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true">
+      <span className="inline-flex items-center gap-2 font-heading text-xl font-bold tracking-tight text-[#24212A]" aria-label="Microsoft">
+        <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" aria-hidden="true">
           <rect x="2" y="2" width="9.5" height="9.5" fill="#F25022" />
           <rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00" />
           <rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF" />
@@ -69,7 +85,7 @@ export function TechBrandLogo({ brand }) {
   if (brand === 'AWS') {
     return (
       <span className="inline-flex flex-col items-center leading-none" aria-label="AWS">
-        <span className="font-heading text-xl font-extrabold tracking-tight text-[#232F3E]">aws</span>
+        <span className="font-heading text-2xl font-extrabold tracking-tight text-[#232F3E]">aws</span>
         <svg viewBox="0 0 60 12" className="h-3 w-12 -mt-0.5" aria-hidden="true">
           <path d="M4 3c14 8 34 8 50 1" stroke="#FF9900" strokeWidth="2.8" fill="none" strokeLinecap="round" />
           <path d="M49 2l6 2-3.5 5" stroke="#FF9900" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
@@ -79,15 +95,15 @@ export function TechBrandLogo({ brand }) {
   }
   if (brand === 'Oracle') {
     return (
-      <span className="font-heading text-lg font-extrabold tracking-[0.14em] text-[#C74634]" aria-label="Oracle">
+      <span className="font-heading text-xl font-extrabold tracking-[0.14em] text-[#C74634]" aria-label="Oracle">
         ORACLE
       </span>
     );
   }
   if (brand === 'Shopify') {
     return (
-      <span className="inline-flex items-center gap-2 font-heading text-lg font-extrabold tracking-tight text-[#212B36]" aria-label="Shopify">
-        <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" aria-hidden="true">
+      <span className="inline-flex items-center gap-2 font-heading text-xl font-extrabold tracking-tight text-[#212B36]" aria-label="Shopify">
+        <svg viewBox="0 0 24 24" className="h-7 w-7 shrink-0" aria-hidden="true">
           <path fill="#95BF47" d="M19.2 6.8a.4.4 0 0 0-.37-.34l-1.56-.11s-1.24-1.2-1.36-1.32a.35.35 0 0 0-.24-.1L14.5 21l5.7-1.23L19.2 6.8Z" />
           <path fill="#5E8E3E" d="M14.5 21 15.67 4.93a2.6 2.6 0 0 0-.8-.13c-.1 0-.2.01-.29.02-.17-.22-.4-.46-.68-.6-.42-.2-.96-.21-1.56.07-.86.4-1.5 1.33-1.82 2.43l-1.5.46c-.48.15-.5.17-.56.63C8.4 8.2 5.2 21 5.2 21L14.5 21Z" />
           <path fill="#FFFFFF" d="M12.3 10.6c-.44-.17-.9-.25-1.33-.22-.66.04-1.08.38-1.08.88 0 .48.32.72.97 1 1.07.46 1.62.98 1.62 1.83 0 1.24-.9 2.02-2.25 2.05-.65.01-1.32-.16-1.76-.43l.26-1.1c.42.23.95.38 1.44.36.55-.02.9-.3.9-.76 0-.42-.25-.67-.92-.96-1.04-.45-1.6-1.03-1.6-1.92 0-1.16.86-1.98 2.2-2.06.56-.03 1.07.06 1.48.24l.07 1.09Z" />
@@ -96,5 +112,5 @@ export function TechBrandLogo({ brand }) {
       </span>
     );
   }
-  return <span className="font-heading font-bold text-navy">{brand}</span>;
+  return <span className="font-heading font-bold text-brand-dark">{brand}</span>;
 }

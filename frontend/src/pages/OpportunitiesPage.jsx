@@ -26,7 +26,7 @@ export default function OpportunitiesPage() {
             to="/careers"
             className="group flex flex-col rounded-2xl border border-border-subtle bg-surface-light p-8 transition-all hover:-translate-y-1 hover:border-cyan/60 hover:bg-white hover:shadow-[var(--shadow-card-hover)]"
           >
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-cyan">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-primary text-white">
               <Briefcase className="h-6 w-6" aria-hidden="true" />
             </span>
             <h2 className="mt-5 text-2xl font-extrabold text-navy group-hover:text-brand-blue">Full-Time Careers</h2>

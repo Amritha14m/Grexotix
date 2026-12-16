@@ -2,6 +2,9 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import DigitalStudioHero from '../../../frontend/src/components/studio/DigitalStudioHero';
+import HomePage from '../../../frontend/src/pages/HomePage';
+import ServicesPage from '../../../frontend/src/pages/ServicesPage';
+import InnovationLabPage from '../../../frontend/src/pages/InnovationLabPage';
 import OurProductsPage from '../../../frontend/src/pages/OurProductsPage';
 import CampusToCorporatePage from '../../../frontend/src/pages/CampusToCorporatePage';
 import OurAchievementPage from '../../../frontend/src/pages/OurAchievementPage';
@@ -18,34 +21,62 @@ function renderWithRouter(ui, initialEntry = '/') {
 }
 
 describe('DigitalStudioHero', () => {
-  test('renders 6 service scenes, exact 4 stats, and omits Contact Grexotix & central Grexotix overlay', () => {
+  test('renders 8 service slides including Education, 10 Countries stat, and omits boxed eyebrow/Contact/controls', () => {
     renderWithRouter(<DigitalStudioHero />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/building digital experiences/i);
     expect(screen.getByRole('link', { name: /explore our services/i })).toHaveAttribute('href', '/services');
     expect(screen.queryByRole('link', { name: /contact grexotix/i })).not.toBeInTheDocument();
 
-    // No 7th Grexotix overlay, no counters, no play/pause
-    expect(screen.queryByRole('tab', { name: 'Grexotix' })).not.toBeInTheDocument();
-    expect(screen.queryByText(/complete digital production studio/i)).not.toBeInTheDocument();
+    // No 01/07 counter, no play/pause, no Google Rating
     expect(screen.queryByText(/01\s*\/\s*07/)).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /pause|play|resume/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/google rating/i)).not.toBeInTheDocument();
 
-    // Exact 4 required stats
-    expect(screen.getByText('Serving in 9 Countries')).toBeInTheDocument();
+    // Exact 4 required stats with updated 10 Countries
+    expect(screen.getByText('Serving in 10 Countries')).toBeInTheDocument();
     expect(screen.getByText('Clients')).toBeInTheDocument();
     expect(screen.getByText('Students')).toBeInTheDocument();
     expect(screen.getByText('Team Expertise')).toBeInTheDocument();
   });
 
-  test('switches between the 6 service scenes via tab buttons and next arrow', async () => {
+  test('switches between all 8 slides via tabs including Education and Consulting', async () => {
     const user = userEvent.setup();
     renderWithRouter(<DigitalStudioHero />);
-    expect(screen.getAllByRole('tab')).toHaveLength(6);
-    await user.click(screen.getByRole('tab', { name: 'SEO' }));
-    expect(screen.getByText(/seo & search visibility/i)).toBeInTheDocument();
+    expect(screen.getAllByRole('tab')).toHaveLength(8);
+    await user.click(screen.getByRole('tab', { name: 'Education' }));
+    expect(screen.getByText(/structured school skill development/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /next studio scene/i }));
-    expect(screen.getByText(/ai agents & automation/i)).toBeInTheDocument();
+    expect(screen.getByText(/business, educational, and technology advisory/i)).toBeInTheDocument();
+  });
+});
+
+describe('HomePage refinements', () => {
+  test('applies updated copy, removes unwanted homepage sections, and renders 3-logo client carousel', () => {
+    renderWithRouter(<HomePage />);
+    expect(screen.getByRole('heading', { name: /holistic skill development from school to corporate teams/i })).toBeInTheDocument();
+    expect(screen.queryByText(/pre-kg/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/ar\/vr/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /consulting practice/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/our associates:/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/platforms we build with:/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /next client logos/i })).toBeInTheDocument();
+  });
+});
+
+describe('ServicesPage & InnovationLabPage focused layouts', () => {
+  test('ServicesPage renders exactly 3 primary category cards', () => {
+    renderWithRouter(<ServicesPage />, '/services');
+    expect(screen.getByRole('heading', { level: 2, name: 'IT Services' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Education & Training' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Consulting' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /explore more/i })).toHaveLength(3);
+  });
+
+  test('InnovationLabPage renders exactly 2 research wing cards', () => {
+    renderWithRouter(<InnovationLabPage />, '/innovation-lab');
+    expect(screen.getByRole('heading', { level: 2, name: /education research/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /technology research/i })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /explore more/i })).toHaveLength(2);
   });
 });
 
@@ -64,15 +95,17 @@ describe('OurProductsPage', () => {
 });
 
 describe('New pages: Our Achievement, VSR, Client Testimonials, Our Network', () => {
-  test('OurAchievementPage showcases Media Innovator Awards 2026 honestly without fabricated wins', () => {
+  test('OurAchievementPage links Media Innovator Awards 2026 to official winners listing without pending warning', () => {
     renderWithRouter(<OurAchievementPage />, '/our-achievement');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/our achievement/i);
-    expect(screen.getAllByText(/media innovator awards 2026/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/pending management verification/i)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /official award program/i })).toHaveAttribute(
-      'href',
-      'https://www.corporatevision-news.com/awards/media-innovator-awards/',
-    );
+    expect(screen.queryByText(/pending management verification/i)).not.toBeInTheDocument();
+    const officialLinks = screen.getAllByRole('link', { name: /media innovator awards 2026|view official listing/i });
+    officialLinks.forEach((link) => {
+      expect(link).toHaveAttribute(
+        'href',
+        'https://www.corporatevision-news.com/winners/grexotix-edutech-llp-2/',
+      );
+    });
   });
 
   test('VsrPage renders clean placeholder without inventing acronym expansion', () => {
@@ -88,9 +121,14 @@ describe('New pages: Our Achievement, VSR, Client Testimonials, Our Network', ()
     expect(screen.getByText(/corporate client testimonials/i)).toBeInTheDocument();
   });
 
-  test('OurNetworkPage renames Our Associates, removes Astralcode/IT Infostar, adds Tally Globe, Omni Books & ecosystem logos', () => {
+  test('OurNetworkPage shows Global Collaboration, Our Associates, then Prestigious Clients in order', () => {
     renderWithRouter(<OurNetworkPage />, '/our-network');
-    expect(screen.getByRole('heading', { name: /our associates/i })).toBeInTheDocument();
+    const h2s = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
+    expect(h2s.slice(0, 3)).toEqual([
+      'Our Global Collaboration',
+      'Our Associates',
+      'Prestigious Clients',
+    ]);
     expect(screen.queryByText(/astralcode/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/it infostar/i)).not.toBeInTheDocument();
     expect(screen.getByAltText('Tally Globe')).toBeInTheDocument();
@@ -111,19 +149,15 @@ describe('CareersPage resume upload control', () => {
     renderWithRouter(<CareersPage />, '/careers');
     const fileInput = screen.getByLabelText(/upload resume \/ portfolio/i);
 
-    // Reject disallowed extension
     const badFile = new File(['malware'], 'virus.exe', { type: 'application/octet-stream' });
     await user.upload(fileInput, badFile);
-    // userEvent respects accept attr on default; verify via manual change event
     expect(screen.queryByText('virus.exe')).not.toBeInTheDocument();
 
-    // Accept valid PDF
     const pdfFile = new File(['%PDF-1.4 fake resume'], 'arjun-resume.pdf', { type: 'application/pdf' });
     await user.upload(fileInput, pdfFile);
     expect(screen.getByText('arjun-resume.pdf')).toBeInTheDocument();
     expect(screen.getByText(/ready to upload/i)).toBeInTheDocument();
 
-    // Remove and re-attach
     await user.click(screen.getByRole('button', { name: /remove selected resume/i }));
     expect(screen.queryByText('arjun-resume.pdf')).not.toBeInTheDocument();
     await user.upload(fileInput, pdfFile);

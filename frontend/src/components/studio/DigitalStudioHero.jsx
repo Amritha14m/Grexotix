@@ -3,6 +3,8 @@ import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import Button from '../ui/Button';
 import {
   AiAgentsMonitor,
+  ConsultingMonitor,
+  EducationTrainingMonitor,
   GraphicDesignMonitor,
   MetaAdsMonitor,
   ProductMonitor,
@@ -14,55 +16,55 @@ const SCENES = [
   {
     id: 'web-dev',
     shortLabel: 'Web Dev',
-    title: 'Website & Mobile Development',
-    caption: 'Live HTML, CSS & React engineering paired with responsive web and mobile previews.',
-    cam: { ry: -6, rx: 3, s: 1 },
+    caption: 'Custom websites, React engineering, and responsive mobile previews.',
     Component: WebDevMonitor,
   },
   {
     id: 'design',
     shortLabel: 'Design',
-    title: 'Graphic Design & Creative Production',
-    caption: 'Brand identity systems, typography grids, product advertisements, and social creatives.',
-    cam: { ry: 6, rx: 2, s: 1 },
+    caption: 'Brand identity systems, typography grids, product ads, and social creatives.',
     Component: GraphicDesignMonitor,
   },
   {
     id: 'meta-ads',
     shortLabel: 'Meta Ads',
-    title: 'Meta Ads & Digital Marketing',
     caption: 'Structured Facebook & Instagram campaigns, targeting workflows, and creative testing.',
-    cam: { ry: -5, rx: 2.5, s: 1 },
     Component: MetaAdsMonitor,
   },
   {
     id: 'seo',
     shortLabel: 'SEO',
-    title: 'SEO & Search Visibility',
-    caption: 'Technical site audits, keyword intent mapping, Core Web Vitals, and organic growth structure.',
-    cam: { ry: 5, rx: 2.5, s: 1 },
+    caption: 'Technical site audits, keyword intent mapping, Core Web Vitals, and organic visibility.',
     Component: SeoMonitor,
   },
   {
     id: 'ai-agents',
     shortLabel: 'AI Agents',
-    title: 'AI Agents & Automation',
     caption: 'Practical business workflows connecting triggers, AI assistants, databases, and responses.',
-    cam: { ry: -4, rx: 2, s: 1 },
     Component: AiAgentsMonitor,
   },
   {
     id: 'product',
     shortLabel: 'Products',
-    title: 'Digital Product Development',
-    caption: 'Complete SaaS web applications, REST APIs, MySQL databases, and companion mobile interfaces.',
-    cam: { ry: 4, rx: 2, s: 1 },
+    caption: 'Complete SaaS web applications, REST APIs, MySQL databases, and companion mobile apps.',
     Component: ProductMonitor,
+  },
+  {
+    id: 'education',
+    shortLabel: 'Education',
+    caption: 'Structured school skill development, Campus to Corporate programs, and faculty empowerment.',
+    Component: EducationTrainingMonitor,
+  },
+  {
+    id: 'consulting',
+    shortLabel: 'Consulting',
+    caption: 'Business, educational, and technology advisory from strategy through execution.',
+    Component: ConsultingMonitor,
   },
 ];
 
 const HERO_STATS = [
-  { value: '9', label: 'Serving in 9 Countries' },
+  { value: '10', label: 'Serving in 10 Countries' },
   { value: '180+', label: 'Clients' },
   { value: '500+', label: 'Students' },
   { value: '16+ Years', label: 'Team Expertise' },
@@ -131,7 +133,7 @@ export default function DigitalStudioHero() {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Grexotix 3D Digital Studio showcase"
+      aria-label="Grexotix services showcase"
       tabIndex={0}
       onKeyDown={handleKeyDown}
       onMouseEnter={() => setHovered(true)}
@@ -141,78 +143,56 @@ export default function DigitalStudioHero() {
       onTouchEnd={handleTouchEnd}
       className="gx-purple-gradient relative overflow-hidden text-white select-none focus:outline-none"
     >
-      {/* Architectural 3D Perspective Studio Floor */}
-      <div className="gx-studio-floor pointer-events-none absolute inset-x-0 bottom-0 h-[55%] opacity-70" aria-hidden="true" />
-
       <div className="gx-container relative py-10 sm:py-12 lg:py-14">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* LEFT: Clean Brand Headline + Primary CTA */}
+          {/* LEFT: Clean Brand Headline + Primary CTA (small boxed eyebrow removed per management feedback) */}
           <div className="relative z-20 lg:col-span-6">
-            <p className="inline-flex rounded-md border border-cyan/30 bg-white/8 px-3 py-1.5 text-xs font-bold tracking-[0.14em] text-cyan uppercase backdrop-blur-sm">
-              {current.title}
-            </p>
-
-            <h1 className="mt-4 font-heading text-[30px] leading-[1.14] font-extrabold tracking-tight text-white sm:text-[36px] lg:text-[44px] xl:text-[46px]">
+            <h1 className="font-heading text-[30px] leading-[1.14] font-extrabold tracking-tight text-white sm:text-[36px] lg:text-[42px] xl:text-[46px]">
               BUILDING DIGITAL EXPERIENCES.{' '}
-              <span className="text-cyan">EMPOWERING BUSINESSES.</span>{' '}
+              <span className="text-brand-teal-light">EMPOWERING BUSINESSES.</span>{' '}
               CREATING THE FUTURE.
             </h1>
 
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-slate-200 sm:text-[17px] lg:text-[18px]">
-              From web development and creative design to digital marketing, AI automation and product innovation,
-              Grexotix transforms ideas into meaningful digital solutions.
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-brand-lavender sm:text-[17px] lg:text-[18px]">
+              From web development, creative design, and digital marketing to AI automation, product engineering, and
+              education &amp; training, Grexotix transforms ideas into practical solutions.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
-              <Button to="/services" variant="primary" size="md" className="px-6 py-3 text-[15px] sm:text-[16px]">
+              <Button to="/services" variant="white" size="md" className="px-6 py-3 text-[15px] sm:text-[16px]">
                 Explore Our Services
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
 
-            <p className="mt-4 text-sm text-slate-300">
+            <p className="mt-4 text-sm text-white/80">
               {current.caption}
             </p>
           </div>
 
-          {/* RIGHT: 6-Scene 3D Virtual Drone Camera Stage */}
+          {/* RIGHT: 8-Slide Service Showcase */}
           <div className="relative z-10 lg:col-span-6">
-            <div className="gx-studio-stage relative mx-auto h-[300px] w-full sm:h-[350px] lg:h-[390px]">
-              <div
-                className="h-full w-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                style={{
-                  transform: `perspective(1400px) rotateY(${current.cam.ry}deg) rotateX(${current.cam.rx}deg) scale(${current.cam.s})`,
-                  transformStyle: 'preserve-3d',
-                }}
-              >
-                {SCENES.map((scene, idx) => {
-                  const SceneComp = scene.Component;
-                  const offset = idx - active;
-                  const isCurr = idx === active;
-                  return (
-                    <div
-                      key={scene.id}
-                      aria-hidden={!isCurr}
-                      className="absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                      style={{
-                        opacity: isCurr ? 1 : Math.abs(offset) === 1 ? 0.14 : 0,
-                        transform: isCurr
-                          ? 'translate3d(0, 0, 0) scale(1)'
-                          : `translate3d(${offset * 46}%, 4%, -180px) scale(0.84)`,
-                        filter: isCurr ? 'blur(0px)' : 'blur(2.5px)',
-                        pointerEvents: isCurr ? 'auto' : 'none',
-                      }}
-                    >
-                      <SceneComp active={isCurr} />
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="relative mx-auto h-[300px] w-full sm:h-[345px] lg:h-[385px]">
+              {SCENES.map((scene, idx) => {
+                const SceneComp = scene.Component;
+                const isCurr = idx === active;
+                return (
+                  <div
+                    key={scene.id}
+                    aria-hidden={!isCurr}
+                    className={`absolute inset-0 transition-opacity duration-500 ease-out ${
+                      isCurr ? 'opacity-100 pointer-events-auto z-10' : 'opacity-0 pointer-events-none z-0'
+                    }`}
+                  >
+                    <SceneComp active={isCurr} />
+                  </div>
+                );
+              })}
             </div>
 
-            {/* Clean Scene Navigation Indicators */}
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Studio scenes">
+            {/* Clean Scene Navigation Tabs & Arrows — flush with monitor frame */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Service slides">
                 {SCENES.map((s, idx) => (
                   <button
                     key={s.id}
@@ -220,10 +200,10 @@ export default function DigitalStudioHero() {
                     role="tab"
                     onClick={() => goTo(idx)}
                     aria-selected={idx === active}
-                    className={`cursor-pointer rounded-md border px-2.5 py-1.5 text-xs font-semibold backdrop-blur-sm transition-colors ${
+                    className={`cursor-pointer rounded border px-1.5 py-1 font-heading text-[11px] font-semibold whitespace-nowrap transition-colors 2xl:px-2.5 2xl:text-[11.5px] ${
                       idx === active
-                        ? 'border-cyan bg-cyan text-navy-deep'
-                        : 'border-white/15 bg-white/6 text-slate-200 hover:border-cyan/60 hover:text-white'
+                        ? 'border-brand-teal-light bg-brand-teal text-white'
+                        : 'border-white/25 bg-white/8 text-white/90 hover:border-white hover:text-white'
                     }`}
                   >
                     {s.shortLabel}
@@ -231,22 +211,22 @@ export default function DigitalStudioHero() {
                 ))}
               </div>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex shrink-0 items-center gap-1">
                 <button
                   type="button"
                   onClick={prev}
                   aria-label="Previous studio scene"
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-white/6 text-white backdrop-blur-sm hover:border-cyan hover:text-cyan"
+                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded border border-white/25 bg-white/8 text-white hover:border-white hover:bg-white/15"
                 >
-                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={next}
                   aria-label="Next studio scene"
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-white/6 text-white backdrop-blur-sm hover:border-cyan hover:text-cyan"
+                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded border border-white/25 bg-white/8 text-white hover:border-white hover:bg-white/15"
                 >
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -254,13 +234,13 @@ export default function DigitalStudioHero() {
         </div>
       </div>
 
-      {/* Company Statistics Strip — Refined Glassmorphism */}
-      <div className="relative border-t border-white/15 bg-black/20 backdrop-blur-md">
+      {/* Company Statistics Strip */}
+      <div className="border-t border-white/15 bg-black/20">
         <div className="gx-container grid grid-cols-2 divide-x divide-y divide-white/10 py-3.5 text-center sm:grid-cols-4 sm:divide-y-0">
           {HERO_STATS.map((stat) => (
             <div key={stat.label} className="px-3 py-2">
-              <p className="font-heading text-2xl font-extrabold text-cyan sm:text-[28px]">{stat.value}</p>
-              <p className="mt-0.5 text-xs font-semibold text-slate-100 sm:text-sm">{stat.label}</p>
+              <p className="font-heading text-2xl font-extrabold text-brand-teal-light sm:text-[28px]">{stat.value}</p>
+              <p className="mt-0.5 text-xs font-semibold text-white sm:text-sm">{stat.label}</p>
             </div>
           ))}
         </div>

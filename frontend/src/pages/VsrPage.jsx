@@ -34,7 +34,7 @@ export default function VsrPage() {
         <div className="gx-container max-w-4xl">
           <div className="gx-glass-light rounded-3xl p-7 sm:p-10">
             <div className="flex items-center gap-3.5">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-cyan">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-primary text-white">
                 <Layers className="h-6 w-6" aria-hidden="true" />
               </span>
               <div>

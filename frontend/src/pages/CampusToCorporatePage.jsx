@@ -32,10 +32,10 @@ import {
 } from '../data/campusToCorporate';
 
 const AUDIENCE_STYLES = {
-  blue: 'bg-blue-50 text-[#168BC5] border-blue-100',
-  cyan: 'bg-cyan-50 text-[#0099B3] border-cyan-100',
-  emerald: 'bg-emerald-50 text-[#0E9F6E] border-emerald-100',
-  orange: 'bg-orange-50 text-[#F47721] border-orange-100',
+  blue: 'bg-brand-lavender text-brand-primary border-border-subtle',
+  cyan: 'bg-brand-teal/12 text-brand-teal-dark border-brand-teal/25',
+  emerald: 'bg-brand-lavender text-brand-dark border-border-subtle',
+  orange: 'bg-brand-primary/10 text-brand-primary border-brand-primary/20',
 };
 
 const PLACEMENT_CHECKLIST = [
@@ -130,41 +130,41 @@ export default function CampusToCorporatePage() {
       <section className="gx-hero-surface relative overflow-hidden text-white">
         <div className="gx-container relative grid grid-cols-1 items-center gap-8 py-12 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:py-16">
           <div className="lg:col-span-6">
-            <p className="mb-3 inline-flex items-center gap-2 text-[13px] font-bold tracking-[0.16em] text-cyan uppercase">
-              <span className="h-0.5 w-7 bg-cyan" aria-hidden="true" />
+            <p className="mb-3 inline-flex items-center gap-2 font-heading text-[13px] font-bold tracking-[0.14em] text-brand-teal-light uppercase">
+              <span className="h-0.5 w-7 bg-brand-teal-light" aria-hidden="true" />
               Grexotix | Training &amp; Development
             </p>
             <h1 className="text-[36px] leading-[1.08] font-extrabold tracking-tight text-white sm:text-[46px] lg:text-[56px]">
-              CAMPUS TO <span className="text-cyan">CORPORATE</span>
+              CAMPUS TO <span className="text-brand-teal-light">CORPORATE</span>
             </h1>
-            <p className="mt-3 font-heading text-lg font-bold text-slate-100 sm:text-2xl">
+            <p className="mt-3 font-heading text-lg font-bold text-white sm:text-2xl">
               Bridging Education, Skills &amp; Industry
             </p>
-            <p className="mt-3.5 max-w-xl text-[15.5px] leading-relaxed text-slate-200 sm:text-[17.5px]">
+            <p className="mt-3.5 max-w-xl text-[15.5px] leading-relaxed text-brand-lavender sm:text-[17.5px]">
               Building confident graduates, capable professionals and future-ready organisations through practical,
               industry-oriented learning.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
-              <Button href="#programs" variant="cyan" size="lg">
+              <Button href="#programs" variant="white" size="lg">
                 Explore Programs
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
-              <Button href="#proposal-form" variant="primary" size="lg">
+              <Button href="#proposal-form" variant="outlineLight" size="lg">
                 Partner With Us
               </Button>
             </div>
-            <div className="mt-6 grid max-w-md grid-cols-3 gap-4 border-t border-white/15 pt-5 text-left">
+            <div className="mt-6 grid max-w-md grid-cols-3 gap-4 border-t border-white/20 pt-5 text-left">
               <div>
-                <p className="font-heading text-2xl font-extrabold text-cyan">15</p>
-                <p className="text-[13px] text-slate-300">Structured Programs</p>
+                <p className="font-heading text-2xl font-extrabold text-brand-teal-light">15</p>
+                <p className="text-[13px] text-brand-lavender">Structured Programs</p>
               </div>
               <div>
                 <p className="font-heading text-2xl font-extrabold text-white">5</p>
-                <p className="text-[13px] text-slate-300">Program Categories</p>
+                <p className="text-[13px] text-brand-lavender">Program Categories</p>
               </div>
               <div>
                 <p className="font-heading text-2xl font-extrabold text-white">3</p>
-                <p className="text-[13px] text-slate-300">Delivery Formats</p>
+                <p className="text-[13px] text-brand-lavender">Delivery Formats</p>
               </div>
             </div>
           </div>
@@ -394,20 +394,22 @@ export default function CampusToCorporatePage() {
       </section>
 
       {/* SECTION E – FROM CAMPUS LEARNING TO CAREER READINESS */}
-      <section className="bg-navy py-12 text-white sm:py-14 lg:py-16">
+      <section className="gx-purple-gradient py-12 text-white sm:py-14 lg:py-16">
         <div className="gx-container">
           <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold tracking-[0.14em] text-cyan uppercase">Career Readiness Pillars</p>
+              <p className="font-heading text-sm font-bold tracking-[0.12em] text-brand-teal-light uppercase">
+                Career Readiness Pillars
+              </p>
               <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[38px]">
                 From Campus Learning to Career Readiness
               </h2>
-              <p className="mt-2.5 text-[15.5px] text-slate-300 sm:text-[17px]">
+              <p className="mt-2.5 text-[15.5px] text-brand-lavender sm:text-[17px]">
                 Moving learners beyond textbook theory into practical workplace habits, recruiter-ready profiles, and
                 polished communication.
               </p>
             </div>
-            <Button href="#proposal-form" variant="primary" size="md">
+            <Button href="#proposal-form" variant="white" size="md">
               Request Institutional Training
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
@@ -417,12 +419,12 @@ export default function CampusToCorporatePage() {
             {CAREER_READINESS_PILLARS.map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="rounded-xl border border-white/15 bg-white/5 p-5">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-cyan/15 text-cyan">
+                <div key={item.title} className="gx-purple-card rounded-xl p-5">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/12 text-brand-teal-light">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-3.5 text-[19px] font-bold text-white">{item.title}</h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-slate-300">{item.desc}</p>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-brand-lavender/90">{item.desc}</p>
                 </div>
               );
             })}
@@ -448,7 +450,7 @@ export default function CampusToCorporatePage() {
                 return (
                   <div key={item.title} className="rounded-xl border border-border-subtle bg-surface-light p-4">
                     <div className="flex items-center gap-2.5">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-navy text-cyan">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-primary text-white">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <h3 className="text-[16px] font-bold text-navy">{item.title}</h3>
@@ -497,7 +499,7 @@ export default function CampusToCorporatePage() {
                     <span className="font-heading text-xs font-extrabold tracking-widest text-cyan-dark">
                       STEP {step.number}
                     </span>
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-navy text-cyan">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-primary text-white">
                       <DynamicIcon name={step.icon} className="h-4 w-4" />
                     </span>
                   </div>
@@ -541,7 +543,7 @@ export default function CampusToCorporatePage() {
                     className="aspect-[16/10] w-full object-cover"
                     loading="lazy"
                   />
-                  <span className="absolute top-3 left-3 rounded-md bg-navy-deep/85 px-3 py-1 text-xs font-semibold text-cyan">
+                  <span className="absolute top-3 left-3 rounded-md bg-brand-charcoal/90 px-3 py-1 font-heading text-xs font-semibold text-white">
                     {fmt.tag}
                   </span>
                 </div>

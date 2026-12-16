@@ -20,7 +20,7 @@ describe('Header component', () => {
     expect(logo.className).toMatch(/object-contain/);
   });
 
-  test('renders required navigation items and omits Get a Quote and mobile Register button', () => {
+  test('renders exact 11-item navigation order and omits Register for Events & Get a Quote', () => {
     renderWithRouter(<Header />);
     const nav = screen.getByRole('navigation', { name: /primary navigation/i });
     const expectedLabels = [
@@ -32,59 +32,77 @@ describe('Header component', () => {
       'Skill Hub',
       'Careers & Internships',
       'Our Network',
+      'VSR',
+      'Testimonials',
       'Contact Us',
-      'Register for Events',
     ];
     expectedLabels.forEach((lbl) => expect(within(nav).getByText(lbl)).toBeVisible());
+    expect(within(nav).queryByText(/register for events/i)).not.toBeInTheDocument();
     expect(within(nav).queryByText(/get a quote/i)).not.toBeInTheDocument();
 
-    // Mobile header bar must NOT contain standalone "Register" button
-    const header = screen.getByRole('banner');
-    expect(within(header).queryByRole('link', { name: /^Register$/ })).not.toBeInTheDocument();
+    // Direct links (no dropdowns) for Our Network, VSR, Testimonials
+    expect(within(nav).getByRole('link', { name: 'Our Network' })).toHaveAttribute('href', '/our-network');
+    expect(within(nav).getByRole('link', { name: 'VSR' })).toHaveAttribute('href', '/vsr');
+    expect(within(nav).getByRole('link', { name: 'Testimonials' })).toHaveAttribute('href', '/client-testimonials');
 
     const textOrder = nav.textContent;
     expect(textOrder.indexOf('Innovation Lab')).toBeLessThan(textOrder.indexOf('Our Products'));
     expect(textOrder.indexOf('Our Products')).toBeLessThan(textOrder.indexOf('Skill Hub'));
+    expect(textOrder.indexOf('Our Network')).toBeLessThan(textOrder.indexOf('VSR'));
+    expect(textOrder.indexOf('VSR')).toBeLessThan(textOrder.indexOf('Testimonials'));
+    expect(textOrder.indexOf('Testimonials')).toBeLessThan(textOrder.indexOf('Contact Us'));
   });
 
-  test('opens Services and About Us dropdowns on click and closes on Escape', async () => {
+  test('opens About Us (2 items), Services, and Innovation Lab dropdowns cleanly and closes on Escape', async () => {
     const user = userEvent.setup();
     renderWithRouter(<Header />);
+
+    const aboutBtn = screen.getByRole('button', { name: /about us/i });
+    await user.click(aboutBtn);
+    const aboutItems = screen.getAllByRole('menuitem');
+    expect(aboutItems).toHaveLength(2);
+    expect(screen.getByRole('menuitem', { name: /about grexotix/i })).toHaveAttribute('href', '/about-us');
+    expect(screen.getByRole('menuitem', { name: /our achievement/i })).toHaveAttribute('href', '/our-achievement');
+    await user.keyboard('{Escape}');
+    expect(aboutBtn).toHaveAttribute('aria-expanded', 'false');
 
     const servicesBtn = screen.getByRole('button', { name: /services/i });
     await user.click(servicesBtn);
     expect(servicesBtn).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('menuitem', { name: /web development/i })).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: /^it services$/i })).toHaveAttribute('href', '/services/it-services');
+    expect(screen.getByRole('menuitem', { name: /^education & training$/i })).toHaveAttribute('href', '/education');
+    expect(screen.getByRole('menuitem', { name: /^consulting$/i })).toHaveAttribute('href', '/consulting');
     await user.keyboard('{Escape}');
-    expect(servicesBtn).toHaveAttribute('aria-expanded', 'false');
 
-    const aboutBtn = screen.getByRole('button', { name: /about us/i });
-    await user.click(aboutBtn);
-    expect(screen.getByRole('menuitem', { name: /our achievement/i })).toBeInTheDocument();
-    expect(screen.getByRole('menuitem', { name: /vsr/i })).toBeInTheDocument();
-    expect(screen.getByRole('menuitem', { name: /client testimonials/i })).toBeInTheDocument();
+    const labBtn = screen.getByRole('button', { name: /innovation lab/i });
+    await user.click(labBtn);
+    expect(screen.getByRole('menuitem', { name: /education research/i })).toHaveAttribute('href', '/education-research');
+    expect(screen.getByRole('menuitem', { name: /technology research/i })).toHaveAttribute('href', '/technology-research');
   });
 
-  test('opens mobile navigation drawer and expands Education dropdown with K-12 naming', async () => {
+  test('opens mobile navigation drawer and expands Education dropdown', async () => {
     const user = userEvent.setup();
     renderWithRouter(<Header />);
     await user.click(screen.getByRole('button', { name: /open navigation menu/i }));
     const mobileNav = screen.getByRole('navigation', { name: /mobile navigation/i });
     expect(within(mobileNav).getByRole('link', { name: /our products/i })).toHaveAttribute('href', '/our-products');
+    expect(within(mobileNav).getByRole('link', { name: /vsr/i })).toHaveAttribute('href', '/vsr');
+    expect(within(mobileNav).getByRole('link', { name: /testimonials/i })).toHaveAttribute('href', '/client-testimonials');
     await user.click(within(mobileNav).getByRole('button', { name: /education & training/i }));
     expect(within(mobileNav).getByRole('link', { name: /campus to corporate/i })).toHaveAttribute(
       'href',
       '/campus-to-corporate',
     );
-    expect(within(mobileNav).getByRole('link', { name: /k-12 skill development/i })).toHaveAttribute('href', '/schools');
+    expect(within(mobileNav).getByRole('link', { name: /schools/i })).toHaveAttribute('href', '/schools');
   });
 });
 
 describe('Footer component', () => {
-  test('renders Our Core Services, icon social links without WhatsApp, and separate WhatsApp contact link', () => {
+  test('renders LINKS, SUPPORT, newsletter, Refrens badge, social icons without WhatsApp, and separate WhatsApp link', () => {
     renderWithRouter(<Footer />);
-    expect(screen.getByRole('heading', { name: /our core services/i })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: /^our services$/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^links$/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^support$/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /subscribe to our newsletter/i })).toBeInTheDocument();
 
     const socialGroup = screen.getByLabelText(/social media links/i);
     expect(within(socialGroup).getByRole('link', { name: 'Facebook' })).toBeInTheDocument();
@@ -92,11 +110,12 @@ describe('Footer component', () => {
     expect(within(socialGroup).getByRole('link', { name: 'Instagram' })).toBeInTheDocument();
     expect(within(socialGroup).queryByRole('link', { name: /whatsapp/i })).not.toBeInTheDocument();
 
-    // Separate WhatsApp link still exists under contact info
+    // Separate WhatsApp contact link + Refrens badge
     expect(screen.getByRole('link', { name: /whatsapp/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /our achievement/i })).toHaveAttribute('href', '/our-achievement');
-    expect(screen.getByRole('link', { name: /vsr/i })).toHaveAttribute('href', '/vsr');
-    expect(screen.getByRole('link', { name: /client testimonials/i })).toHaveAttribute('href', '/client-testimonials');
+    expect(screen.getByRole('link', { name: /refrens/i })).toHaveAttribute(
+      'href',
+      'https://www.refrens.com/free-online-invoicing-software',
+    );
     expect(screen.getByText(/info@grexotix\.com/i)).toBeInTheDocument();
   });
 
@@ -108,7 +127,7 @@ describe('Footer component', () => {
     renderWithRouter(<Footer />);
     const input = screen.getByPlaceholderText(/enter your email address/i);
     await user.type(input, 'visitor@example.com');
-    await user.click(screen.getByRole('button', { name: /subscribe/i }));
+    await user.click(screen.getByRole('button', { name: /submit/i }));
     expect(await screen.findByText(/you are subscribed/i)).toBeInTheDocument();
     expect(spy).toHaveBeenCalledWith(
       expect.objectContaining({ email: 'visitor@example.com', source: 'footer' }),
@@ -116,7 +135,7 @@ describe('Footer component', () => {
 
     spy.mockRejectedValueOnce(new Error('Service temporarily unavailable.'));
     await user.type(input, 'fail@example.com');
-    await user.click(screen.getByRole('button', { name: /subscribe/i }));
+    await user.click(screen.getByRole('button', { name: /submit/i }));
     expect(await screen.findByRole('alert')).toHaveTextContent(/temporarily unavailable/i);
   });
 });

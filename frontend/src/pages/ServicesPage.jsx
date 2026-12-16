@@ -1,28 +1,26 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Briefcase, ChevronRight, GraduationCap, Server } from 'lucide-react';
+import { ArrowRight, Briefcase, GraduationCap, Server } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/ui/PageHero';
 import Button from '../components/ui/Button';
-import DynamicIcon from '../components/DynamicIcon';
 import CtaBanner from '../components/CtaBanner';
-import { SERVICES_LIST } from '../data/services';
 
-const PILLARS = [
+const SERVICE_CATEGORIES = [
   {
-    title: 'Our Technology & Digital Services',
-    desc: 'Comprehensive web, mobile, SaaS, e-commerce, UI/UX, branding, digital marketing, and IT security solutions built for conversion and scale.',
+    title: 'IT Services',
+    desc: 'Comprehensive web, WordPress, e-commerce, mobile apps, SaaS, UI/UX design, branding, digital marketing, and software engineering solutions.',
     icon: Server,
     to: '/services/it-services',
   },
   {
     title: 'Education & Training',
-    desc: 'Industry-leading K-12 Skill Development (Pre-KG–12), Campus to Corporate tracks, and Skill Hub courses built around practical outcomes.',
+    desc: 'Structured school skill development, Campus to Corporate (C2C) placement programs, faculty empowerment, and Skill Hub career courses.',
     icon: GraduationCap,
     to: '/education',
   },
   {
-    title: 'Strategic Consulting',
-    desc: 'Business, educational, corporate, and technology consulting turning complex growth challenges into measurable roadmaps.',
+    title: 'Consulting',
+    desc: 'Strategic business, educational, corporate, and technology consulting turning growth objectives into practical execution roadmaps.',
     icon: Briefcase,
     to: '/consulting',
   },
@@ -32,85 +30,64 @@ export default function ServicesPage() {
   return (
     <>
       <Seo
-        title="Services — Technology, Digital Marketing, Education & Consulting"
-        description="Explore Grexotix Technology & Digital Services alongside Education & Training and Strategic Consulting."
+        title="Services — IT Services, Education & Training & Consulting"
+        description="Explore Grexotix primary service pillars: IT Services, Education & Training, and Strategic Consulting."
         path="/services"
       />
       <PageHero
-        eyebrow="Our Core Services"
-        title="Technology, Training &"
-        highlight="Consulting Solutions"
-        description="End-to-end digital systems and growth capabilities engineered for businesses, startups, schools, colleges, and enterprises."
+        eyebrow="Our Services"
+        title="Three Core Pillars of"
+        highlight="Impact & Growth"
+        description="Technology delivery, structured education & training, and strategic consulting tailored for businesses, institutions, and learners."
         breadcrumbs={[{ label: 'Services' }]}
         actions={
-          <Button to="/contact-us" variant="primary" size="lg">
+          <Button to="/contact-us" variant="white" size="lg">
             Discuss Your Project
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         }
       />
 
-      <section className="bg-white py-11 sm:py-14">
-        <div className="gx-container grid grid-cols-1 gap-6 md:grid-cols-3">
-          {PILLARS.map((p) => {
-            const Icon = p.icon;
+      {/* Primary 3 Service Category Cards */}
+      <section className="bg-brand-background py-12 sm:py-16 lg:py-20">
+        <div className="gx-container grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+          {SERVICE_CATEGORIES.map((category) => {
+            const Icon = category.icon;
             return (
-              <Link
-                key={p.title}
-                to={p.to}
-                className="group rounded-2xl border border-border-subtle bg-surface-light p-7 transition-all hover:-translate-y-1 hover:border-cyan/60 hover:bg-white hover:shadow-[var(--shadow-card-hover)]"
+              <div
+                key={category.title}
+                className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-brand-lavender/70 p-8 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary/50 hover:bg-white hover:shadow-[var(--shadow-card-hover)]"
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-cyan group-hover:bg-cyan group-hover:text-navy-deep">
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <h2 className="mt-5 text-xl font-extrabold text-navy group-hover:text-brand-blue">{p.title}</h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-body-muted">{p.desc}</p>
-                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-blue">
-                  Explore
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </Link>
+                <div>
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-brand-primary text-white">
+                    <Icon className="h-7 w-7" aria-hidden="true" />
+                  </span>
+                  <h2 className="mt-6 text-[24px] font-extrabold text-brand-dark sm:text-[26px]">
+                    {category.title}
+                  </h2>
+                  <p className="mt-3 text-[15.5px] leading-relaxed text-body-muted">
+                    {category.desc}
+                  </p>
+                </div>
+
+                <div className="mt-8">
+                  <Link
+                    to={category.to}
+                    className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-5 py-2.5 font-heading text-sm font-bold text-white transition-colors hover:bg-brand-primary-hover"
+                  >
+                    Explore More
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
             );
           })}
         </div>
       </section>
 
-      <section className="border-t border-border-subtle bg-surface-light py-12 sm:py-14">
-        <div className="gx-container">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold tracking-[0.14em] text-brand-blue uppercase">Full Technology Suite</p>
-            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-navy sm:text-[34px]">Our Technology &amp; Digital Services</h2>
-          </div>
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES_LIST.map((svc) => (
-              <Link
-                key={svc.slug}
-                to={`/services/${svc.slug}`}
-                className="group flex flex-col rounded-xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)] transition-all hover:-translate-y-0.5 hover:border-brand-blue/40 hover:shadow-[var(--shadow-card-hover)]"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-surface-muted text-brand-blue group-hover:bg-navy group-hover:text-cyan">
-                    <DynamicIcon name={svc.icon} className="h-5 w-5" />
-                  </span>
-                  <span className="rounded-full bg-surface-light px-2.5 py-1 text-[11px] font-semibold text-body-muted">
-                    {svc.category}
-                  </span>
-                </div>
-                <h3 className="mt-4 text-lg font-bold text-navy group-hover:text-brand-blue">{svc.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-body-muted">{svc.shortDesc}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-blue">
-                  Learn More
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <CtaBanner
         title="Not Sure Which Service Fits Your Goal?"
-        description="Share your objective with our team — we'll recommend the right architecture, scope, and roadmap."
+        description="Share your objective with our team — we'll recommend the right architecture, training track, or roadmap."
       />
     </>
   );

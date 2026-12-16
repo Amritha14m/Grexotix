@@ -1,57 +1,30 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  Briefcase,
-  CheckCircle2,
-  Cloud,
-  Globe,
-  Layout,
-  Mail,
-  MapPin,
-  Phone,
-  Server,
-  ShoppingCart,
-  Smartphone,
-  TrendingUp,
-} from 'lucide-react';
+import { CheckCircle2, ChevronRight, Mail, MapPin, Phone } from 'lucide-react';
 import { SITE } from '../data/site';
 import { api } from '../services/api';
-import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppBusinessIcon } from './BrandIcons';
+import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppGlyphIcon } from './BrandIcons';
 
-const CORE_SERVICE_LINKS = [
-  { label: 'IT Services', to: '/services/it-services', Icon: Server, color: 'text-sky-400' },
-  { label: 'Web Development', to: '/services/web-development', Icon: Globe, color: 'text-cyan' },
-  { label: 'WordPress Sites', to: '/services/wordpress-development', Icon: Layout, color: 'text-indigo-400' },
-  { label: 'E-Commerce', to: '/services/e-commerce-development', Icon: ShoppingCart, color: 'text-emerald-400' },
-  { label: 'Mobile Apps', to: '/services/mobile-apps', Icon: Smartphone, color: 'text-violet-400' },
-  { label: 'SaaS Development', to: '/services/saas-development', Icon: Cloud, color: 'text-blue-400' },
-  { label: 'Digital Marketing', to: '/services/digital-marketing', Icon: TrendingUp, color: 'text-orange-400' },
-  { label: 'Consulting', to: '/consulting', Icon: Briefcase, color: 'text-amber-400' },
+const FOOTER_LINKS = [
+  ['Home', '/'],
+  ['About Us', '/about-us'],
+  ['Services', '/services'],
+  ['Innovation Lab', '/innovation-lab'],
+  ['Opportunities', '/opportunities'],
+];
+
+const FOOTER_SUPPORT = [
+  ['Terms & Conditions', '/terms-conditions'],
+  ['Privacy Policy', '/privacy-policy'],
+  ['FAQ', '/faqs'],
+  ['Blog', '/blog'],
+  ['Contact Us', '/contact-us'],
 ];
 
 const SOCIAL_LINKS = [
-  {
-    label: 'Facebook',
-    href: SITE.social.facebook,
-    Icon: FacebookIcon,
-    hoverClass: 'hover:border-[#1877F2] hover:bg-[#1877F2] hover:text-white',
-    colorClass: 'text-[#60A5FA]',
-  },
-  {
-    label: 'LinkedIn',
-    href: SITE.social.linkedin,
-    Icon: LinkedInIcon,
-    hoverClass: 'hover:border-[#0A66C2] hover:bg-[#0A66C2] hover:text-white',
-    colorClass: 'text-[#38BDF8]',
-  },
-  {
-    label: 'Instagram',
-    href: SITE.social.instagram,
-    Icon: InstagramIcon,
-    hoverClass: 'hover:border-[#E1306C] hover:bg-[#E1306C] hover:text-white',
-    colorClass: 'text-[#F472B6]',
-  },
+  { label: 'Facebook', href: SITE.social.facebook, Icon: FacebookIcon },
+  { label: 'LinkedIn', href: SITE.social.linkedin, Icon: LinkedInIcon },
+  { label: 'Instagram', href: SITE.social.instagram, Icon: InstagramIcon },
 ];
 
 export default function Footer() {
@@ -73,33 +46,60 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-navy-deep text-slate-300">
-      <div className="border-b border-white/10">
-        <div className="gx-container grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
-          {/* Brand Column */}
-          <div className="lg:col-span-4">
-            <Link
-              to="/"
-              className="inline-flex items-center rounded-lg bg-white px-3 py-1.5"
-              aria-label="Grexotix Home"
-            >
-              <img
-                src={SITE.logo}
-                alt="Grexotix — Enhancing Innovation"
-                className="h-9 w-auto object-contain"
-                width="148"
-                height="54"
-              />
-            </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
-              {SITE.legalName} blends technology, education, consulting, and R&amp;D innovation to help businesses grow,
-              institutions excel, and learners become future-ready across India and 9 countries.
-            </p>
-            <p className="mt-3 text-xs font-semibold tracking-wide text-cyan uppercase">{SITE.tagline}</p>
+    <footer className="gx-purple-gradient text-white">
+      <div className="gx-container grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12 lg:py-14">
+        {/* Col 1: Brand + Official Contact + Follow Us */}
+        <div className="lg:col-span-4">
+          <Link
+            to="/"
+            className="inline-flex items-center rounded-md bg-white px-3.5 py-2"
+            aria-label="Grexotix Home"
+          >
+            <img
+              src={SITE.logo}
+              alt="Grexotix — Enhancing Innovation"
+              className="h-10 w-auto object-contain"
+              width="160"
+              height="58"
+            />
+          </Link>
 
-            {/* Social Media Icons (WhatsApp shown separately under contact details) */}
-            <div className="mt-5 flex items-center gap-2.5" aria-label="Social media links">
-              {SOCIAL_LINKS.map(({ label, href, Icon, hoverClass, colorClass }) => (
+          <ul className="mt-5 space-y-3 text-[14.5px] leading-relaxed text-white/90">
+            <li>
+              <a href={SITE.phoneHref} className="inline-flex items-center gap-2.5 transition-colors hover:text-brand-teal-light">
+                <Phone className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+                <span>{SITE.phoneDisplay}</span>
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${SITE.emailPrimary}`} className="inline-flex items-center gap-2.5 transition-colors hover:text-brand-teal-light">
+                <Mail className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+                <span>{SITE.emailPrimary}</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={SITE.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 text-[#7AE99B] transition-colors hover:underline"
+              >
+                <WhatsAppGlyphIcon className="h-4 w-4 shrink-0" />
+                <span>WhatsApp</span>
+              </a>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <MapPin className="mt-1 h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+              <span>
+                {SITE.address.line1} {SITE.address.line2} {SITE.address.line3}
+              </span>
+            </li>
+          </ul>
+
+          <div className="mt-6">
+            <p className="font-heading text-sm font-bold text-white">Follow us:</p>
+            <div className="mt-3 flex items-center gap-2.5" aria-label="Social media links">
+              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
                 <a
                   key={label}
                   href={href}
@@ -107,165 +107,143 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
-                  className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/6 backdrop-blur-sm transition-colors ${colorClass} ${hoverClass}`}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-brand-primary transition-colors hover:bg-brand-teal hover:text-white"
                 >
-                  <Icon className="h-4.5 w-4.5" />
+                  <Icon className="h-4 w-4" />
                 </a>
               ))}
             </div>
           </div>
+        </div>
 
-          {/* Quick Links */}
-          <div className="lg:col-span-2">
-            <h3 className="text-sm font-bold tracking-wider text-white uppercase">Quick Links</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {[
-                ['Home', '/'],
-                ['About Us', '/about-us'],
-                ['Our Achievement', '/our-achievement'],
-                ['VSR', '/vsr'],
-                ['Client Testimonials', '/client-testimonials'],
-                ['Innovation Lab', '/innovation-lab'],
-                ['Our Products', '/our-products'],
-                ['Our Network', '/our-network'],
-                ['Our Associates', '/our-network#our-associates'],
-                ['Careers & Internships', '/opportunities'],
-                ['Insights & Blog', '/blog'],
-                ['FAQs', '/faqs'],
-                ['Contact Us', '/contact-us'],
-              ].map(([label, to]) => (
-                <li key={to + label}>
-                  <Link to={to} className="text-slate-300 transition-colors hover:text-cyan">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Our Core Services */}
-          <div className="lg:col-span-2">
-            <h3 className="text-sm font-bold tracking-wider text-white uppercase">Our Core Services</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {CORE_SERVICE_LINKS.map(({ label, to, Icon, color }) => (
-                <li key={to}>
-                  <Link to={to} className="inline-flex items-center gap-2 text-slate-300 transition-colors hover:text-cyan">
-                    <Icon className={`h-4 w-4 shrink-0 ${color}`} aria-hidden="true" />
-                    <span>{label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Education & Contact */}
-          <div className="lg:col-span-4">
-            <h3 className="text-sm font-bold tracking-wider text-white uppercase">Education &amp; Contact</h3>
-            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              {[
-                ['Campus to Corporate', '/campus-to-corporate'],
-                ['K-12 Skill Development', '/schools'],
-                ['Skill Hub', '/skill-hub'],
-                ['Register for Events', '/register-for-events'],
-              ].map(([label, to]) => (
-                <li key={to}>
-                  <Link to={to} className="text-slate-300 transition-colors hover:text-cyan">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-5 space-y-2.5 text-sm text-slate-300">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
-                <span>
-                  {SITE.address.line1} {SITE.address.line2} {SITE.address.line3}
-                </span>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                <a href={SITE.phoneHref} className="inline-flex items-center gap-2 hover:text-cyan">
-                  <Phone className="h-4 w-4 text-cyan" aria-hidden="true" />
-                  {SITE.phoneDisplay}
-                </a>
-                <a href={`mailto:${SITE.emailPrimary}`} className="inline-flex items-center gap-2 hover:text-cyan">
-                  <Mail className="h-4 w-4 text-cyan" aria-hidden="true" />
-                  {SITE.emailPrimary}
-                </a>
-                <a
-                  href={SITE.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[#4ADE80] hover:underline"
+        {/* Col 2: LINKS */}
+        <div className="lg:col-span-2">
+          <h3 className="font-heading text-[16px] font-bold tracking-wider text-white uppercase">
+            Links
+          </h3>
+          <ul className="mt-5 space-y-3 text-[14.5px]">
+            {FOOTER_LINKS.map(([label, to]) => (
+              <li key={to}>
+                <Link
+                  to={to}
+                  className="inline-flex items-center gap-2 text-white/85 transition-colors hover:text-brand-teal-light"
                 >
-                  <WhatsAppBusinessIcon className="h-5 w-5" />
-                  WhatsApp
-                </a>
-              </div>
-            </div>
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-brand-teal-light" aria-hidden="true" />
+                  <span>{label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-            {/* Newsletter */}
-            <form onSubmit={handleSubscribe} className="mt-6" noValidate>
-              <label htmlFor="footer-newsletter" className="block text-xs font-semibold tracking-wider text-white uppercase">
-                Subscribe for Updates
+        {/* Col 3: SUPPORT */}
+        <div className="lg:col-span-3">
+          <h3 className="font-heading text-[16px] font-bold tracking-wider text-white uppercase">
+            Support
+          </h3>
+          <ul className="mt-5 space-y-3 text-[14.5px]">
+            {FOOTER_SUPPORT.map(([label, to]) => (
+              <li key={to}>
+                <Link
+                  to={to}
+                  className="inline-flex items-center gap-2 text-white/85 transition-colors hover:text-brand-teal-light"
+                >
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-brand-teal-light" aria-hidden="true" />
+                  <span>{label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Col 4: Newsletter + Refrens Badge */}
+        <div className="lg:col-span-3">
+          <h3 className="font-heading text-[16px] font-bold tracking-wider text-white uppercase">
+            Subscribe to our newsletter!
+          </h3>
+          <p className="mt-3 text-[14.5px] text-white/85">
+            Get the latest update of our company
+          </p>
+
+          <form onSubmit={handleSubscribe} className="mt-4 space-y-3" noValidate>
+            <div>
+              <label htmlFor="footer-newsletter" className="block text-sm font-semibold text-white">
+                Email
               </label>
-              <div className="mt-2 flex gap-2">
-                <input
-                  id="footer-newsletter"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email address"
-                  className="min-w-0 flex-1 rounded-lg border border-white/15 bg-white/8 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-cyan focus:outline-none"
-                />
-                <input
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={honeypot}
-                  onChange={(e) => setHoneypot(e.target.value)}
-                  className="hidden"
-                  aria-hidden="true"
-                />
-                <button
-                  type="submit"
-                  disabled={status.state === 'loading'}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-cyan px-4 py-2.5 text-sm font-semibold text-navy-deep transition-colors hover:bg-[#19d6f2] disabled:opacity-60"
-                >
-                  {status.state === 'loading' ? '...' : 'Subscribe'}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-              {status.state === 'success' && (
-                <p role="status" className="mt-2 flex items-center gap-1.5 text-xs text-emerald-300">
-                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  {status.message}
-                </p>
-              )}
-              {status.state === 'error' && (
-                <p role="alert" className="mt-2 text-xs text-orange-300">
-                  {status.message}
-                </p>
-              )}
-            </form>
-          </div>
+              <input
+                id="footer-newsletter"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email address"
+                className="mt-1.5 w-full rounded-md border border-white/25 bg-white px-3.5 py-2.5 text-sm text-brand-charcoal placeholder:text-slate-500 focus:border-brand-teal focus:outline-none"
+              />
+            </div>
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              className="hidden"
+              aria-hidden="true"
+            />
+            <button
+              type="submit"
+              disabled={status.state === 'loading'}
+              className="inline-flex cursor-pointer items-center justify-center rounded-md bg-white px-6 py-2.5 font-heading text-sm font-bold text-brand-primary transition-colors hover:bg-brand-lavender disabled:opacity-60"
+            >
+              {status.state === 'loading' ? 'Submitting...' : 'Submit'}
+            </button>
+
+            {status.state === 'success' && (
+              <p role="status" className="flex items-center gap-1.5 text-xs text-emerald-200">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                {status.message}
+              </p>
+            )}
+            {status.state === 'error' && (
+              <p role="alert" className="text-xs text-amber-200">
+                {status.message}
+              </p>
+            )}
+          </form>
+
+          <a
+            href={SITE.refrensUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-block overflow-hidden rounded-lg transition-opacity hover:opacity-90"
+            aria-label="Accounting Powered by Refrens.com"
+          >
+            <img
+              src={SITE.refrensBadge}
+              alt="Accounting Powered by Refrens.com"
+              className="h-auto w-[210px] object-contain"
+              width="210"
+              height="68"
+              loading="lazy"
+            />
+          </a>
         </div>
       </div>
 
-      {/* Bottom Legal Bar */}
-      <div className="gx-container flex flex-col items-center justify-between gap-3 py-5 pr-16 text-xs text-slate-400 sm:flex-row sm:pr-20">
-        <p>© {new Date().getFullYear()} {SITE.legalName}. All Rights Reserved.</p>
-        <div className="flex flex-wrap items-center gap-5">
-          <Link to="/privacy-policy" className="transition-colors hover:text-cyan">
-            Privacy Policy
-          </Link>
-          <Link to="/terms-conditions" className="transition-colors hover:text-cyan">
-            Terms of Use
-          </Link>
-          <Link to="/contact-us" className="transition-colors hover:text-cyan">
-            Contact Us
-          </Link>
+      {/* Bottom Copyright Strip */}
+      <div className="border-t border-white/15 bg-black/15">
+        <div className="gx-container flex flex-col items-center justify-between gap-2 py-4 pr-16 text-center text-[13.5px] text-white/85 sm:flex-row sm:pr-20 sm:text-left">
+          <p>© {new Date().getFullYear()} Grexotix Edutech. All Rights Reserved.</p>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link to="/our-achievement" className="transition-colors hover:text-brand-teal-light">
+              Our Achievement
+            </Link>
+            <Link to="/campus-to-corporate" className="transition-colors hover:text-brand-teal-light">
+              Campus to Corporate
+            </Link>
+            <Link to="/our-products" className="transition-colors hover:text-brand-teal-light">
+              Our Products
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

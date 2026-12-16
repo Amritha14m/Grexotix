@@ -63,7 +63,7 @@ export default function EducationPage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-cyan group-hover:bg-cyan group-hover:text-navy-deep">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-primary text-white group-hover:bg-brand-teal">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>
                     <span className="rounded-full bg-cyan/15 px-3 py-1 text-xs font-bold text-navy">

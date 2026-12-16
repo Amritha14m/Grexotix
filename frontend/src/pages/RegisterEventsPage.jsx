@@ -219,7 +219,7 @@ export default function RegisterEventsPage() {
                         type="button"
                         onClick={() => toggleCategory(cat)}
                         className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                          active ? 'border-navy bg-navy text-cyan' : 'border-border-subtle bg-surface-light text-navy hover:border-cyan'
+                          active ? 'border-brand-primary bg-brand-primary text-white' : 'border-border-subtle bg-brand-lavender text-brand-dark hover:border-brand-primary'
                         }`}
                       >
                         {cat}

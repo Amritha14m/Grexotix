@@ -1,4 +1,4 @@
-import { ArrowLeft, Cpu, Layers, Mail, Sparkles } from 'lucide-react';
+import { ArrowLeft, Cpu, Layers, Mail, ShieldCheck } from 'lucide-react';
 import Seo from '../components/Seo';
 import Button from '../components/ui/Button';
 import { SITE } from '../data/site';
@@ -12,87 +12,112 @@ export default function OurProductsPage() {
         path="/our-products"
       />
 
-      <section className="gx-hero-surface relative overflow-hidden py-20 text-white sm:py-24 lg:py-28">
-        <div className="gx-container relative">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+      <section className="gx-purple-gradient relative overflow-hidden py-16 text-white sm:py-20 lg:py-24">
+        <div className="gx-container">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Copy */}
             <div className="lg:col-span-7">
-              <p className="inline-flex items-center rounded-full border border-cyan/35 bg-cyan/10 px-4 py-1.5 text-xs font-bold tracking-[0.16em] text-cyan uppercase backdrop-blur-sm sm:text-sm">
+              <p className="font-heading text-xs font-bold tracking-[0.14em] text-brand-teal-light uppercase sm:text-sm">
                 Grexotix Edutech LLP
               </p>
 
-              <h1 className="mt-5 text-[38px] leading-[1.08] font-extrabold tracking-tight text-white sm:text-[50px] lg:text-[60px]">
-                OUR <span className="text-cyan">PRODUCTS</span>
+              <h1 className="mt-3 text-[36px] leading-[1.08] font-extrabold tracking-tight text-white sm:text-[46px] lg:text-[56px]">
+                OUR <span className="text-brand-teal-light">PRODUCTS</span>
               </h1>
 
-              <p className="mt-4 font-heading text-lg font-bold text-slate-100 sm:text-2xl">
+              <p className="mt-3.5 font-heading text-lg font-semibold text-brand-lavender sm:text-2xl">
                 Innovative Digital Products &amp; Solutions by Grexotix.
               </p>
 
-              <div className="mt-8 rounded-2xl border border-cyan/30 bg-white/6 p-6 backdrop-blur-xs sm:p-8">
-                <div className="inline-flex items-center gap-2 rounded-lg bg-orange-cta px-3.5 py-1.5 text-xs font-extrabold tracking-[0.14em] text-white uppercase sm:text-sm">
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+              <div className="gx-purple-card mt-7 rounded-2xl p-6 sm:p-8">
+                <span className="inline-flex items-center rounded-md bg-brand-teal px-3.5 py-1.5 font-heading text-xs font-bold tracking-[0.12em] text-white uppercase sm:text-sm">
                   Coming Soon
-                </div>
+                </span>
 
-                <p className="mt-5 text-[16px] leading-relaxed text-slate-100 sm:text-[18px]">
+                <p className="mt-5 text-[16px] leading-relaxed text-white sm:text-[18px]">
                   We are working on innovative digital products designed to simplify business operations, improve
                   productivity and create better digital experiences.
                 </p>
-                <p className="mt-4 text-[16px] font-medium leading-relaxed text-cyan sm:text-[18px]">
+                <p className="mt-4 text-[16px] font-medium leading-relaxed text-brand-teal-light sm:text-[18px]">
                   Stay connected with Grexotix. Exciting solutions are coming soon!
                 </p>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <Button to="/" variant="outlineLight" size="lg">
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   Back to Home
                 </Button>
-                <Button to="/contact-us?type=General+Enquiry" variant="primary" size="lg">
+                <Button to="/contact-us?type=General+Enquiry" variant="white" size="lg">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   Enquire / Contact Us
                 </Button>
               </div>
 
-              <p className="mt-6 text-sm text-slate-300">
+              <p className="mt-6 text-sm text-brand-lavender/90">
                 Interested in early updates or custom product partnerships? Email{' '}
-                <a href={`mailto:${SITE.emailPrimary}`} className="font-semibold text-cyan hover:underline">
+                <a
+                  href={`mailto:${SITE.emailPrimary}`}
+                  className="font-semibold text-brand-teal-light hover:underline"
+                >
                   {SITE.emailPrimary}
                 </a>
                 .
               </p>
             </div>
 
-            {/* Right Subtle Animated Geometric Product Visual */}
-            <div className="flex items-center justify-center lg:col-span-5">
-              <div
-                className="relative flex h-[280px] w-[280px] items-center justify-center sm:h-[340px] sm:w-[340px] lg:h-[380px] lg:w-[380px]"
-                aria-hidden="true"
-              >
-                {/* Outer orbit ring */}
-                <div className="gx-orbit absolute inset-0 rounded-full border border-dashed border-cyan/35">
-                  <span className="absolute -top-2.5 left-1/2 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full bg-cyan shadow-[0_0_20px_rgba(0,201,232,0.8)]" />
-                </div>
-
-                {/* Middle ring */}
-                <div className="gx-orbit-reverse absolute inset-8 rounded-full border border-white/15 sm:inset-10">
-                  <span className="absolute top-1/2 -right-2 flex h-4 w-4 -translate-y-1/2 items-center justify-center rounded-full bg-orange-cta shadow-[0_0_16px_rgba(244,119,33,0.75)]" />
-                </div>
-
-                {/* Inner glowing core card */}
-                <div className="relative flex h-40 w-40 flex-col items-center justify-center rounded-3xl border border-cyan/40 bg-navy-deep/90 p-5 text-center shadow-[0_0_60px_-10px_rgba(0,201,232,0.4)] sm:h-48 sm:w-48">
+            {/* Right Clean Editorial Product Development Card (no floating AI dots) */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-white/20 bg-white p-7 text-brand-dark shadow-lg sm:p-9">
+                <div className="flex items-center gap-4 border-b border-border-subtle pb-5">
                   <img
                     src={SITE.logoMark}
-                    alt=""
-                    className="h-14 w-14 rounded-xl bg-white p-1.5 object-contain sm:h-16 sm:w-16"
+                    alt="Grexotix mark"
+                    className="h-14 w-14 rounded-lg border border-border-subtle object-contain p-1"
+                    width="56"
+                    height="56"
                   />
-                  <span className="mt-3 font-heading text-xs font-extrabold tracking-[0.18em] text-cyan uppercase">
-                    In Development
-                  </span>
-                  <div className="mt-2.5 flex items-center gap-2 text-slate-300">
-                    <Cpu className="h-4 w-4" />
-                    <Layers className="h-4 w-4" />
+                  <div>
+                    <p className="font-heading text-xs font-bold tracking-[0.12em] text-brand-teal-dark uppercase">
+                      Status
+                    </p>
+                    <h2 className="text-xl font-extrabold text-brand-dark">In Development</h2>
+                  </div>
+                </div>
+
+                <div className="mt-6 space-y-4">
+                  <div className="flex items-start gap-3.5">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-lavender text-brand-primary">
+                      <Layers className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="font-heading text-[15px] font-bold text-brand-dark">Business Operations</h3>
+                      <p className="mt-0.5 text-sm text-body-muted">
+                        Tools engineered to streamline workflows and daily coordination.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3.5">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-lavender text-brand-primary">
+                      <Cpu className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="font-heading text-[15px] font-bold text-brand-dark">Productivity &amp; Automation</h3>
+                      <p className="mt-0.5 text-sm text-body-muted">
+                        Practical software built to reduce repetitive manual effort.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3.5">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-lavender text-brand-primary">
+                      <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="font-heading text-[15px] font-bold text-brand-dark">Reliable Digital Experiences</h3>
+                      <p className="mt-0.5 text-sm text-body-muted">
+                        Clean, responsive, security-focused architecture from day one.
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
