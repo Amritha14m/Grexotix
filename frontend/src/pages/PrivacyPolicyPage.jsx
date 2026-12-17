@@ -30,12 +30,12 @@ export default function PrivacyPolicyPage() {
         description="Effective Date: 24 October 2024 · Grexotix Edutech LLP"
         breadcrumbs={[{ label: 'Privacy Policy' }]}
       />
-      <section className="bg-transparent py-11 sm:py-14">
+      <section className="bg-off-white py-11 sm:py-14">
         <div className="gx-container max-w-3xl space-y-6">
           {SECTIONS.map(([heading, body]) => (
-            <div key={heading} className="rounded-xl border border-white/15 bg-white/[0.045] p-5">
-              <h2 className="text-base font-extrabold text-white">{heading}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-body">{body}</p>
+            <div key={heading} className="gx-surface-card rounded-xl p-5">
+              <h2 className="text-base font-extrabold text-charcoal">{heading}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-charcoal-muted">{body}</p>
             </div>
           ))}
         </div>

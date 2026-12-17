@@ -36,33 +36,33 @@ export default function SchoolsPage() {
         }
       />
 
-      <section className="bg-transparent py-11 sm:py-14">
+      <section className="bg-off-white py-11 sm:py-14">
         <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <img
               src={assetUrl('/images/photos/schools-holistic.jpg')}
               alt="Teacher guiding Indian school students on a hands-on STEM and digital learning project"
-              className="aspect-[16/10] w-full rounded-2xl border border-white/15 object-cover shadow-[var(--shadow-card)] gx-card-hover"
+              className="gx-card-hover aspect-[16/10] w-full rounded-2xl border border-charcoal/10 object-cover shadow-[var(--shadow-card)]"
             />
           </div>
           <div className="lg:col-span-6">
-            <p className="text-xs font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">Whole-Child Development</p>
-            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">
+            <p className="text-xs font-bold tracking-[0.14em] text-teal-text uppercase">Whole-Child Development</p>
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-charcoal sm:text-[34px]">
               Skills Beyond Textbooks, Starting at the Right Age
             </h2>
-            <p className="mt-3 text-[16px] leading-relaxed text-body-muted">
+            <p className="mt-3 text-[16px] leading-relaxed text-charcoal-muted">
               Our grade-wise learning pathway balances strong foundational academics with age-appropriate coding, AI
               literacy, design thinking, public speaking, emotional awareness, yoga/fitness, and civic integrity.
             </p>
-            <div className="mt-5 grid grid-cols-2 gap-3 text-sm font-semibold text-white">
+            <div className="mt-5 grid grid-cols-2 gap-3 text-sm font-semibold text-charcoal">
               {[
                 'STEM & Coding Labs',
                 'AI & Robotics Basics',
                 'Communication & EI',
                 'Leadership & Ethics',
               ].map((tag) => (
-                <div key={tag} className="flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.045] px-3.5 py-2.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
+                <div key={tag} className="flex items-center gap-2 rounded-lg border border-charcoal/10 bg-white px-3.5 py-2.5 shadow-2xs">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                   <span>{tag}</span>
                 </div>
               ))}
@@ -71,11 +71,11 @@ export default function SchoolsPage() {
         </div>
       </section>
 
-      <section className="border-t border-white/15 gx-section-alt py-12 sm:py-14">
+      <section className="gx-section-lavender py-12 sm:py-14">
         <div className="gx-container">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">Grade-Wise Learning Journey</h2>
-            <p className="mt-2 text-sm text-body-muted">Select a grade band to explore focus areas, key modules, and student outcomes.</p>
+            <h2 className="text-[26px] leading-tight font-extrabold text-charcoal sm:text-[34px]">Grade-Wise Learning Journey</h2>
+            <p className="mt-2 text-sm text-charcoal-muted">Select a grade band to explore focus areas, key modules, and student outcomes.</p>
           </div>
 
           <div
@@ -94,8 +94,8 @@ export default function SchoolsPage() {
                   onClick={() => setActiveId(g.id)}
                   className={`cursor-pointer rounded-lg border px-4 py-2.5 text-sm font-bold transition-all ${
                     selected
-                      ? 'border-white/20 bg-[#200142] border border-white/25 text-white shadow-sm'
-                      : 'border-white/15 bg-[#200142] text-white hover:border-white/40'
+                      ? 'border-primary bg-primary text-white shadow-sm'
+                      : 'border-charcoal/15 bg-white text-charcoal hover:border-primary/40 hover:text-primary'
                   }`}
                 >
                   {g.label}
@@ -104,30 +104,30 @@ export default function SchoolsPage() {
             })}
           </div>
 
-          <div role="tabpanel" className="mx-auto mt-8 max-w-4xl rounded-2xl border border-white/15 bg-[#200142] p-7 shadow-[var(--shadow-card)] gx-card-hover sm:p-9">
+          <div role="tabpanel" className="gx-surface-card gx-card-hover mx-auto mt-8 max-w-4xl rounded-2xl p-7 sm:p-9">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white border border-white/15">{current.label}</span>
-              <span className="text-xs font-semibold tracking-wider text-[#D0CCD8] uppercase">{current.stage}</span>
+              <span className="rounded-full border border-primary/20 bg-lavender px-3 py-1 text-xs font-bold text-primary">{current.label}</span>
+              <span className="text-xs font-semibold tracking-wider text-teal-text uppercase">{current.stage}</span>
             </div>
-            <h3 className="mt-3 text-2xl font-extrabold text-white">{current.stage}</h3>
-            <p className="mt-2 text-[15px] text-body-muted">
-              <strong className="text-white">Focus:</strong> {current.focus}
+            <h3 className="mt-3 text-2xl font-extrabold text-charcoal">{current.stage}</h3>
+            <p className="mt-2 text-[15px] text-charcoal-muted">
+              <strong className="text-charcoal">Focus:</strong> {current.focus}
             </p>
 
-            <h4 className="mt-6 text-xs font-bold tracking-wider text-[#D0CCD8] uppercase">What Students Learn</h4>
+            <h4 className="mt-6 text-xs font-bold tracking-wider text-teal-text uppercase">What Students Learn</h4>
             <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {current.learnings.map((l) => (
-                <li key={l} className="flex items-start gap-2.5 rounded-lg border border-white/15 bg-white/[0.045] p-3 text-sm text-white">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
+                <li key={l} className="flex items-start gap-2.5 rounded-lg border border-charcoal/10 bg-off-white p-3 text-sm text-charcoal">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                   <span>{l}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-6 flex items-start gap-3 rounded-xl border border-white/20 bg-white/10 p-4 text-sm text-white">
-              <Target className="mt-0.5 h-5 w-5 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
+            <div className="mt-6 flex items-start gap-3 rounded-xl border border-primary/15 bg-lavender/75 p-4 text-sm text-charcoal">
+              <Target className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
               <div>
-                <span className="font-bold">Outcome: </span>
+                <span className="font-bold text-primary">Outcome: </span>
                 {current.outcome}
               </div>
             </div>

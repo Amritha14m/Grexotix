@@ -45,7 +45,7 @@ export default function C2CProgramDetailPage() {
               Enquire About This Program
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
-            <Button to="/campus-to-corporate#programs" variant="outlineLight" size="lg">
+            <Button to="/campus-to-corporate#programs" variant="outline" size="lg">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               All 15 Programs
             </Button>
@@ -53,79 +53,79 @@ export default function C2CProgramDetailPage() {
         }
       />
 
-      <section className="bg-transparent py-11 sm:py-14">
+      <section className="bg-off-white py-11 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Main Content */}
           <div className="space-y-10 lg:col-span-7">
             <div>
-              <h2 className="text-xl font-extrabold text-white sm:text-2xl">Program Objective</h2>
-              <p className="mt-3 text-[16px] leading-relaxed text-body">{program.objective}</p>
+              <h2 className="text-xl font-extrabold text-charcoal sm:text-2xl">Program Objective</h2>
+              <p className="mt-3 text-[16px] leading-relaxed text-charcoal-muted">{program.objective}</p>
             </div>
 
             <div>
-              <h2 className="text-xl font-extrabold text-white sm:text-2xl">Key Modules</h2>
+              <h2 className="text-xl font-extrabold text-charcoal sm:text-2xl">Key Modules</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {program.keyModules.map((mod, idx) => (
-                  <div key={mod.title} className="rounded-xl border border-white/15 bg-white/[0.045] p-5">
-                    <span className="font-heading text-xs font-extrabold text-[#D0CCD8]">
+                  <div key={mod.title} className="gx-surface-card rounded-xl p-5">
+                    <span className="font-heading text-xs font-extrabold text-teal-text">
                       MODULE {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <h3 className="mt-1.5 text-base font-bold text-white">{mod.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-body-muted">{mod.detail}</p>
+                    <h3 className="mt-1.5 text-base font-bold text-charcoal">{mod.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-charcoal-muted">{mod.detail}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             <div>
-              <h2 className="text-xl font-extrabold text-white sm:text-2xl">What You Will Learn</h2>
+              <h2 className="text-xl font-extrabold text-charcoal sm:text-2xl">What You Will Learn</h2>
               <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {program.whatYouLearn.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-body">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-charcoal">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-white/20 bg-white/10 p-6">
-              <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-white uppercase">
-                <Target className="h-4 w-4 text-[#D0CCD8]" aria-hidden="true" />
+            <div className="rounded-2xl border border-primary/15 bg-lavender/75 p-6">
+              <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-primary uppercase">
+                <Target className="h-4 w-4 text-primary" aria-hidden="true" />
                 Expected Learning Outcomes
               </div>
-              <p className="mt-2.5 text-[15px] font-medium leading-relaxed text-white">{program.outcome}</p>
+              <p className="mt-2.5 text-[15px] font-medium leading-relaxed text-charcoal">{program.outcome}</p>
             </div>
           </div>
 
           {/* Sidebar Info */}
           <aside className="space-y-5 lg:col-span-5">
-            <div className="rounded-xl border border-white/15 bg-white/[0.045] p-6">
-              <h3 className="text-sm font-bold tracking-wider text-white uppercase">Program Snapshot</h3>
+            <div className="gx-surface-card rounded-xl p-6">
+              <h3 className="text-sm font-bold tracking-wider text-teal-text uppercase">Program Snapshot</h3>
               <dl className="mt-4 space-y-4 text-sm">
                 <div className="flex items-start gap-3">
-                  <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
+                  <Users className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   <div>
-                    <dt className="font-semibold text-white">Target Audience</dt>
-                    <dd className="mt-0.5 text-body-muted">{program.targetAudience}</dd>
+                    <dt className="font-semibold text-charcoal">Target Audience</dt>
+                    <dd className="mt-0.5 text-charcoal-muted">{program.targetAudience}</dd>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   <div>
-                    <dt className="font-semibold text-white">Format &amp; Duration</dt>
-                    <dd className="mt-0.5 text-body-muted">{program.format}</dd>
+                    <dt className="font-semibold text-charcoal">Format &amp; Duration</dt>
+                    <dd className="mt-0.5 text-charcoal-muted">{program.format}</dd>
                   </div>
                 </div>
               </dl>
 
-              <div className="mt-5 border-t border-white/15 pt-4">
-                <p className="text-xs font-bold tracking-wider text-white uppercase">Program Highlights</p>
+              <div className="mt-5 border-t border-charcoal/10 pt-4">
+                <p className="text-xs font-bold tracking-wider text-teal-text uppercase">Program Highlights</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {program.highlights.map((h) => (
                     <span
                       key={h}
-                      className="rounded-full border border-white/15 bg-[#200142] px-3 py-1 text-xs font-medium text-white"
+                      className="rounded-full border border-primary/18 bg-lavender px-3 py-1 text-xs font-medium text-plum-dark"
                     >
                       {h}
                     </span>
@@ -135,17 +135,17 @@ export default function C2CProgramDetailPage() {
             </div>
 
             {related.length > 0 && (
-              <div className="rounded-xl border border-white/15 bg-[#200142] p-6">
-                <h3 className="text-sm font-bold tracking-wider text-white uppercase">Related Programs</h3>
+              <div className="gx-surface-card rounded-xl p-6">
+                <h3 className="text-sm font-bold tracking-wider text-teal-text uppercase">Related Programs</h3>
                 <ul className="mt-4 space-y-3">
                   {related.map((rel) => (
                     <li key={rel.slug}>
                       <Link
                         to={`/campus-to-corporate/${rel.slug}`}
-                        className="group block rounded-lg border border-white/15 p-3.5 transition-colors hover:border-white/40 hover:bg-white/[0.1]"
+                        className="group block rounded-lg border border-charcoal/10 bg-off-white p-3.5 transition-colors hover:border-primary/35 hover:bg-lavender/50"
                       >
-                        <p className="text-sm font-bold text-white group-hover:text-white">{rel.name}</p>
-                        <p className="mt-1 text-xs text-body-muted">{rel.shortDesc}</p>
+                        <p className="text-sm font-bold text-charcoal group-hover:text-primary">{rel.name}</p>
+                        <p className="mt-1 text-xs text-charcoal-muted">{rel.shortDesc}</p>
                       </Link>
                     </li>
                   ))}
@@ -156,7 +156,7 @@ export default function C2CProgramDetailPage() {
         </div>
       </section>
 
-      <section id="enquire" className="scroll-mt-20 border-t border-white/15 bg-white/[0.045] py-11 sm:py-14">
+      <section id="enquire" className="gx-section-lavender scroll-mt-20 py-11 sm:py-14">
         <div className="gx-container max-w-3xl">
           <TrainingEnquiryForm
             defaultProgram={program.name}

@@ -110,25 +110,25 @@ export default function RegisterEventsPage() {
         breadcrumbs={[{ label: 'Register for Events' }]}
       />
 
-      <section className="gx-section-alt py-12 sm:py-14">
+      <section className="bg-off-white py-12 sm:py-14">
         <div className="gx-container max-w-4xl">
-          <div className="rounded-2xl border border-white/15 bg-[#200142] p-6 shadow-[var(--shadow-card)] gx-card-hover sm:p-9">
-            <h2 className="text-2xl font-extrabold text-white">Event / Training / Workshop Registration Form</h2>
-            <p className="mt-1.5 text-sm text-body-muted">Fields marked with * are required.</p>
+          <div className="gx-surface-card rounded-2xl p-6 sm:p-9">
+            <h2 className="text-2xl font-extrabold text-charcoal">Event / Training / Workshop Registration Form</h2>
+            <p className="mt-1.5 text-sm text-charcoal-muted">Fields marked with * are required.</p>
 
             {state.status === 'success' && (
-              <div role="status" className="mt-5 flex items-start gap-3 rounded-xl border border-emerald-400/35 bg-emerald-500/15 p-4 text-emerald-100">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+              <div role="status" className="mt-5 flex items-start gap-3 rounded-xl border border-teal/35 bg-teal/10 p-4 text-charcoal">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-text" aria-hidden="true" />
                 <div>
-                  <p className="font-bold">Registration Received</p>
-                  <p className="mt-1 text-sm">{state.message}</p>
-                  {state.ref && <p className="mt-2 font-mono text-xs font-semibold">Ref: {state.ref}</p>}
+                  <p className="font-bold text-charcoal">Registration Received</p>
+                  <p className="mt-1 text-sm text-charcoal-muted">{state.message}</p>
+                  {state.ref && <p className="mt-2 font-mono text-xs font-semibold text-teal-text">Ref: {state.ref}</p>}
                 </div>
               </div>
             )}
             {state.status === 'error' && (
-              <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-400/35 bg-red-500/15 p-3.5 text-sm text-red-100">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
+              <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-600/30 bg-red-50 p-3.5 text-sm text-red-900">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
                 <span>{state.message}</span>
               </div>
             )}
@@ -218,7 +218,7 @@ export default function RegisterEventsPage() {
                         type="button"
                         onClick={() => toggleCategory(cat)}
                         className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                          active ? 'border-white/60 bg-[#2C0657] text-white' : 'border-white/15 bg-[#200142] text-white hover:border-white/40'
+                          active ? 'border-primary bg-primary text-white' : 'border-charcoal/15 bg-off-white text-charcoal hover:border-primary/40 hover:text-primary'
                         }`}
                       >
                         {cat}
@@ -243,17 +243,17 @@ export default function RegisterEventsPage() {
                 <textarea id="ev-notes" rows={3} value={form.additionalNotes} onChange={(e) => setForm((p) => ({ ...p, additionalNotes: e.target.value }))} className={INPUT_CLASS} />
               </div>
 
-              <div className="space-y-2.5 text-sm text-body">
+              <div className="space-y-2.5 text-sm text-charcoal">
                 <label className="flex items-start gap-2.5">
                   <input
                     type="checkbox"
                     checked={form.agreeTerms}
                     onChange={(e) => setForm((p) => ({ ...p, agreeTerms: e.target.checked }))}
-                    className="mt-1 h-4 w-4 rounded border-white/15 accent-navy"
+                    className="mt-1 h-4 w-4 rounded border-charcoal/20 accent-primary"
                   />
                   <span>
                     I agree to the{' '}
-                    <Link to="/terms-conditions" className="font-semibold text-[#D0CCD8] underline">
+                    <Link to="/terms-conditions" className="font-semibold text-primary underline">
                       Terms &amp; Conditions
                     </Link>
                     . *
@@ -264,7 +264,7 @@ export default function RegisterEventsPage() {
                     type="checkbox"
                     checked={form.agreeUpdates}
                     onChange={(e) => setForm((p) => ({ ...p, agreeUpdates: e.target.checked }))}
-                    className="mt-1 h-4 w-4 rounded border-white/15 accent-navy"
+                    className="mt-1 h-4 w-4 rounded border-charcoal/20 accent-primary"
                   />
                   <span>I agree to receive event updates and training materials.</span>
                 </label>

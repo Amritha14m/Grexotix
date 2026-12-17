@@ -23,12 +23,12 @@ export default function FaqsPage() {
         breadcrumbs={[{ label: 'FAQs' }]}
       />
 
-      <section className="gx-section-alt py-12 sm:py-14">
+      <section className="bg-off-white py-12 sm:py-14">
         <div className="gx-container max-w-4xl space-y-10">
           {FAQ_CATEGORIES.map((cat, ci) => (
             <div key={cat.title}>
-              <h2 className="text-xl font-extrabold text-white sm:text-2xl">{cat.title}</h2>
-              <div className="mt-4 divide-y divide-border-subtle overflow-hidden rounded-2xl border border-white/15 bg-[#200142] shadow-[var(--shadow-card)] gx-card-hover">
+              <h2 className="text-xl font-extrabold text-charcoal sm:text-2xl">{cat.title}</h2>
+              <div className="gx-surface-card mt-4 divide-y divide-charcoal/10 overflow-hidden rounded-2xl">
                 {cat.items.map((item, ii) => {
                   const key = `${ci}-${ii}`;
                   const open = openKey === key;
@@ -38,16 +38,16 @@ export default function FaqsPage() {
                         type="button"
                         aria-expanded={open}
                         onClick={() => setOpenKey(open ? '' : key)}
-                        className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-white/[0.1] sm:px-6"
+                        className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-lavender/55 sm:px-6"
                       >
-                        <span className="text-[15px] font-bold text-white">{item.q}</span>
+                        <span className="text-[15px] font-bold text-charcoal">{item.q}</span>
                         <ChevronDown
-                          className={`h-5 w-5 shrink-0 text-[#D0CCD8] transition-transform ${open ? 'rotate-180' : ''}`}
+                          className={`h-5 w-5 shrink-0 text-primary transition-transform ${open ? 'rotate-180' : ''}`}
                           aria-hidden="true"
                         />
                       </button>
                       {open && (
-                        <div className="border-t border-white/10 bg-white/[0.045] px-5 py-4 text-sm leading-relaxed text-body sm:px-6">
+                        <div className="border-t border-charcoal/10 bg-lavender/45 px-5 py-4 text-sm leading-relaxed text-charcoal-muted sm:px-6">
                           {item.a}
                         </div>
                       )}

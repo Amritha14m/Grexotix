@@ -2,19 +2,19 @@ import { Link } from 'react-router-dom';
 
 const VARIANTS = {
   primary:
-    'bg-orange-cta text-white hover:bg-orange-hover shadow-sm border border-transparent',
+    'bg-primary text-white hover:bg-primary-hover shadow-sm border border-transparent',
   purple:
-    'bg-[#200142] text-white border border-white/25 hover:bg-[#2C0657] hover:border-white/45 shadow-sm',
+    'bg-plum-dark text-white border border-transparent hover:bg-[#4E184E] shadow-sm',
   navy:
-    'bg-[#200142] text-white hover:bg-[#2C0657] shadow-sm border border-white/20',
+    'bg-charcoal text-white hover:bg-plum-dark shadow-sm border border-transparent',
   white:
-    'bg-white text-[#200142] hover:bg-[#F3EFF7] shadow-sm border border-transparent',
+    'bg-off-white text-primary hover:bg-white shadow-sm border border-transparent',
   outline:
-    'bg-transparent text-white border border-white/30 hover:border-white hover:text-white hover:bg-white/10',
+    'bg-transparent text-primary border border-primary/40 hover:border-primary hover:bg-lavender',
   outlineLight:
-    'bg-transparent text-white border border-white/30 hover:border-white hover:text-white hover:bg-white/10',
+    'bg-transparent text-white border border-white/45 hover:border-white hover:text-white hover:bg-white/12',
   ghost:
-    'bg-transparent text-white hover:bg-white/8 border border-transparent',
+    'bg-transparent text-charcoal hover:bg-lavender border border-transparent',
 };
 
 const SIZES = {
@@ -34,7 +34,7 @@ export default function Button({
   ...props
 }) {
   const classes = [
-    'gx-btn-hover inline-flex items-center justify-center gap-2 rounded-lg font-heading font-semibold leading-none whitespace-nowrap cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
+    'gx-btn-hover inline-flex items-center justify-center gap-2 rounded-lg font-heading font-semibold leading-none whitespace-nowrap cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
     VARIANTS[variant] || VARIANTS.primary,
     SIZES[size] || SIZES.md,
     className,

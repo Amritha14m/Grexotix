@@ -51,7 +51,7 @@ export default function EducationPage() {
         breadcrumbs={[{ label: 'Education & Training' }]}
       />
 
-      <section className="bg-transparent py-12 sm:py-14">
+      <section className="bg-off-white py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-6 md:grid-cols-2">
           {TRACKS.map((track) => {
             const Icon = track.icon;
@@ -59,23 +59,23 @@ export default function EducationPage() {
               <Link
                 key={track.title}
                 to={track.to}
-                className="group flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.045] p-7 transition-all hover:-translate-y-1 hover:border-white/40 hover:bg-white/[0.08] hover:shadow-[var(--shadow-card-hover)]"
+                className="gx-surface-card gx-card-hover group flex flex-col justify-between rounded-2xl p-7"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#200142] text-[#D0CCD8] group-hover:bg-[#2C0657] group-hover:text-white">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-lavender text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>
-                    <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white border border-white/15">
+                    <span className="rounded-full border border-primary/20 bg-lavender px-3 py-1 text-xs font-bold text-primary">
                       {track.badge}
                     </span>
                   </div>
-                  <h2 className="mt-5 text-xl font-extrabold text-white group-hover:text-white">{track.title}</h2>
-                  <p className="mt-2.5 text-sm leading-relaxed text-body-muted">{track.desc}</p>
+                  <h2 className="mt-5 text-xl font-extrabold text-charcoal group-hover:text-primary">{track.title}</h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-charcoal-muted">{track.desc}</p>
                 </div>
-                <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-[#D0CCD8]">
+                <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-primary">
                   Explore Track
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </span>
               </Link>
             );

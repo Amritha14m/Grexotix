@@ -1,53 +1,66 @@
 @import "tailwindcss";
 
 @theme {
-  /* Approved Grexotix Dark-Purple Brand Palette */
-  --color-purple-midnight: #060024;
-  --color-purple-deep: #140034;
-  --color-purple-plum: #200142;
-  --color-purple-plum-hover: #2C0657;
-  --color-orange-cta: #F47721;
-  --color-orange-hover: #DC6210;
+  /* Grexotix Brand Colour Palette */
+  --color-primary: #81017E;
+  --color-primary-hover: #690167;
+  --color-plum-dark: #3B123B;
+  --color-lavender: #F2E8F3;
+  --color-off-white: #FAF8FA;
+  --color-charcoal: #24212A;
+  --color-charcoal-muted: #4E4858;
+  --color-teal: #168C88;
+  --color-teal-text: #0F6F6C;
 
-  /* Dark-purple surfaces & borders */
-  --color-surface-light: #200142;
-  --color-surface-muted: #140034;
-  --color-border-subtle: rgba(255, 255, 255, 0.15);
-  --color-body: #FFFFFF;
-  --color-body-muted: #D0CCD8;
-  --color-brand-purple: #140034;
+  /* Semantic Theme Tokens */
+  --color-surface-light: #FAF8FA;
+  --color-surface-muted: #F2E8F3;
+  --color-border-subtle: rgba(36, 33, 42, 0.12);
+  --color-body: #24212A;
+  --color-body-muted: #4E4858;
 
-  /* Compatibility mappings aligned strictly to approved dark-purple palette */
-  --color-brand-primary: #200142;
-  --color-brand-primary-hover: #2C0657;
-  --color-brand-dark: #FFFFFF;
-  --color-brand-lavender: #200142;
-  --color-brand-background: #060024;
-  --color-brand-charcoal: #FFFFFF;
+  /* Compatibility mappings for existing utility classes */
+  --color-brand-primary: #81017E;
+  --color-brand-primary-hover: #690167;
+  --color-brand-dark: #3B123B;
+  --color-brand-lavender: #F2E8F3;
+  --color-brand-background: #FAF8FA;
+  --color-brand-charcoal: #24212A;
+  --color-orange-cta: #81017E;
+  --color-orange-hover: #690167;
 
-  /* Official Typography: Montserrat headings/nav/buttons + Century Gothic body */
+  /* Official Typography: Montserrat headings/nav/buttons + Century Gothic / Questrial body */
   --font-heading: "Montserrat", system-ui, -apple-system, sans-serif;
-  --font-body: "Century Gothic", "Questrial", system-ui, -apple-system, sans-serif;
+  --font-body: "Century Gothic", Questrial, sans-serif;
 
-  /* Subtle dark-purple elevation shadows */
-  --shadow-card: 0 8px 28px -12px rgba(0, 0, 0, 0.55);
-  --shadow-card-hover: 0 18px 40px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.2);
-  --shadow-header: 0 4px 20px -6px rgba(6, 0, 36, 0.35);
+  /* Subtle elevation shadows */
+  --shadow-card: 0 6px 24px -10px rgba(59, 18, 59, 0.10), 0 1px 3px rgba(36, 33, 42, 0.06);
+  --shadow-card-hover: 0 16px 36px -12px rgba(129, 1, 126, 0.18), 0 0 0 1px rgba(129, 1, 126, 0.22);
+  --shadow-header: 0 6px 24px -8px rgba(36, 33, 42, 0.12);
 }
 
 :root {
-  --grexotix-purple-start: #060024;
-  --grexotix-purple-middle: #140034;
-  --grexotix-purple-end: #200142;
-  --brand-gradient: linear-gradient(
-    110deg,
-    var(--grexotix-purple-start) 0%,
-    var(--grexotix-purple-middle) 48%,
-    var(--grexotix-purple-end) 100%
+  --gx-primary: #81017E;
+  --gx-primary-hover: #690167;
+  --gx-plum-dark: #3B123B;
+  --gx-lavender: #F2E8F3;
+  --gx-off-white: #FAF8FA;
+  --gx-charcoal: #24212A;
+  --gx-charcoal-muted: #4E4858;
+  --gx-teal: #168C88;
+  --gx-teal-text: #0F6F6C;
+
+  --gx-hero-gradient: linear-gradient(
+    135deg,
+    var(--gx-off-white) 0%,
+    var(--gx-lavender) 58%,
+    #eadbed 100%
   );
-  --gx-surface-on-dark: #200142;
-  --gx-surface-on-dark-hover: #2C0657;
-  --gx-border-on-dark: rgba(255, 255, 255, 0.15);
+  --gx-plum-gradient: linear-gradient(
+    120deg,
+    var(--gx-primary) 0%,
+    var(--gx-plum-dark) 100%
+  );
 }
 
 @layer base {
@@ -55,16 +68,15 @@
     scroll-behavior: smooth;
     font-family: var(--font-body);
     font-size: 16px;
-    color: var(--color-body);
-    background-color: #060024;
+    color: var(--gx-charcoal);
+    background-color: var(--gx-off-white);
     overflow-x: clip;
   }
 
   body {
     overflow-x: clip;
-    background: var(--brand-gradient);
-    background-attachment: fixed;
-    color: var(--color-body);
+    background-color: var(--gx-off-white);
+    color: var(--gx-charcoal);
     font-size: 16px;
     line-height: 1.65;
   }
@@ -84,16 +96,16 @@
 
   h1, h2, h3, h4, h5, h6 {
     letter-spacing: -0.02em;
-    color: #FFFFFF;
+    color: var(--gx-charcoal);
   }
 
   select option {
-    background-color: #140034;
-    color: #FFFFFF;
+    background-color: var(--gx-off-white);
+    color: var(--gx-charcoal);
   }
 
   :focus-visible {
-    outline: 2px solid #FFFFFF;
+    outline: 2px solid var(--gx-primary);
     outline-offset: 2px;
   }
 }
@@ -106,56 +118,68 @@
   padding-inline: clamp(16px, 3vw, 48px);
 }
 
-/* Continuous Dark-Purple Theme Surfaces */
+/* Theme Surfaces */
+.gx-canvas-light,
 .gx-dark-canvas,
 .gx-hero-surface,
 .gx-cta-gradient,
 .gx-purple-gradient,
 .gx-purple-page {
-  background: var(--brand-gradient);
+  background-color: var(--gx-off-white);
+  color: var(--gx-charcoal);
 }
 
+.gx-section-lavender,
 .gx-section-alt {
-  background: rgba(6, 0, 36, 0.34);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: var(--gx-lavender);
+  border-top: 1px solid rgba(129, 1, 126, 0.08);
+  border-bottom: 1px solid rgba(129, 1, 126, 0.08);
 }
 
+.gx-hero-lavender {
+  background: var(--gx-hero-gradient);
+}
+
+.gx-plum-banner {
+  background: var(--gx-plum-gradient);
+}
+
+.gx-surface-card,
 .gx-purple-card,
 .gx-glass-light,
 .gx-glass-dark {
-  background: var(--gx-surface-on-dark);
-  border: 1px solid var(--gx-border-on-dark);
+  background-color: #FFFFFF;
+  border: 1px solid rgba(36, 33, 42, 0.10);
   box-shadow: var(--shadow-card);
-  color: var(--color-body);
+  color: var(--gx-charcoal);
 }
 
 .gx-glass-dropdown {
   background: #FFFFFF;
-  border: 1px solid rgba(32, 1, 66, 0.15);
-  box-shadow: 0 18px 42px -12px rgba(6, 0, 36, 0.45);
+  border: 1px solid rgba(129, 1, 126, 0.14);
+  box-shadow: 0 18px 42px -12px rgba(59, 18, 59, 0.22);
 }
 
-/* Dark-purple form inputs */
+/* Light-theme form inputs */
 .gx-input {
   width: 100%;
   border-radius: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: #140034;
+  border: 1px solid rgba(36, 33, 42, 0.18);
+  background: var(--gx-off-white);
   padding: 0.7rem 0.9rem;
   font-size: 16px;
-  color: #FFFFFF;
+  color: var(--gx-charcoal);
   transition: border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
 }
 
 .gx-input::placeholder {
-  color: rgba(208, 204, 216, 0.65);
+  color: rgba(78, 72, 88, 0.65);
 }
 
 .gx-input:focus {
-  border-color: #FFFFFF;
-  background: #200142;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+  border-color: var(--gx-primary);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(129, 1, 126, 0.14);
   outline: none;
 }
 
@@ -167,17 +191,24 @@
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #FFFFFF;
+  color: var(--gx-charcoal);
 }
 
-/* Content stays immediately visible (no blank mid-scroll bands) */
-.gx-reveal,
+/* Scroll Fade-Up Reveal (500ms, reduced-motion safe) */
+.gx-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .gx-reveal.is-visible {
   opacity: 1;
-  transform: none;
+  transform: translateY(0);
 }
 
-/* Refined, Smooth Hover Animations (220-300ms, reduced-motion safe) */
+/* Refined, Smooth Hover Animations (220-350ms, reduced-motion safe) */
 @keyframes gx-dropdown-in {
   from {
     opacity: 0;
@@ -205,10 +236,10 @@
   right: 0.5rem;
   bottom: 0;
   height: 2px;
-  background-color: #200142;
+  background-color: var(--gx-primary);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gx-nav-link:hover::after,
@@ -227,8 +258,7 @@
 @media (hover: hover) {
   .gx-card-hover:hover {
     transform: translateY(-4px);
-    border-color: rgba(255, 255, 255, 0.32);
-    background-color: var(--gx-surface-on-dark-hover);
+    border-color: rgba(129, 1, 126, 0.28);
     box-shadow: var(--shadow-card-hover);
   }
 }
@@ -243,8 +273,8 @@
 @media (hover: hover) {
   .gx-logo-tile:hover {
     transform: translateY(-3px);
-    border-color: rgba(255, 255, 255, 0.45);
-    box-shadow: 0 12px 28px -10px rgba(32, 1, 66, 0.55);
+    border-color: rgba(129, 1, 126, 0.30);
+    box-shadow: var(--shadow-card-hover);
   }
 }
 
@@ -258,7 +288,7 @@
 
 @media (hover: hover) {
   .gx-img-zoom-wrap:hover img {
-    transform: scale(1.035);
+    transform: scale(1.03);
   }
 }
 
@@ -298,6 +328,12 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .gx-reveal,
+  .gx-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
   .gx-dropdown-panel {
     animation: none;
