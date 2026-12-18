@@ -4,5 +4,10 @@ export function assetUrl(path) {
   }
   const base = import.meta.env.BASE_URL || '/';
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
-  return `${normalizedBase}${String(path).replace(/^\/+/, '')}`;
+  const cleanPath = String(path).replace(/^\/+/, '');
+  const cleanBase = normalizedBase.replace(/^\/+/, '');
+  if (cleanBase && cleanPath.startsWith(cleanBase)) {
+    return `${normalizedBase}${cleanPath.slice(cleanBase.length)}`;
+  }
+  return `${normalizedBase}${cleanPath}`;
 }

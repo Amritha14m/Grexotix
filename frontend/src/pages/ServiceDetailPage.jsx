@@ -9,6 +9,7 @@ import EnquirySplitSection from '../components/EnquirySplitSection';
 import CtaBanner from '../components/CtaBanner';
 import NotFoundPage from './NotFoundPage';
 import { getServiceBySlug, SERVICES_LIST } from '../data/services';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function ServiceDetailPage() {
   const { slug } = useParams();
@@ -77,7 +78,7 @@ export default function ServiceDetailPage() {
 
           <EnquirySplitSection
             id="service-enquiry"
-            image={service.enquiryImage || '/images/photos/itformimage.png'}
+            image={assetUrl(service.enquiryImage || '/images/photos/itformimage.png')}
             alt={service.enquiryAlt || 'IT engineer working in a server room'}
             label={service.enquiryLabel || `CORE TECHNOLOGY · ${service.title.toUpperCase()}`}
             description={service.enquiryDescription || service.shortDesc}

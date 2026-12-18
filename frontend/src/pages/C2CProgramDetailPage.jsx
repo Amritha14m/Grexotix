@@ -12,26 +12,27 @@ import {
   getC2CCategoryById,
   getC2CProgramBySlug,
 } from '../data/campusToCorporate';
+import { assetUrl } from '../utils/assetUrl';
 
 const C2C_CATEGORY_MEDIA = {
   'career-employability': {
-    image: '/images/photos/c2c-placement.jpg',
+    image: assetUrl('/images/photos/c2c-placement.jpg'),
     alt: 'Students preparing for campus placement and employability skills with mentors',
   },
   'corporate-professional': {
-    image: '/images/photos/format-oncampus.jpg',
+    image: assetUrl('/images/photos/format-oncampus.jpg'),
     alt: 'Interactive corporate and professional development workshop session',
   },
   'digital-technology': {
-    image: '/images/photos/c2c-ai-future.jpg',
+    image: assetUrl('/images/photos/c2c-ai-future.jpg'),
     alt: 'Professionals and students practicing digital technology and AI workflows',
   },
   'entrepreneurship-innovation': {
-    image: '/images/photos/c2c-hero-mentor.jpg',
+    image: assetUrl('/images/photos/c2c-hero-mentor.jpg'),
     alt: 'Mentor guiding learners on entrepreneurship, innovation, and startup strategy',
   },
   'education-community': {
-    image: '/images/photos/format-hybrid.jpg',
+    image: assetUrl('/images/photos/format-hybrid.jpg'),
     alt: 'Educators and community cohorts collaborating in a hybrid training program',
   },
 };
