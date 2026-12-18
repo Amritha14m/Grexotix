@@ -7,9 +7,9 @@ import { SITE } from '../data/site';
 
 export default function VsrPage() {
   return (
-    <div className="bg-off-white text-charcoal">
+    <div className="gx-purple-page text-white">
       <Seo
-        title="VSR — Grexotix Edutech LLP"
+        title="VSR - Grexotix Edutech LLP"
         description="Dedicated VSR section for Grexotix Edutech LLP. Official details and program documentation will be published here once approved by management."
         path="/vsr"
       />
@@ -19,21 +19,21 @@ export default function VsrPage() {
         breadcrumbs={[{ label: 'VSR' }]}
       />
 
-      <section className="bg-off-white py-14 sm:py-20">
+      <section className="py-14 sm:py-20">
         <div className="gx-container max-w-4xl">
-          <div className="gx-surface-card rounded-2xl p-8 sm:p-10">
+          <div className="gx-purple-card rounded-2xl p-8 sm:p-10">
             <div className="flex items-center gap-4">
-              <span className="inline-flex h-13 w-13 items-center justify-center rounded-xl bg-lavender text-primary">
+              <span className="inline-flex h-13 w-13 items-center justify-center rounded-xl bg-white/10 text-accent-yellow">
                 <Layers className="h-6 w-6" aria-hidden="true" />
               </span>
               <div>
-                <p className="font-heading text-xs font-bold tracking-[0.14em] text-teal-text uppercase">Dedicated Section</p>
-                <h2 className="text-[26px] font-extrabold text-charcoal sm:text-[32px]">VSR</h2>
+                <p className="font-heading text-xs font-bold tracking-[0.14em] text-accent-yellow uppercase">Dedicated Section</p>
+                <h2 className="text-[26px] font-extrabold text-white sm:text-[32px]">VSR</h2>
               </div>
             </div>
 
-            <div className="mt-6 flex items-start gap-3.5 rounded-xl border border-primary/15 bg-lavender/75 p-5 text-[16px] leading-relaxed text-charcoal sm:text-[17.5px]">
-              <Info className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+            <div className="mt-6 flex items-start gap-3.5 rounded-xl border border-white/15 bg-navy-deep p-5 text-[16px] leading-relaxed text-white/90 sm:text-[17.5px]">
+              <Info className="mt-1 h-5 w-5 shrink-0 text-accent-yellow" aria-hidden="true" />
               <p>
                 Official VSR content, scope, and verified documentation are awaiting approval and submission by
                 Grexotix management. No unverified descriptions or assumptions are published on this page.
@@ -45,14 +45,14 @@ export default function VsrPage() {
                 Enquire About VSR
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
-              <Button to="/" variant="outline" size="lg">
+              <Button to="/" variant="outlineLight" size="lg">
                 Back to Home
               </Button>
             </div>
 
-            <p className="mt-5 text-[15px] text-charcoal-muted">
+            <p className="mt-5 text-[15px] text-body-muted">
               For direct assistance, contact{' '}
-              <a href={`mailto:${SITE.emailPrimary}`} className="font-semibold text-primary hover:underline">
+              <a href={`mailto:${SITE.emailPrimary}`} className="font-semibold text-accent-yellow hover:underline">
                 {SITE.emailPrimary}
               </a>
               .

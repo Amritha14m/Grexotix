@@ -11,13 +11,13 @@ export default function NotFoundPage() {
         path="/404"
         noIndex
       />
-      <section className="gx-hero-lavender py-24 sm:py-32">
+      <section className="gx-section-alt py-24 sm:py-32">
         <div className="gx-container text-center">
-          <p className="font-heading text-6xl font-extrabold text-charcoal sm:text-8xl">
-            4<span className="text-primary">0</span>4
+          <p className="font-heading text-6xl font-extrabold text-white sm:text-8xl">
+            4<span className="text-accent-yellow">0</span>4
           </p>
-          <h1 className="mt-4 text-2xl font-extrabold text-charcoal sm:text-3xl">Page Not Found</h1>
-          <p className="mx-auto mt-3 max-w-md text-sm text-charcoal-muted sm:text-base">
+          <h1 className="mt-4 text-2xl font-extrabold text-white sm:text-3xl">Page Not Found</h1>
+          <p className="mx-auto mt-3 max-w-md text-sm text-body-muted sm:text-base">
             The page you requested may have moved or no longer exists. Explore our services or head back to the homepage.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -25,7 +25,7 @@ export default function NotFoundPage() {
               <Home className="h-4 w-4" aria-hidden="true" />
               Back to Home
             </Button>
-            <Button to="/campus-to-corporate" variant="outline" size="lg">
+            <Button to="/campus-to-corporate" variant="navy" size="lg">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Campus to Corporate
             </Button>

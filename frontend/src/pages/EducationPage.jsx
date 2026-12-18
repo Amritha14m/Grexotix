@@ -27,7 +27,7 @@ const TRACKS = [
     to: '/skill-hub',
   },
   {
-    title: 'Innovation Lab — Education Research',
+    title: 'Innovation Lab - Education Research',
     desc: 'Evidence-based research exploring curriculum design, modern pedagogy, competency assessment, and global school benchmarks.',
     badge: 'Education R&D',
     icon: FlaskConical,
@@ -39,7 +39,7 @@ export default function EducationPage() {
   return (
     <>
       <Seo
-        title="Education & Training — K-12, C2C & Skill Hub"
+        title="Education & Training - K-12, C2C & Skill Hub"
         description="Discover Grexotix Education & Training programs spanning K-12 Skill Development, Campus to Corporate programs, and Skill Hub courses."
         path="/education"
       />
@@ -47,11 +47,11 @@ export default function EducationPage() {
         eyebrow="Education & Training"
         title="Practical Learning for"
         highlight="Every Stage of Life"
-        description="From foundational school learning to campus placement readiness, faculty empowerment, and corporate upskilling — we prepare learners for a digital-first world."
+        description="From foundational school learning to campus placement readiness, faculty empowerment, and corporate upskilling, we prepare learners for a digital-first world."
         breadcrumbs={[{ label: 'Education & Training' }]}
       />
 
-      <section className="bg-off-white py-12 sm:py-14">
+      <section className="bg-transparent py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-6 md:grid-cols-2">
           {TRACKS.map((track) => {
             const Icon = track.icon;
@@ -59,21 +59,21 @@ export default function EducationPage() {
               <Link
                 key={track.title}
                 to={track.to}
-                className="gx-surface-card gx-card-hover group flex flex-col justify-between rounded-2xl p-7"
+                className="gx-purple-card gx-card-hover group flex flex-col justify-between rounded-2xl p-7"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-lavender text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-accent-yellow transition-colors group-hover:bg-accent-red group-hover:text-white">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>
-                    <span className="rounded-full border border-primary/20 bg-lavender px-3 py-1 text-xs font-bold text-primary">
+                    <span className="rounded-full border border-accent-yellow/35 bg-accent-yellow/15 px-3 py-1 text-xs font-bold text-accent-yellow">
                       {track.badge}
                     </span>
                   </div>
-                  <h2 className="mt-5 text-xl font-extrabold text-charcoal group-hover:text-primary">{track.title}</h2>
-                  <p className="mt-2.5 text-sm leading-relaxed text-charcoal-muted">{track.desc}</p>
+                  <h2 className="mt-5 text-xl font-extrabold text-white group-hover:text-accent-yellow">{track.title}</h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-body-muted">{track.desc}</p>
                 </div>
-                <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-accent-yellow">
                   Explore Track
                   <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </span>

@@ -14,26 +14,26 @@ export default function PageHero({
   const currentLabel = breadcrumbs.length > 0 ? breadcrumbs[breadcrumbs.length - 1].label : title;
 
   return (
-    <section className="gx-hero-lavender border-b border-primary/12 text-charcoal">
+    <section className="border-b border-white/15 bg-transparent text-white">
       <div className="gx-container flex flex-col gap-3 py-7 sm:flex-row sm:items-end sm:justify-between sm:py-9">
         <div>
-          <h1 className="text-[30px] leading-[1.15] font-extrabold tracking-tight text-charcoal sm:text-[36px] lg:text-[42px]">
+          <h1 className="text-[30px] leading-[1.15] font-extrabold tracking-tight text-white sm:text-[36px] lg:text-[42px]">
             {title}
-            {highlight && <span className="text-primary"> {highlight}</span>}
+            {highlight && <span className="text-accent-yellow"> {highlight}</span>}
           </h1>
 
           {currentLabel && (
             <nav
               aria-label="Breadcrumb"
-              className="mt-2 flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-charcoal-muted sm:text-[13.5px]"
+              className="mt-2 flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-body-muted sm:text-[13.5px]"
             >
-              <Link to="/" className="text-charcoal-muted transition-colors hover:text-primary">
+              <Link to="/" className="text-body-muted transition-colors hover:text-accent-yellow">
                 Home
               </Link>
-              <span aria-hidden="true" className="text-charcoal/35">
+              <span aria-hidden="true" className="text-white/45">
                 /
               </span>
-              <span className="font-semibold text-primary" aria-current="page">
+              <span className="font-semibold text-accent-yellow" aria-current="page">
                 {currentLabel}
               </span>
             </nav>

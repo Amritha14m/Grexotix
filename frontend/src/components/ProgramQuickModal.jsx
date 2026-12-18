@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, X } from 'lucide-react';
+import { ArrowRight, X } from 'lucide-react';
 import Button from './ui/Button';
 
 export default function ProgramQuickModal({ program, category, onClose }) {
@@ -24,14 +24,14 @@ export default function ProgramQuickModal({ program, category, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/70 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-navy-midnight/75 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="c2c-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-charcoal/12 bg-white p-6 text-charcoal shadow-2xl sm:p-8"
+        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-navy-card p-6 shadow-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -39,54 +39,53 @@ export default function ProgramQuickModal({ program, category, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Close program preview"
-          className="absolute top-4 right-4 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-charcoal/15 text-charcoal transition-colors hover:bg-lavender hover:text-primary"
+          className="absolute top-4 right-4 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 text-white transition-colors hover:bg-white/10"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
         {category && (
-          <span className="inline-flex rounded-full border border-primary/20 bg-lavender px-3 py-1 text-xs font-semibold text-primary">
+          <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${category.badgeClass}`}>
             {category.title}
           </span>
         )}
-        <h3 id="c2c-modal-title" className="mt-3 pr-8 text-2xl font-extrabold text-charcoal">
+        <h3 id="c2c-modal-title" className="mt-3 pr-8 text-2xl font-extrabold text-white">
           {program.name}
         </h3>
 
-        <div className="mt-5 space-y-5 text-sm leading-relaxed text-charcoal-muted">
+        <div className="mt-5 space-y-5 text-sm leading-relaxed text-body">
           <div>
-            <h4 className="text-xs font-bold tracking-wider text-teal-text uppercase">Objective</h4>
-            <p className="mt-1.5 text-charcoal">{program.objective}</p>
+            <h4 className="text-xs font-bold tracking-wider text-accent-yellow uppercase">Objective</h4>
+            <p className="mt-1.5">{program.objective}</p>
           </div>
 
           <div>
-            <h4 className="text-xs font-bold tracking-wider text-teal-text uppercase">Key Modules</h4>
+            <h4 className="text-xs font-bold tracking-wider text-accent-yellow uppercase">Key Modules</h4>
             <ul className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {program.keyModules.map((mod) => (
-                <li key={mod.title} className="rounded-lg border border-charcoal/10 bg-off-white p-3">
-                  <p className="font-semibold text-charcoal">{mod.title}</p>
-                  <p className="mt-0.5 text-xs text-charcoal-muted">{mod.detail}</p>
+                <li key={mod.title} className="rounded-lg border border-white/15 bg-navy-deep p-3">
+                  <p className="font-semibold text-white">{mod.title}</p>
+                  <p className="mt-0.5 text-xs text-body-muted">{mod.detail}</p>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-xl border border-primary/15 bg-lavender/75 p-4">
-            <h4 className="text-xs font-bold tracking-wider text-primary uppercase">Expected Learning Outcome</h4>
-            <p className="mt-1.5 flex items-start gap-2 text-charcoal">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+          <div className="rounded-xl border border-accent-yellow/25 bg-navy-deep p-4">
+            <h4 className="text-xs font-bold tracking-wider text-accent-yellow uppercase">Expected Learning Outcome</h4>
+            <p className="gx-bullet-item mt-1.5 text-white">
               <span>{program.outcome}</span>
             </p>
           </div>
 
           <div>
-            <h4 className="text-xs font-bold tracking-wider text-teal-text uppercase">Target Audience</h4>
-            <p className="mt-1 text-charcoal">{program.targetAudience}</p>
+            <h4 className="text-xs font-bold tracking-wider text-accent-yellow uppercase">Target Audience</h4>
+            <p className="mt-1">{program.targetAudience}</p>
           </div>
         </div>
 
-        <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-charcoal/12 pt-5">
-          <Button to={`/campus-to-corporate/${program.slug}`} variant="outline" onClick={onClose}>
+        <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/15 pt-5">
+          <Button to={`/campus-to-corporate/${program.slug}`} variant="navy" onClick={onClose}>
             View Full Program Page
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
@@ -100,7 +99,7 @@ export default function ProgramQuickModal({ program, category, onClose }) {
           <Link
             to="/campus-to-corporate"
             onClick={onClose}
-            className="ml-auto hidden text-xs font-semibold text-charcoal-muted hover:text-primary sm:inline"
+            className="ml-auto hidden text-xs font-semibold text-body-muted hover:text-accent-yellow sm:inline"
           >
             ESC to close
           </Link>

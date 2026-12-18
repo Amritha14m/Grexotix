@@ -28,9 +28,9 @@ const SERVICE_CATEGORIES = [
 
 export default function ServicesPage() {
   return (
-    <div className="bg-off-white text-charcoal">
+    <div className="gx-purple-page text-white">
       <Seo
-        title="Services — IT Services, Education & Training & Consulting"
+        title="Services - IT Services, Education & Training & Consulting"
         description="Explore Grexotix primary service pillars: IT Services, Education & Training, and Strategic Consulting."
         path="/services"
       />
@@ -46,23 +46,23 @@ export default function ServicesPage() {
       />
 
       {/* Primary 3 Service Category Cards */}
-      <section className="bg-off-white py-14 sm:py-16 lg:py-20">
+      <section className="py-14 sm:py-16 lg:py-20">
         <div className="gx-container grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
           {SERVICE_CATEGORIES.map((category) => {
             const Icon = category.icon;
             return (
               <div
                 key={category.title}
-                className="gx-surface-card gx-card-hover flex flex-col justify-between rounded-2xl p-8"
+                className="gx-purple-card gx-card-hover flex flex-col justify-between rounded-2xl p-8"
               >
                 <div>
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-lavender text-primary">
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-white/10 text-accent-yellow">
                     <Icon className="h-7 w-7" aria-hidden="true" />
                   </span>
-                  <h2 className="mt-6 text-[24px] font-extrabold text-charcoal sm:text-[28px]">
+                  <h2 className="mt-6 text-[24px] font-extrabold text-white sm:text-[28px]">
                     {category.title}
                   </h2>
-                  <p className="mt-3 text-[16px] leading-relaxed text-charcoal-muted sm:text-[17.5px]">
+                  <p className="mt-3 text-[16px] leading-relaxed text-body-muted sm:text-[17.5px]">
                     {category.desc}
                   </p>
                 </div>
@@ -70,7 +70,7 @@ export default function ServicesPage() {
                 <div className="mt-8">
                   <Link
                     to={category.to}
-                    className="gx-btn-hover inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 font-heading text-[15px] font-bold text-white hover:bg-primary-hover"
+                    className="gx-btn-hover inline-flex items-center gap-2 rounded-lg bg-accent-red px-5 py-3 font-heading text-[15px] font-bold text-white hover:bg-accent-red-hover"
                   >
                     Explore More
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -84,7 +84,7 @@ export default function ServicesPage() {
 
       <CtaBanner
         title="Not Sure Which Service Fits Your Goal?"
-        description="Share your objective with our team — we'll recommend the right architecture, training track, or roadmap."
+        description="Share your objective with our team, and we'll recommend the right architecture, training track, or roadmap."
       />
     </div>
   );

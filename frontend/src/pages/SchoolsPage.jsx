@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, Target } from 'lucide-react';
+import { ArrowRight, Target } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/ui/PageHero';
 import Button from '../components/ui/Button';
@@ -14,7 +14,7 @@ export default function SchoolsPage() {
   return (
     <>
       <Seo
-        title="Schools Program — Pre-KG to Grade 12 Holistic Curriculum"
+        title="Schools Program - Pre-KG to Grade 12 Holistic Curriculum"
         description="Empowering every child to think, create, innovate, and lead through Grexotix's Pre-KG to Grade 12 curriculum integrating academics, coding, AI, life skills, and wellness."
         path="/schools"
         image="/images/photos/schools-holistic.jpg"
@@ -23,7 +23,7 @@ export default function SchoolsPage() {
         eyebrow="Grexotix School Education"
         title="Grexotix School"
         highlight="Revolution Curriculum"
-        description="Empowering every child from Pre-KG to Grade 12 to think, create, innovate, and lead — blending academics, digital skills, life skills, health, emotional intelligence, and leadership."
+        description="Empowering every child from Pre-KG to Grade 12 to think, create, innovate, and lead, blending academics, digital skills, life skills, health, emotional intelligence, and leadership."
         breadcrumbs={[
           { label: 'Education & Training', to: '/education' },
           { label: 'Schools' },
@@ -36,46 +36,45 @@ export default function SchoolsPage() {
         }
       />
 
-      <section className="bg-off-white py-11 sm:py-14">
+      <section className="bg-transparent py-11 sm:py-14">
         <div className="gx-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <img
               src={assetUrl('/images/photos/schools-holistic.jpg')}
               alt="Teacher guiding Indian school students on a hands-on STEM and digital learning project"
-              className="gx-card-hover aspect-[16/10] w-full rounded-2xl border border-charcoal/10 object-cover shadow-[var(--shadow-card)]"
+              className="aspect-[16/10] w-full rounded-2xl border border-white/15 object-cover shadow-[var(--shadow-card)] gx-card-hover"
             />
           </div>
           <div className="lg:col-span-6">
-            <p className="text-xs font-bold tracking-[0.14em] text-teal-text uppercase">Whole-Child Development</p>
-            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-charcoal sm:text-[34px]">
+            <p className="text-xs font-bold tracking-[0.14em] text-accent-yellow uppercase">Whole-Child Development</p>
+            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">
               Skills Beyond Textbooks, Starting at the Right Age
             </h2>
-            <p className="mt-3 text-[16px] leading-relaxed text-charcoal-muted">
+            <p className="mt-3 text-[16px] leading-relaxed text-body-muted">
               Our grade-wise learning pathway balances strong foundational academics with age-appropriate coding, AI
               literacy, design thinking, public speaking, emotional awareness, yoga/fitness, and civic integrity.
             </p>
-            <div className="mt-5 grid grid-cols-2 gap-3 text-sm font-semibold text-charcoal">
+            <ul className="gx-bullet-list mt-5 grid grid-cols-1 gap-3 text-sm font-semibold text-white sm:grid-cols-2">
               {[
                 'STEM & Coding Labs',
                 'AI & Robotics Basics',
                 'Communication & EI',
                 'Leadership & Ethics',
               ].map((tag) => (
-                <div key={tag} className="flex items-center gap-2 rounded-lg border border-charcoal/10 bg-white px-3.5 py-2.5 shadow-2xs">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                <li key={tag} className="gx-bullet-item gx-purple-card rounded-lg px-3.5 py-2.5">
                   <span>{tag}</span>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="gx-section-lavender py-12 sm:py-14">
+      <section className="gx-section-alt border-t border-white/15 py-12 sm:py-14">
         <div className="gx-container">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-[26px] leading-tight font-extrabold text-charcoal sm:text-[34px]">Grade-Wise Learning Journey</h2>
-            <p className="mt-2 text-sm text-charcoal-muted">Select a grade band to explore focus areas, key modules, and student outcomes.</p>
+            <h2 className="text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">Grade-Wise Learning Journey</h2>
+            <p className="mt-2 text-sm text-body-muted">Select a grade band to explore focus areas, key modules, and student outcomes.</p>
           </div>
 
           <div
@@ -94,8 +93,8 @@ export default function SchoolsPage() {
                   onClick={() => setActiveId(g.id)}
                   className={`cursor-pointer rounded-lg border px-4 py-2.5 text-sm font-bold transition-all ${
                     selected
-                      ? 'border-primary bg-primary text-white shadow-sm'
-                      : 'border-charcoal/15 bg-white text-charcoal hover:border-primary/40 hover:text-primary'
+                      ? 'border-accent-red bg-accent-red text-white shadow-sm'
+                      : 'border-white/15 bg-navy-card text-white hover:border-accent-yellow/60'
                   }`}
                 >
                   {g.label}
@@ -104,30 +103,29 @@ export default function SchoolsPage() {
             })}
           </div>
 
-          <div role="tabpanel" className="gx-surface-card gx-card-hover mx-auto mt-8 max-w-4xl rounded-2xl p-7 sm:p-9">
+          <div role="tabpanel" className="gx-purple-card gx-card-hover mx-auto mt-8 max-w-4xl rounded-2xl p-7 sm:p-9">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="rounded-full border border-primary/20 bg-lavender px-3 py-1 text-xs font-bold text-primary">{current.label}</span>
-              <span className="text-xs font-semibold tracking-wider text-teal-text uppercase">{current.stage}</span>
+              <span className="rounded-full border border-accent-yellow/35 bg-accent-yellow/15 px-3 py-1 text-xs font-bold text-accent-yellow">{current.label}</span>
+              <span className="text-xs font-semibold tracking-wider text-body-muted uppercase">{current.stage}</span>
             </div>
-            <h3 className="mt-3 text-2xl font-extrabold text-charcoal">{current.stage}</h3>
-            <p className="mt-2 text-[15px] text-charcoal-muted">
-              <strong className="text-charcoal">Focus:</strong> {current.focus}
+            <h3 className="mt-3 text-2xl font-extrabold text-white">{current.stage}</h3>
+            <p className="mt-2 text-[15px] text-body-muted">
+              <strong className="text-white">Focus:</strong> {current.focus}
             </p>
 
-            <h4 className="mt-6 text-xs font-bold tracking-wider text-teal-text uppercase">What Students Learn</h4>
-            <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <h4 className="mt-6 text-xs font-bold tracking-wider text-accent-yellow uppercase">What Students Learn</h4>
+            <ul className="gx-bullet-list mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {current.learnings.map((l) => (
-                <li key={l} className="flex items-start gap-2.5 rounded-lg border border-charcoal/10 bg-off-white p-3 text-sm text-charcoal">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                <li key={l} className="gx-bullet-item rounded-lg border border-white/15 bg-navy-deep p-3 text-sm text-white">
                   <span>{l}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-6 flex items-start gap-3 rounded-xl border border-primary/15 bg-lavender/75 p-4 text-sm text-charcoal">
-              <Target className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+            <div className="mt-6 flex items-start gap-3 rounded-xl border border-accent-yellow/25 bg-navy-deep p-4 text-sm text-white">
+              <Target className="mt-0.5 h-5 w-5 shrink-0 text-accent-yellow" aria-hidden="true" />
               <div>
-                <span className="font-bold text-primary">Outcome: </span>
+                <span className="font-bold text-accent-yellow">Outcome: </span>
                 {current.outcome}
               </div>
             </div>

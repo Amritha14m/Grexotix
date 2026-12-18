@@ -9,7 +9,7 @@ export default function BlogPage() {
   return (
     <>
       <Seo
-        title="Insights & Blog — Digital Marketing, SEO & Web Strategy"
+        title="Insights & Blog - Digital Marketing, SEO & Web Strategy"
         description="Practical experiments, conversion breakdowns, and honest SEO insights from the Grexotix team."
         path="/blog"
       />
@@ -21,13 +21,13 @@ export default function BlogPage() {
         breadcrumbs={[{ label: 'Blog' }]}
       />
 
-      <section className="bg-off-white py-12 sm:py-14">
+      <section className="gx-section-alt py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-6 md:grid-cols-3">
           {BLOG_POSTS.map((post) => (
             <Link
               key={post.slug}
               to={`/blog/${post.slug}`}
-              className="gx-surface-card gx-card-hover group flex flex-col overflow-hidden rounded-2xl"
+              className="group flex flex-col overflow-hidden rounded-2xl gx-purple-card shadow-[var(--shadow-card)] gx-card-hover transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
             >
               <img
                 src={post.image}
@@ -36,23 +36,23 @@ export default function BlogPage() {
                 loading="lazy"
               />
               <div className="flex flex-1 flex-col p-6">
-                <div className="flex flex-wrap items-center gap-3 text-xs text-charcoal-muted">
-                  <span className="rounded border border-primary/20 bg-lavender px-2.5 py-0.5 font-semibold text-primary">{post.category}</span>
+                <div className="flex flex-wrap items-center gap-3 text-xs text-body-muted">
+                  <span className="rounded bg-white/10 px-2.5 py-0.5 font-semibold text-white border border-white/15">{post.category}</span>
                   <span className="inline-flex items-center gap-1">
-                    <Calendar className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                     {post.date}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                     {post.readTime}
                   </span>
                 </div>
-                <h2 className="mt-3 text-lg font-extrabold leading-snug text-charcoal group-hover:text-primary">
+                <h2 className="mt-3 text-lg font-extrabold leading-snug text-white group-hover:text-white">
                   {post.title}
                 </h2>
-                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-charcoal-muted">{post.excerpt}</p>
-                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                  Read Full Article <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-body-muted">{post.excerpt}</p>
+                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-accent-yellow group-hover:text-accent-yellow-hover">
+                  Read Full Article <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
             </Link>

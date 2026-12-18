@@ -81,7 +81,7 @@ export default function InternshipPage() {
   return (
     <>
       <Seo
-        title="Internship Program — Hands-On Industry Experience"
+        title="Internship Program - Hands-On Industry Experience"
         description="Structured 15-day to 6-month internships at Grexotix in Web Development, Software, Mobile Apps, Graphic Design, and Digital Marketing."
         path="/internship"
       />
@@ -96,28 +96,27 @@ export default function InternshipPage() {
         ]}
       />
 
-      <section className="bg-off-white py-11 sm:py-14">
+      <section className="bg-transparent py-11 sm:py-14">
         <div className="gx-container">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {INTERNSHIP_AREAS.map((area) => (
-              <div key={area.number} className="gx-surface-card gx-card-hover rounded-xl p-5">
-                <span className="font-heading text-xl font-extrabold text-teal-text">{area.number}</span>
-                <h2 className="mt-2 text-base font-bold text-charcoal">{area.title}</h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-charcoal-muted">{area.desc}</p>
+              <div key={area.number} className="gx-purple-card gx-card-hover rounded-xl p-5">
+                <span className="font-heading text-xl font-extrabold text-accent-yellow">{area.number}</span>
+                <h2 className="mt-2 text-base font-bold text-white">{area.title}</h2>
+                <p className="mt-1.5 text-xs leading-relaxed text-body-muted">{area.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-10 rounded-xl border border-primary/15 bg-lavender/80 p-6">
-            <h3 className="text-base font-bold text-primary">Terms of Internship</h3>
-            <ul className="mt-3 grid grid-cols-1 gap-2.5 text-sm text-charcoal md:grid-cols-3">
+          <div className="gx-purple-card mt-10 rounded-xl p-6">
+            <h3 className="text-base font-bold text-accent-yellow">Terms of Internship</h3>
+            <ul className="gx-bullet-list mt-3 grid grid-cols-1 gap-2.5 text-sm text-white md:grid-cols-3">
               {[
                 'Flexible durations from 15 days to 6 months',
                 '30-day minimum track subject to program terms/stipend',
                 '10-day mandatory orientation if opting without training',
               ].map((t) => (
-                <li key={t} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                <li key={t} className="gx-bullet-item">
                   <span>{t}</span>
                 </li>
               ))}
@@ -126,21 +125,21 @@ export default function InternshipPage() {
         </div>
       </section>
 
-      <section className="gx-section-lavender py-16">
+      <section className="gx-section-alt border-t border-white/15 py-16">
         <div className="gx-container max-w-3xl">
-          <div className="gx-surface-card rounded-2xl p-6 sm:p-8">
-            <h2 className="text-2xl font-extrabold text-charcoal">Apply for Internship</h2>
-            <p className="mt-1 text-sm text-charcoal-muted">Fill in your academic background and preferred track.</p>
+          <div className="gx-purple-card gx-card-hover rounded-2xl p-6 sm:p-8">
+            <h2 className="text-2xl font-extrabold text-white">Apply for Internship</h2>
+            <p className="mt-1 text-sm text-body-muted">Fill in your academic background and preferred track.</p>
 
             {state.status === 'success' && (
-              <div role="status" className="mt-5 flex items-start gap-2.5 rounded-xl border border-teal/35 bg-teal/10 p-4 text-sm text-charcoal">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-text" aria-hidden="true" />
+              <div role="status" className="mt-5 flex items-start gap-2.5 rounded-xl border border-emerald-400/35 bg-emerald-500/15 p-4 text-sm text-emerald-100">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
                 <span>{state.message}</span>
               </div>
             )}
             {state.status === 'error' && (
-              <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-600/30 bg-red-50 p-3.5 text-sm text-red-900">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
+              <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-400/35 bg-red-500/15 p-3.5 text-sm text-red-100">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
                 <span>{state.message}</span>
               </div>
             )}
@@ -229,7 +228,7 @@ export default function InternshipPage() {
                         type="button"
                         onClick={() => toggleSkill(sk)}
                         className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                          checked ? 'border-primary bg-primary text-white' : 'border-charcoal/15 bg-off-white text-charcoal hover:border-primary/40 hover:text-primary'
+                          checked ? 'border-accent-red bg-accent-red text-white' : 'border-white/15 bg-navy-deep text-white hover:border-accent-yellow/60'
                         }`}
                       >
                         {sk}

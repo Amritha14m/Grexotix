@@ -20,7 +20,7 @@ export const BLOG_POSTS = [
         bullets: [
           'Hyper-Local Targeting: Geography locked strictly to regional business hubs instead of spreading impressions thin.',
           'Single-Ad Simplicity: One sharp, pain-point-driven creative instead of splitting ₹500 across multiple competing ad sets.',
-          'High-Intent Offer: A direct, immediately actionable offer — a business dashboard audit — instead of vague brand awareness.',
+          'High-Intent Offer: A direct, immediately actionable offer, such as a business dashboard audit, instead of vague brand awareness.',
         ],
       },
       {
@@ -53,13 +53,13 @@ export const BLOG_POSTS = [
     readTime: '5 min read',
     image: assetUrl('/images/photos/hero-corporate.jpg'),
     excerpt:
-      'A polished visual layout gets visitors to look — not automatically to enquire. Here are the three strategy disconnects that silently kill website conversions and how to fix them.',
+      'A polished visual layout gets visitors to look, not automatically to enquire. Here are the three strategy disconnects that silently kill website conversions and how to fix them.',
     sections: [
       {
         heading: '1. The “Brochure” Trap: Flirting Instead of Directing',
         paragraphs: [
           'Many visually striking sites behave like luxury brochures: they present artwork beautifully but leave visitors guessing what to do next. If your only CTA is a tiny Contact link tucked into the corner, enquiries leak away.',
-          'Place clear, action-oriented prompts — such as Request a Quote or Book a Consultation — in the hero section, mid-page checkpoints, and the bottom CTA banner so user intent meets an effortless next step.',
+          'Place clear, action-oriented prompts, such as Request a Quote or Book a Consultation, in the hero section, mid-page checkpoints, and the bottom CTA banner so user intent meets an effortless next step.',
         ],
       },
       {

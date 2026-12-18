@@ -7,7 +7,7 @@ const SECTIONS = [
   ['2. Eligibility', 'You must be at least 18 years old to enter agreements independently for our services. Minors require parental or institutional consent.'],
   ['3. Services, Courses & Payment', 'We provide IT services, consulting, digital marketing, and training programs. Specific payment schedules, refund terms, and rescheduling policies apply per signed proposal or registration.'],
   ['4. User Obligations', 'You agree to provide accurate information when submitting enquiries or registrations and not to misuse the Site, APIs, or Services.'],
-  ['5. Intellectual Property', 'All materials on this Site — including branding, course content, graphics, and code — are owned by or licensed to Grexotix Edutech LLP and may not be redistributed without permission.'],
+  ['5. Intellectual Property', 'All materials on this Site, including branding, course content, graphics, and code, are owned by or licensed to Grexotix Edutech LLP and may not be redistributed without permission.'],
   ['6. Data Protection & Privacy', 'We process personal information in accordance with our Privacy Policy.'],
   ['7. Limitation of Liability', 'We are not liable for indirect or consequential damages. Total liability shall not exceed the amount paid for the specific service.'],
   ['8. Disclaimer', 'Educational and consulting services are provided as-is. While we focus on practical readiness, no specific employment or freelance income guarantee is made.'],
@@ -32,12 +32,12 @@ export default function TermsPage() {
         description="Effective Date: 24 October 2024 · Grexotix Edutech LLP"
         breadcrumbs={[{ label: 'Terms & Conditions' }]}
       />
-      <section className="bg-off-white py-11 sm:py-14">
+      <section className="bg-transparent py-11 sm:py-14">
         <div className="gx-container max-w-3xl space-y-6">
           {SECTIONS.map(([heading, body]) => (
-            <div key={heading} className="gx-surface-card rounded-xl p-5">
-              <h2 className="text-base font-extrabold text-charcoal">{heading}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-charcoal-muted">{body}</p>
+            <div key={heading} className="rounded-xl gx-purple-card p-5">
+              <h2 className="text-base font-extrabold text-white">{heading}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-body">{body}</p>
             </div>
           ))}
         </div>

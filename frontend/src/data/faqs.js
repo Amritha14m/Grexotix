@@ -4,7 +4,7 @@ export const FAQ_CATEGORIES = [
     items: [
       {
         q: 'Does Grexotix only build websites or complete business systems?',
-        a: 'Grexotix acts as an end-to-end digital partner from ideation to scaling and traction — designing, developing, marketing, and optimizing complete digital ecosystems engineered to generate genuine enquiries.',
+        a: 'Grexotix acts as an end-to-end digital partner from ideation to scaling and traction, designing, developing, marketing, and optimizing complete digital ecosystems engineered to generate genuine enquiries.',
       },
       {
         q: 'What types of websites does Grexotix develop?',
@@ -16,7 +16,7 @@ export const FAQ_CATEGORIES = [
       },
       {
         q: 'Is SEO included with website development?',
-        a: 'Yes. Every website is built with semantic HTML, mobile-first layouts, clean URLs, schema-ready metadata, optimized images, and sitemap foundations — plus dedicated ongoing SEO services if you want aggressive growth.',
+        a: 'Yes. Every website is built with semantic HTML, mobile-first layouts, clean URLs, schema-ready metadata, optimized images, and sitemap foundations, plus dedicated ongoing SEO services if you want aggressive growth.',
       },
     ],
   },
@@ -67,7 +67,7 @@ export const FAQ_CATEGORIES = [
       },
       {
         q: 'How can we get started with Grexotix?',
-        a: 'Submit a quick enquiry through our Contact Us or Campus to Corporate Proposal form — our team will review your requirements and share a tailored roadmap and proposal.',
+        a: 'Submit a quick enquiry through our Contact Us or Campus to Corporate Proposal form, and our team will review your requirements and share a tailored roadmap and proposal.',
       },
     ],
   },

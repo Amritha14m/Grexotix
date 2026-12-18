@@ -6,9 +6,9 @@ import { GOOGLE_REVIEWS_SUMMARY, TESTIMONIALS } from '../data/site';
 
 export default function ClientTestimonialsPage() {
   return (
-    <div className="bg-off-white text-charcoal">
+    <div className="gx-purple-page text-white">
       <Seo
-        title="Client Testimonials — Verified Reviews & Feedback"
+        title="Client Testimonials - Verified Reviews & Feedback"
         description="Read verified Google reviews from Grexotix learners, interns, and clients. Additional corporate client quotes are queued for management approval."
         path="/client-testimonials"
       />
@@ -19,28 +19,28 @@ export default function ClientTestimonialsPage() {
       />
 
       {/* Verified Google Reviews */}
-      <section className="bg-off-white py-12 sm:py-16">
+      <section className="py-12 sm:py-16">
         <div className="gx-container">
-          <div className="flex flex-col items-start justify-between gap-4 border-b border-charcoal/10 pb-6 sm:flex-row sm:items-end">
+          <div className="flex flex-col items-start justify-between gap-4 border-b border-white/12 pb-6 sm:flex-row sm:items-end">
             <div>
-              <h2 className="text-[26px] leading-tight font-extrabold text-charcoal sm:text-[34px]">
+              <h2 className="text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">
                 Verified Reviews &amp; Feedback
               </h2>
-              <p className="mt-2 text-[16px] text-charcoal-muted sm:text-[17.5px]">
+              <p className="mt-2 text-[16px] text-body-muted sm:text-[17.5px]">
                 Genuine feedback published on the official Grexotix Google Business Profile.
               </p>
             </div>
-            <div className="gx-surface-card inline-flex items-center gap-3 rounded-xl px-4 py-3">
-              <div className="flex items-center gap-0.5 text-amber-500" aria-label="5 out of 5 stars">
+            <div className="gx-purple-card inline-flex items-center gap-3 rounded-xl px-4 py-3">
+              <div className="flex items-center gap-0.5 text-accent-yellow" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-amber-500" aria-hidden="true" />
+                  <Star key={i} className="h-4 w-4 fill-accent-yellow" aria-hidden="true" />
                 ))}
               </div>
               <div className="text-sm">
-                <p className="font-heading font-bold text-charcoal">
+                <p className="font-heading font-bold text-white">
                   {GOOGLE_REVIEWS_SUMMARY.score} / {GOOGLE_REVIEWS_SUMMARY.outOf} on Google
                 </p>
-                <p className="text-xs text-charcoal-muted">{GOOGLE_REVIEWS_SUMMARY.totalReviews} verified reviews</p>
+                <p className="text-xs text-body-muted">{GOOGLE_REVIEWS_SUMMARY.totalReviews} verified reviews</p>
               </div>
             </div>
           </div>
@@ -49,36 +49,36 @@ export default function ClientTestimonialsPage() {
             {TESTIMONIALS.map((item) => (
               <figure
                 key={item.name}
-                className="gx-surface-card gx-card-hover flex h-full flex-col rounded-xl p-6 sm:p-7"
+                className="gx-purple-card gx-card-hover flex h-full flex-col rounded-xl p-6 sm:p-7"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-0.5 text-amber-500" aria-label={`${item.rating} stars`}>
+                  <div className="flex items-center gap-0.5 text-accent-yellow" aria-label={`${item.rating} stars`}>
                     {Array.from({ length: item.rating }).map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-amber-500" aria-hidden="true" />
+                      <Star key={i} className="h-4 w-4 fill-accent-yellow" aria-hidden="true" />
                     ))}
                   </div>
-                  <span className="text-[13px] font-semibold text-teal-text">{item.source}</span>
+                  <span className="text-[13px] font-medium text-body-muted">{item.source}</span>
                 </div>
-                <blockquote className="mt-4 flex-1 text-[16px] leading-relaxed text-charcoal sm:text-[17px]">
+                <blockquote className="mt-4 flex-1 text-[16px] leading-relaxed text-white/90 sm:text-[17px]">
                   “{item.quote}”
                 </blockquote>
-                <figcaption className="mt-5 border-t border-charcoal/10 pt-4">
-                  <p className="font-heading text-[17px] font-bold text-charcoal">{item.name}</p>
-                  <p className="text-[13.5px] text-charcoal-muted">{item.role}</p>
+                <figcaption className="mt-5 border-t border-white/12 pt-4">
+                  <p className="font-heading text-[17px] font-bold text-white">{item.name}</p>
+                  <p className="text-[13.5px] text-body-muted">{item.role}</p>
                 </figcaption>
               </figure>
             ))}
           </div>
 
           {/* Pending Corporate Client Quotes Note */}
-          <div className="mt-12 rounded-2xl border border-primary/15 bg-lavender/80 p-6 sm:p-8">
+          <div className="gx-purple-card mt-12 rounded-2xl p-6 sm:p-8">
             <div className="flex items-start gap-3.5">
-              <Info className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+              <Info className="mt-1 h-5 w-5 shrink-0 text-accent-yellow" aria-hidden="true" />
               <div>
-                <h3 className="text-[20px] font-bold text-charcoal sm:text-[22px]">
-                  Corporate Client Testimonials — Awaiting Management Approval
+                <h3 className="text-[20px] font-bold text-white sm:text-[22px]">
+                  Corporate Client Testimonials: Awaiting Management Approval
                 </h3>
-                <p className="mt-2 text-[16px] leading-relaxed text-charcoal-muted sm:text-[17px]">
+                <p className="mt-2 text-[16px] leading-relaxed text-body-muted sm:text-[17px]">
                   Additional written quotes and authorized brand logos from corporate clients (including ERP,
                   hospitality, and institutional engagements) will be published here once approved by Grexotix
                   management.

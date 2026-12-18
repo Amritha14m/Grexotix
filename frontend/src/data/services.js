@@ -24,7 +24,7 @@ export const SERVICES_LIST = [
     category: 'Engineering',
     icon: 'Globe',
     overview:
-      'Grexotix builds custom websites, web portals, and applications tailored to your exact business objectives — combining agile engineering practices, clean architecture, and mobile-first performance.',
+      'Grexotix builds custom websites, web portals, and applications tailored to your exact business objectives, combining agile engineering practices, clean architecture, and mobile-first performance.',
     highlights: [
       { title: 'Custom Application Development', desc: 'Robust, secure, scalable web applications built using modern agile methodologies.' },
       { title: 'PHP & Laravel Engineering', desc: 'Laravel, CodeIgniter, Symfony, Zend2, Yii, and CakePHP backends built for maintainability.' },
@@ -150,7 +150,7 @@ export const SERVICES_LIST = [
     category: 'Engineering',
     icon: 'Layers',
     overview:
-      'Our full stack engineers combine responsive UI development with secure, high-throughput backend architectures, databases, and cloud DevOps — delivering cohesive products under one roof.',
+      'Our full stack engineers combine responsive UI development with secure, high-throughput backend architectures, databases, and cloud DevOps, delivering cohesive products under one roof.',
     highlights: [
       { title: 'Frontend Development', desc: 'Accessible, responsive SPAs and web interfaces built with React, modern CSS, and Tailwind.' },
       { title: 'Backend Development', desc: 'Structured REST APIs, authentication, validation, rate limiting, and business logic layers.' },
@@ -168,7 +168,7 @@ export const SERVICES_LIST = [
     category: 'Engineering',
     icon: 'Code2',
     overview:
-      'Grexotix builds tailor-made software systems designed around real operational workflows — combining robust APIs, secure databases, agile sprints, and long-term maintenance.',
+      'Grexotix builds tailor-made software systems designed around real operational workflows, combining robust APIs, secure databases, agile sprints, and long-term maintenance.',
     highlights: [
       { title: 'Custom Web & Desktop Applications', desc: 'Tailor-made internal tools, CRMs, ERPs, booking engines, and customer portals.' },
       { title: 'API & Backend Architecture', desc: 'RESTful APIs, GraphQL, microservices, third-party integrations, and API versioning.' },

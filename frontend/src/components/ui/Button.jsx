@@ -2,19 +2,19 @@ import { Link } from 'react-router-dom';
 
 const VARIANTS = {
   primary:
-    'bg-primary text-white hover:bg-primary-hover shadow-sm border border-transparent',
+    'bg-accent-red text-white hover:bg-accent-red-hover shadow-sm border border-transparent',
   purple:
-    'bg-plum-dark text-white border border-transparent hover:bg-[#4E184E] shadow-sm',
+    'bg-navy-card text-white border border-white/25 hover:bg-navy-card-hover hover:border-accent-yellow/50 shadow-sm',
   navy:
-    'bg-charcoal text-white hover:bg-plum-dark shadow-sm border border-transparent',
+    'bg-navy-card text-white hover:bg-navy-card-hover shadow-sm border border-white/20',
   white:
-    'bg-off-white text-primary hover:bg-white shadow-sm border border-transparent',
+    'bg-white text-navy-midnight hover:bg-body-muted shadow-sm border border-transparent',
   outline:
-    'bg-transparent text-primary border border-primary/40 hover:border-primary hover:bg-lavender',
+    'bg-transparent text-white border border-white/30 hover:border-accent-yellow hover:text-accent-yellow hover:bg-white/10',
   outlineLight:
-    'bg-transparent text-white border border-white/45 hover:border-white hover:text-white hover:bg-white/12',
+    'bg-transparent text-white border border-white/30 hover:border-accent-yellow hover:text-accent-yellow hover:bg-white/10',
   ghost:
-    'bg-transparent text-charcoal hover:bg-lavender border border-transparent',
+    'bg-transparent text-white hover:bg-white/10 border border-transparent',
 };
 
 const SIZES = {
@@ -34,7 +34,7 @@ export default function Button({
   ...props
 }) {
   const classes = [
-    'gx-btn-hover inline-flex items-center justify-center gap-2 rounded-lg font-heading font-semibold leading-none whitespace-nowrap cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+    'gx-btn-hover inline-flex items-center justify-center gap-2 rounded-lg font-heading font-semibold leading-none whitespace-nowrap cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
     VARIANTS[variant] || VARIANTS.primary,
     SIZES[size] || SIZES.md,
     className,

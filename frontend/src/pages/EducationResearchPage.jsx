@@ -1,4 +1,3 @@
-import { CheckCircle2 } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/ui/PageHero';
 import CtaBanner from '../components/CtaBanner';
@@ -7,9 +6,9 @@ import { assetUrl } from '../utils/assetUrl';
 
 export default function EducationResearchPage() {
   return (
-    <div className="bg-off-white text-charcoal">
+    <div className="gx-purple-page text-white">
       <Seo
-        title="Education Research — Grexotix Innovation Lab"
+        title="Education Research - Grexotix Innovation Lab"
         description="Six research tracks exploring curriculum innovation, experiential pedagogy, competency-based assessment, EdTech AI, socio-emotional learning, and global benchmarks."
         path="/education-research"
       />
@@ -25,16 +24,16 @@ export default function EducationResearchPage() {
       />
 
       {/* Balanced Overview & Education Research Photograph */}
-      <section className="bg-off-white py-12 sm:py-14">
+      <section className="py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
-            <p className="font-heading text-sm font-bold tracking-[0.14em] text-teal-text uppercase">
+            <p className="font-heading text-sm font-bold tracking-[0.14em] text-accent-yellow uppercase">
               Innovation Lab · Education R&amp;D
             </p>
-            <h2 className="mt-2.5 text-[26px] leading-tight font-extrabold text-charcoal sm:text-[32px]">
+            <h2 className="mt-2.5 text-[26px] leading-tight font-extrabold text-white sm:text-[32px]">
               Collaborative Digital Learning &amp; Pedagogical Research
             </h2>
-            <p className="mt-4 text-[16px] leading-relaxed text-charcoal-muted sm:text-[17.5px]">
+            <p className="mt-4 text-[16px] leading-relaxed text-body-muted sm:text-[17.5px]">
               Our education researchers partner with faculty, schools, and academic leaders to evaluate modern teaching
               methodologies, digital learning environments, competency-based assessment, and socio-emotional frameworks
               built for measurable classroom outcomes.
@@ -44,7 +43,7 @@ export default function EducationResearchPage() {
                 (tag) => (
                   <span
                     key={tag}
-                    className="rounded-md border border-primary/18 bg-lavender px-3.5 py-1.5 font-heading text-[13px] font-semibold text-plum-dark"
+                    className="rounded-md border border-white/15 bg-navy-card px-3.5 py-1.5 font-heading text-[13px] font-semibold text-white"
                   >
                     {tag}
                   </span>
@@ -54,7 +53,7 @@ export default function EducationResearchPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="gx-img-zoom-wrap rounded-2xl border border-charcoal/10 bg-white shadow-[var(--shadow-card)]">
+            <div className="gx-img-zoom-wrap rounded-2xl border border-white/15 bg-navy-card">
               <img
                 src={assetUrl('/images/photos/format-hybrid.jpg')}
                 alt="Educators and researchers collaborating with laptops and a remote mentor on digital learning frameworks and curriculum research"
@@ -68,34 +67,32 @@ export default function EducationResearchPage() {
         </div>
       </section>
 
-      <section className="gx-section-lavender py-12 sm:py-14">
+      <section className="gx-section-alt py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 gap-6 lg:grid-cols-2">
           {EDUCATION_RESEARCH_TRACKS.map((track, idx) => (
-            <article key={track.title} className="gx-surface-card gx-card-hover flex flex-col rounded-2xl p-6 sm:p-7">
-              <span className="font-heading text-xs font-extrabold tracking-widest text-teal-text uppercase">
+            <article key={track.title} className="gx-glass-light flex flex-col rounded-2xl p-6 sm:p-7">
+              <span className="font-heading text-xs font-extrabold tracking-widest text-accent-yellow uppercase">
                 Track {String(idx + 1).padStart(2, '0')}
               </span>
-              <h2 className="mt-1.5 text-xl font-extrabold text-charcoal">{track.title}</h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-charcoal-muted">{track.objective}</p>
+              <h2 className="mt-1.5 text-xl font-extrabold text-white">{track.title}</h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-body">{track.objective}</p>
 
-              <div className="mt-5 rounded-xl border border-primary/12 bg-lavender/60 p-4">
-                <h3 className="text-xs font-bold tracking-wider text-primary uppercase">Research Focus</h3>
-                <ul className="mt-2.5 space-y-2 text-sm text-charcoal">
+              <div className="mt-5 rounded-xl border border-white/15 bg-navy-deep p-4">
+                <h3 className="text-xs font-bold tracking-wider text-accent-yellow uppercase">Research Focus</h3>
+                <ul className="gx-bullet-list mt-2.5 space-y-2 text-sm text-body">
                   {track.focus.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                    <li key={f} className="gx-bullet-item">
                       <span>{f}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-4 rounded-xl border border-teal/20 bg-teal/8 p-4">
-                <h3 className="text-xs font-bold tracking-wider text-teal-text uppercase">Key Outputs</h3>
-                <ul className="mt-2.5 space-y-2 text-sm font-medium text-charcoal">
+              <div className="mt-4 rounded-xl border border-accent-red/30 bg-accent-red/10 p-4">
+                <h3 className="text-xs font-bold tracking-wider text-accent-red-text uppercase">Key Outputs</h3>
+                <ul className="gx-bullet-list mt-2.5 space-y-2 text-sm font-medium text-white">
                   {track.outputs.map((o) => (
-                    <li key={o} className="flex items-start gap-2.5">
-                      <span className="mt-[7px] h-2 w-2 shrink-0 rounded-sm bg-teal" aria-hidden="true" />
+                    <li key={o} className="gx-bullet-item">
                       <span>{o}</span>
                     </li>
                   ))}

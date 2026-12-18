@@ -33,50 +33,50 @@ export const C2C_CATEGORIES = [
     title: 'Career & Employability',
     shortDesc: 'Prepare students and graduates for campus recruitment, interviews, and workplace confidence.',
     icon: 'Target',
-    accentHex: '#81017E',
-    badgeClass: 'bg-lavender text-primary border-primary/20',
-    topBarClass: 'bg-primary',
-    bulletClass: 'text-primary',
+    iconBgClass: 'bg-accent-red',
+    badgeClass: 'bg-accent-yellow/15 text-accent-yellow border-accent-yellow/35',
+    topBarClass: 'bg-accent-yellow',
+    bulletClass: 'text-accent-yellow',
   },
   {
     id: 'corporate-professional',
     title: 'Corporate & Professional Development',
     shortDesc: 'Upgrade workforce productivity, technical awareness, and managerial excellence.',
     icon: 'Building2',
-    accentHex: '#3B123B',
-    badgeClass: 'bg-plum-dark/10 text-plum-dark border-plum-dark/20',
-    topBarClass: 'bg-plum-dark',
-    bulletClass: 'text-plum-dark',
+    iconBgClass: 'bg-navy-card-hover',
+    badgeClass: 'bg-white/10 text-white border-white/25',
+    topBarClass: 'bg-white/80',
+    bulletClass: 'text-white',
   },
   {
     id: 'digital-technology',
     title: 'Digital & Technology Skills',
     shortDesc: 'Build digital independence, practical AI fluency, and modern online brand capability.',
     icon: 'Cpu',
-    accentHex: '#168C88',
-    badgeClass: 'bg-teal/10 text-teal-text border-teal/25',
-    topBarClass: 'bg-teal',
-    bulletClass: 'text-teal',
+    iconBgClass: 'bg-accent-red',
+    badgeClass: 'bg-accent-red/20 text-accent-red-text border-accent-red-text/40',
+    topBarClass: 'bg-accent-red',
+    bulletClass: 'text-accent-red-text',
   },
   {
     id: 'entrepreneurship-innovation',
     title: 'Entrepreneurship & Innovation',
     shortDesc: 'Cultivate creative problem-solving, design thinking, and startup launch readiness.',
     icon: 'Lightbulb',
-    accentHex: '#81017E',
-    badgeClass: 'bg-lavender text-primary border-primary/20',
-    topBarClass: 'bg-primary',
-    bulletClass: 'text-primary',
+    iconBgClass: 'bg-accent-yellow text-navy-midnight',
+    badgeClass: 'bg-accent-yellow/15 text-accent-yellow border-accent-yellow/35',
+    topBarClass: 'bg-accent-yellow',
+    bulletClass: 'text-accent-yellow',
   },
   {
     id: 'education-community',
     title: 'Education & Community Empowerment',
     shortDesc: 'Empower educators, rural youth, and women with 21st-century teaching and career skills.',
     icon: 'HeartHandshake',
-    accentHex: '#0F6F6C',
-    badgeClass: 'bg-teal/10 text-teal-text border-teal/25',
-    topBarClass: 'bg-teal',
-    bulletClass: 'text-teal',
+    iconBgClass: 'bg-navy-card-hover',
+    badgeClass: 'bg-white/10 text-body-muted border-white/25',
+    topBarClass: 'bg-accent-red',
+    bulletClass: 'text-accent-yellow',
   },
 ];
 
@@ -197,7 +197,7 @@ export const C2C_PROGRAMS = [
     name: 'Corporate Upskilling Workshop',
     shortDesc: 'Enhances productivity, digital literacy, and leadership among employees.',
     objective:
-      'A high-impact corporate training intervention designed to upgrade your existing workforce — enabling teams to adapt to shifting business demands, harness digital productivity tools, and deliver higher stakeholder value.',
+      'A high-impact corporate training intervention designed to upgrade your existing workforce, enabling teams to adapt to shifting business demands, harness digital productivity tools, and deliver higher stakeholder value.',
     whatYouLearn: [
       'Prioritization, accountability & AI productivity workflows',
       'Clear business email, report & cross-functional communication',
@@ -211,7 +211,7 @@ export const C2C_PROGRAMS = [
       { title: 'Workplace Etiquette', detail: 'Working across diverse styles, giving/receiving feedback, and embodying company values.' },
     ],
     outcome:
-      'Employees become measurably more productive, digitally capable, and team-driven — improving deliverable quality and turnaround speed.',
+      'Employees become measurably more productive, digitally capable, and team-driven, improving deliverable quality and turnaround speed.',
     targetAudience: 'Early-career employees, team leads, functional departments, and corporate high-potential talent.',
     format: 'Customizable 1-day workshop or modular multi-day series (On-site / Virtual / Blended) with optional pre/post assessments.',
     highlights: ['Industry-specific case studies', 'Pre & post impact assessments', 'Interactive role plays', 'Actionable team playbooks'],
@@ -247,7 +247,7 @@ export const C2C_PROGRAMS = [
     name: 'Leadership & Management Excellence Program',
     shortDesc: 'Builds leadership qualities, decision-making, and people management skills.',
     objective:
-      'Develop strong foundational leadership, strategic thinking, and people-management capabilities — equipping participants to make sound decisions, resolve conflicts constructively, and lead high-performing teams.',
+      'Develop strong foundational leadership, strategic thinking, and people-management capabilities, equipping participants to make sound decisions, resolve conflicts constructively, and lead high-performing teams.',
     whatYouLearn: [
       'Leadership styles, self-awareness & emotional intelligence',
       'Assertive communication & stakeholder management',
@@ -272,7 +272,7 @@ export const C2C_PROGRAMS = [
     slug: 'digital-literacy-computer-fundamentals-program',
     categoryId: 'digital-technology',
     name: 'Digital Literacy & Computer Fundamentals Program',
-    shortDesc: 'Hands-on digital skill training — from basic computer operations to online tools.',
+    shortDesc: 'Hands-on digital skill training, from basic computer operations to online tools.',
     objective:
       'A beginner-friendly, hands-on program building essential computer literacy, office productivity fluency, and safe online habits required for education, employment, and everyday digital independence.',
     whatYouLearn: [
@@ -299,7 +299,7 @@ export const C2C_PROGRAMS = [
     name: 'AI Awareness & Future Technology Program',
     shortDesc: 'Introduces Artificial Intelligence, automation, and emerging tech for all learners.',
     objective:
-      'Demystify Artificial Intelligence, automation, and emerging technologies in clear, practical terms without heavy math or coding — showing how industries are transforming and how learners can build future-ready portfolios.',
+      'Demystify Artificial Intelligence, automation, and emerging technologies in clear, practical terms without heavy math or coding, showing how industries are transforming and how learners can build future-ready portfolios.',
     whatYouLearn: [
       'Plain-language AI, Machine Learning & Automation foundations',
       'Cloud, IoT, robotics, AR/VR, blockchain & cybersecurity overview',
@@ -377,7 +377,7 @@ export const C2C_PROGRAMS = [
     name: 'Creative Thinking & Innovation Program',
     shortDesc: 'Encourages out-of-the-box problem solving, design thinking, and creativity.',
     objective:
-      'Build creative confidence and introduce structured frameworks for ideation, human-centered design thinking, and rapid prototyping — nurturing both entrepreneurial and intrapreneurial problem solvers.',
+      'Build creative confidence and introduce structured frameworks for ideation, human-centered design thinking, and rapid prototyping, nurturing both entrepreneurial and intrapreneurial problem solvers.',
     whatYouLearn: [
       'Divergent vs. convergent thinking habits',
       'Brainstorming, SCAMPER & mind-mapping techniques',
@@ -404,7 +404,7 @@ export const C2C_PROGRAMS = [
     name: 'Teacher & Trainer Empowerment Program',
     shortDesc: 'Designed for educators to upgrade teaching techniques and digital classroom skills.',
     objective:
-      'Strengthen modern pedagogical, facilitation, assessment, and digital-delivery capabilities for 21st-century educators — aligning classroom practice with NEP goals, interactive engagement, and student employability outcomes.',
+      'Strengthen modern pedagogical, facilitation, assessment, and digital-delivery capabilities for 21st-century educators, aligning classroom practice with NEP goals, interactive engagement, and student employability outcomes.',
     whatYouLearn: [
       'Gen-Z learner profiles, attention & NEP outcome alignment',
       'Outcome-based instructional design & 60/90-minute session plans',
@@ -416,7 +416,7 @@ export const C2C_PROGRAMS = [
       { title: 'Digital Classroom Tools & LMS', detail: 'Interactive slides, whiteboards, LMS platforms, polls, micro-learning, and responsible AI prep tools.' },
       { title: 'Student Engagement Strategies', detail: 'Case studies, simulations, probing questions, and energizing techniques for large and virtual classrooms.' },
       { title: 'Communication & Presentation Skills', detail: 'Facilitation presence, clarity of delivery, storytelling, and academic personal branding.' },
-      { title: 'Assessment & Feedback Techniques', detail: 'Beyond rote exams — skill rubrics, project evaluations, checklists, and constructive mentoring.' },
+      { title: 'Assessment & Feedback Techniques', detail: 'Beyond rote exams: skill rubrics, project evaluations, checklists, and constructive mentoring.' },
     ],
     outcome:
       'Teachers gain 21st-century facilitation confidence and technology-enabled skills, driving higher classroom participation and stronger institutional outcomes.',
@@ -453,9 +453,9 @@ export const C2C_PROGRAMS = [
     slug: 'women-empowerment-skill-development-program',
     categoryId: 'education-community',
     name: 'Women Empowerment & Skill Development Program',
-    shortDesc: 'Exclusive for women — covering self-employment, freelancing, and digital career paths.',
+    shortDesc: 'Exclusive for women, covering self-employment, freelancing, and digital career paths.',
     objective:
-      'Foster financial independence, digital fluency, career readiness, and self-belief among women — equipping participants with practical freelancing, digital marketing, e-commerce, workplace, and entrepreneurship pathways.',
+      'Foster financial independence, digital fluency, career readiness, and self-belief among women, equipping participants with practical freelancing, digital marketing, e-commerce, workplace, and entrepreneurship pathways.',
     whatYouLearn: [
       'Confidence, communication & presentation presence',
       'Freelancing, remote work & home-based digital careers',
@@ -470,7 +470,7 @@ export const C2C_PROGRAMS = [
       { title: 'Entrepreneurship & MSME Guidance', detail: 'Business ideation, financial awareness, safety/legal rights, and opportunities beyond traditional jobs.' },
     ],
     outcome:
-      'Women demonstrate stronger communication, digital capability, and career independence — ready for campus placements, remote work, or independent ventures.',
+      'Women demonstrate stronger communication, digital capability, and career independence, ready for campus placements, remote work, or independent ventures.',
     targetAudience: 'College women cohorts, homemakers, aspiring women entrepreneurs, NGOs, and corporate ERG groups.',
     format: '20 to 40+ hour customizable modules (On-campus / Online Live / Blended).',
     highlights: ['Safe, encouraging learning space', 'Real-life case discussions', 'Practical freelance & MSME roadmaps', 'Progress assessments'],

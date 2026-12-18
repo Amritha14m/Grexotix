@@ -102,21 +102,21 @@ export default function EnquiryForm({
   };
 
   return (
-    <div className="gx-surface-card rounded-2xl p-6 sm:p-8">
+    <div className="gx-purple-card rounded-2xl p-6 sm:p-8">
       <div className="mb-6">
-        <h2 className="text-[24px] font-extrabold text-charcoal sm:text-[28px]">{title}</h2>
-        <p className="mt-1.5 text-[16px] text-charcoal-muted sm:text-[17px]">{subtitle}</p>
+        <h2 className="text-[24px] font-extrabold text-white sm:text-[28px]">{title}</h2>
+        <p className="mt-1.5 text-[16px] text-body-muted sm:text-[17px]">{subtitle}</p>
       </div>
 
       {state.status === 'success' && (
-        <div role="status" className="mb-5 rounded-xl border border-teal/35 bg-teal/10 p-4 text-charcoal">
+        <div role="status" className="mb-5 rounded-xl border border-emerald-400/35 bg-emerald-500/15 p-4 text-emerald-100">
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-text" aria-hidden="true" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" aria-hidden="true" />
             <div>
-              <p className="font-semibold text-charcoal">Enquiry Submitted Successfully</p>
-              <p className="mt-1 text-[15.5px] text-charcoal-muted">{state.message}</p>
+              <p className="font-semibold text-white">Enquiry Submitted Successfully</p>
+              <p className="mt-1 text-[15.5px]">{state.message}</p>
               {state.referenceCode && (
-                <p className="mt-2 inline-block rounded border border-teal/30 bg-white px-2.5 py-1 font-mono text-xs font-semibold text-teal-text">
+                <p className="mt-2 inline-block rounded border border-emerald-300/40 bg-black/30 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-200">
                   Ref: {state.referenceCode}
                 </p>
               )}
@@ -126,8 +126,8 @@ export default function EnquiryForm({
       )}
 
       {state.status === 'error' && state.message && (
-        <div role="alert" className="mb-5 flex items-start gap-2.5 rounded-lg border border-red-600/30 bg-red-50 p-3.5 text-[15.5px] text-red-900">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
+        <div role="alert" className="mb-5 flex items-start gap-2.5 rounded-lg border border-red-400/40 bg-red-500/15 p-3.5 text-[15.5px] text-red-100">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
           <span>{state.message}</span>
         </div>
       )}
@@ -156,7 +156,7 @@ export default function EnquiryForm({
               placeholder="Your full name"
               className={INPUT_CLASS}
             />
-            {fieldErrors.fullName && <p className="mt-1 text-xs font-medium text-red-700">{fieldErrors.fullName}</p>}
+            {fieldErrors.fullName && <p className="mt-1 text-xs text-red-300">{fieldErrors.fullName}</p>}
           </div>
 
           <div>
@@ -182,7 +182,7 @@ export default function EnquiryForm({
               placeholder="name@organisation.com"
               className={INPUT_CLASS}
             />
-            {fieldErrors.email && <p className="mt-1 text-xs font-medium text-red-700">{fieldErrors.email}</p>}
+            {fieldErrors.email && <p className="mt-1 text-xs text-red-300">{fieldErrors.email}</p>}
           </div>
 
           <div>
@@ -196,7 +196,7 @@ export default function EnquiryForm({
               placeholder="+91 98765 43210"
               className={INPUT_CLASS}
             />
-            {fieldErrors.phone && <p className="mt-1 text-xs font-medium text-red-700">{fieldErrors.phone}</p>}
+            {fieldErrors.phone && <p className="mt-1 text-xs text-red-300">{fieldErrors.phone}</p>}
           </div>
 
           {!compact && (
@@ -257,7 +257,7 @@ export default function EnquiryForm({
             placeholder="Tell us about your project, training goals, audience, or questions..."
             className={INPUT_CLASS}
           />
-          {fieldErrors.message && <p className="mt-1 text-xs font-medium text-red-700">{fieldErrors.message}</p>}
+          {fieldErrors.message && <p className="mt-1 text-xs text-red-300">{fieldErrors.message}</p>}
         </div>
 
         <Button type="submit" variant="primary" size="lg" disabled={state.status === 'loading'} className="w-full sm:w-auto">

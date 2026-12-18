@@ -1,66 +1,63 @@
 @import "tailwindcss";
 
 @theme {
-  /* Grexotix Brand Colour Palette */
-  --color-primary: #81017E;
-  --color-primary-hover: #690167;
-  --color-plum-dark: #3B123B;
-  --color-lavender: #F2E8F3;
-  --color-off-white: #FAF8FA;
-  --color-charcoal: #24212A;
-  --color-charcoal-muted: #4E4858;
-  --color-teal: #168C88;
-  --color-teal-text: #0F6F6C;
+  /* Grexotix Dark-Blue Brand Palette (3 subtle navy shades + white + sparing red & yellow accents) */
+  --color-navy-midnight: #050A1F;
+  --color-navy-deep: #0A1433;
+  --color-navy-card: #101F47;
+  --color-navy-card-hover: #172B5E;
 
-  /* Semantic Theme Tokens */
-  --color-surface-light: #FAF8FA;
-  --color-surface-muted: #F2E8F3;
-  --color-border-subtle: rgba(36, 33, 42, 0.12);
-  --color-body: #24212A;
-  --color-body-muted: #4E4858;
+  --color-accent-red: #D92D20;
+  --color-accent-red-hover: #B42318;
+  --color-accent-red-text: #F97066;
+  --color-accent-yellow: #FACC15;
+  --color-accent-yellow-hover: #FDE047;
 
-  /* Compatibility mappings for existing utility classes */
-  --color-brand-primary: #81017E;
-  --color-brand-primary-hover: #690167;
-  --color-brand-dark: #3B123B;
-  --color-brand-lavender: #F2E8F3;
-  --color-brand-background: #FAF8FA;
-  --color-brand-charcoal: #24212A;
-  --color-orange-cta: #81017E;
-  --color-orange-hover: #690167;
+  /* Dark-blue surfaces & borders */
+  --color-surface-light: #101F47;
+  --color-surface-muted: #0A1433;
+  --color-border-subtle: rgba(255, 255, 255, 0.14);
+  --color-body: #FFFFFF;
+  --color-body-muted: #D5DFF2;
+
+  /* Header tokens (white bar for dark-ink Grexotix logo legibility) */
+  --color-header-bg: #FFFFFF;
+  --color-header-text: #050A1F;
+  --color-header-accent: #D92D20;
+  --color-header-hover-bg: #F1F5F9;
+
+  /* Semantic compatibility mappings */
+  --color-brand-primary: #101F47;
+  --color-brand-primary-hover: #172B5E;
+  --color-brand-dark: #FFFFFF;
+  --color-brand-background: #050A1F;
+  --color-brand-charcoal: #050A1F;
+  --color-orange-cta: #D92D20;
+  --color-orange-hover: #B42318;
 
   /* Official Typography: Montserrat headings/nav/buttons + Century Gothic / Questrial body */
   --font-heading: "Montserrat", system-ui, -apple-system, sans-serif;
-  --font-body: "Century Gothic", Questrial, sans-serif;
+  --font-body: "Century Gothic", Questrial, system-ui, -apple-system, sans-serif;
 
-  /* Subtle elevation shadows */
-  --shadow-card: 0 6px 24px -10px rgba(59, 18, 59, 0.10), 0 1px 3px rgba(36, 33, 42, 0.06);
-  --shadow-card-hover: 0 16px 36px -12px rgba(129, 1, 126, 0.18), 0 0 0 1px rgba(129, 1, 126, 0.22);
-  --shadow-header: 0 6px 24px -8px rgba(36, 33, 42, 0.12);
+  /* Subtle dark-blue elevation shadows */
+  --shadow-card: 0 8px 28px -12px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 18px 40px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(250, 204, 21, 0.35);
+  --shadow-header: 0 4px 20px -6px rgba(5, 10, 31, 0.35);
 }
 
 :root {
-  --gx-primary: #81017E;
-  --gx-primary-hover: #690167;
-  --gx-plum-dark: #3B123B;
-  --gx-lavender: #F2E8F3;
-  --gx-off-white: #FAF8FA;
-  --gx-charcoal: #24212A;
-  --gx-charcoal-muted: #4E4858;
-  --gx-teal: #168C88;
-  --gx-teal-text: #0F6F6C;
-
-  --gx-hero-gradient: linear-gradient(
+  --gx-navy-start: #050A1F;
+  --gx-navy-middle: #0A1433;
+  --gx-navy-end: #101F47;
+  --brand-gradient: linear-gradient(
     135deg,
-    var(--gx-off-white) 0%,
-    var(--gx-lavender) 58%,
-    #eadbed 100%
+    var(--gx-navy-start) 0%,
+    var(--gx-navy-middle) 52%,
+    var(--gx-navy-end) 100%
   );
-  --gx-plum-gradient: linear-gradient(
-    120deg,
-    var(--gx-primary) 0%,
-    var(--gx-plum-dark) 100%
-  );
+  --gx-surface-on-dark: #101F47;
+  --gx-surface-on-dark-hover: #172B5E;
+  --gx-border-on-dark: rgba(255, 255, 255, 0.14);
 }
 
 @layer base {
@@ -68,15 +65,16 @@
     scroll-behavior: smooth;
     font-family: var(--font-body);
     font-size: 16px;
-    color: var(--gx-charcoal);
-    background-color: var(--gx-off-white);
+    color: var(--color-body);
+    background-color: var(--color-navy-midnight);
     overflow-x: clip;
   }
 
   body {
     overflow-x: clip;
-    background-color: var(--gx-off-white);
-    color: var(--gx-charcoal);
+    background: var(--brand-gradient);
+    background-attachment: fixed;
+    color: var(--color-body);
     font-size: 16px;
     line-height: 1.65;
   }
@@ -96,16 +94,16 @@
 
   h1, h2, h3, h4, h5, h6 {
     letter-spacing: -0.02em;
-    color: var(--gx-charcoal);
+    color: var(--color-body);
   }
 
   select option {
-    background-color: var(--gx-off-white);
-    color: var(--gx-charcoal);
+    background-color: var(--color-navy-deep);
+    color: var(--color-body);
   }
 
   :focus-visible {
-    outline: 2px solid var(--gx-primary);
+    outline: 2px solid var(--color-accent-yellow);
     outline-offset: 2px;
   }
 }
@@ -118,68 +116,78 @@
   padding-inline: clamp(16px, 3vw, 48px);
 }
 
-/* Theme Surfaces */
-.gx-canvas-light,
+/* Continuous Dark-Blue Theme Surfaces */
 .gx-dark-canvas,
 .gx-hero-surface,
 .gx-cta-gradient,
 .gx-purple-gradient,
 .gx-purple-page {
-  background-color: var(--gx-off-white);
-  color: var(--gx-charcoal);
+  background: var(--brand-gradient);
 }
 
-.gx-section-lavender,
 .gx-section-alt {
-  background-color: var(--gx-lavender);
-  border-top: 1px solid rgba(129, 1, 126, 0.08);
-  border-bottom: 1px solid rgba(129, 1, 126, 0.08);
+  background-color: rgba(10, 20, 51, 0.72);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.gx-hero-lavender {
-  background: var(--gx-hero-gradient);
-}
-
-.gx-plum-banner {
-  background: var(--gx-plum-gradient);
-}
-
-.gx-surface-card,
 .gx-purple-card,
 .gx-glass-light,
 .gx-glass-dark {
-  background-color: #FFFFFF;
-  border: 1px solid rgba(36, 33, 42, 0.10);
+  background-color: var(--gx-surface-on-dark);
+  border: 1px solid var(--gx-border-on-dark);
   box-shadow: var(--shadow-card);
-  color: var(--gx-charcoal);
+  color: var(--color-body);
 }
 
 .gx-glass-dropdown {
-  background: #FFFFFF;
-  border: 1px solid rgba(129, 1, 126, 0.14);
-  box-shadow: 0 18px 42px -12px rgba(59, 18, 59, 0.22);
+  background: var(--color-header-bg);
+  border: 1px solid rgba(5, 10, 31, 0.14);
+  box-shadow: 0 18px 42px -12px rgba(5, 10, 31, 0.45);
 }
 
-/* Light-theme form inputs */
+/* Shared Yellow-Dot Bullet List with Hanging Indent (prevents mobile overlap) */
+.gx-bullet-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.gx-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.gx-bullet-item::before {
+  content: "";
+  width: 0.4375rem;
+  height: 0.4375rem;
+  margin-top: 0.55em;
+  border-radius: 9999px;
+  background-color: var(--color-accent-yellow);
+  flex-shrink: 0;
+}
+
+/* Dark-blue form inputs */
 .gx-input {
   width: 100%;
   border-radius: 0.5rem;
-  border: 1px solid rgba(36, 33, 42, 0.18);
-  background: var(--gx-off-white);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--color-navy-deep);
   padding: 0.7rem 0.9rem;
   font-size: 16px;
-  color: var(--gx-charcoal);
+  color: var(--color-body);
   transition: border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
 }
 
 .gx-input::placeholder {
-  color: rgba(78, 72, 88, 0.65);
+  color: rgba(213, 223, 242, 0.68);
 }
 
 .gx-input:focus {
-  border-color: var(--gx-primary);
-  background: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(129, 1, 126, 0.14);
+  border-color: var(--color-accent-yellow);
+  background: var(--color-navy-card);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.18);
   outline: none;
 }
 
@@ -191,13 +199,13 @@
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--gx-charcoal);
+  color: var(--color-body);
 }
 
-/* Scroll Fade-Up Reveal (500ms, reduced-motion safe) */
+/* Subtle Scroll Fade-Up Reveal (500ms, reduced-motion safe) */
 .gx-reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
   transition:
     opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -236,10 +244,10 @@
   right: 0.5rem;
   bottom: 0;
   height: 2px;
-  background-color: var(--gx-primary);
+  background-color: var(--color-header-accent);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gx-nav-link:hover::after,
@@ -258,7 +266,8 @@
 @media (hover: hover) {
   .gx-card-hover:hover {
     transform: translateY(-4px);
-    border-color: rgba(129, 1, 126, 0.28);
+    border-color: rgba(250, 204, 21, 0.4);
+    background-color: var(--gx-surface-on-dark-hover);
     box-shadow: var(--shadow-card-hover);
   }
 }
@@ -273,8 +282,8 @@
 @media (hover: hover) {
   .gx-logo-tile:hover {
     transform: translateY(-3px);
-    border-color: rgba(129, 1, 126, 0.30);
-    box-shadow: var(--shadow-card-hover);
+    border-color: rgba(250, 204, 21, 0.5);
+    box-shadow: 0 12px 28px -10px rgba(5, 10, 31, 0.65);
   }
 }
 
@@ -288,7 +297,7 @@
 
 @media (hover: hover) {
   .gx-img-zoom-wrap:hover img {
-    transform: scale(1.03);
+    transform: scale(1.035);
   }
 }
 
@@ -298,7 +307,7 @@
 
 @media (hover: hover) {
   .gx-footer-link:hover {
-    color: #FFFFFF;
+    color: var(--color-accent-yellow);
     transform: translateX(4px);
   }
 }
