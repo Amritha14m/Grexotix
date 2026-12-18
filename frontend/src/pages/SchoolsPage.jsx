@@ -54,15 +54,15 @@ export default function SchoolsPage() {
               Our grade-wise learning pathway balances strong foundational academics with age-appropriate coding, AI
               literacy, design thinking, public speaking, emotional awareness, yoga/fitness, and civic integrity.
             </p>
-            <ul className="gx-bullet-list mt-5 grid grid-cols-1 gap-3 text-sm font-semibold text-white sm:grid-cols-2">
+            <ul className="mt-5 grid grid-cols-1 gap-3 text-sm font-semibold text-white sm:grid-cols-2">
               {[
                 'STEM & Coding Labs',
                 'AI & Robotics Basics',
                 'Communication & EI',
                 'Leadership & Ethics',
               ].map((tag) => (
-                <li key={tag} className="gx-bullet-item gx-purple-card rounded-lg px-3.5 py-2.5">
-                  <span>{tag}</span>
+                <li key={tag} className="gx-purple-card rounded-lg px-3.5 py-2.5">
+                  {tag}
                 </li>
               ))}
             </ul>
@@ -114,10 +114,10 @@ export default function SchoolsPage() {
             </p>
 
             <h4 className="mt-6 text-xs font-bold tracking-wider text-accent-yellow uppercase">What Students Learn</h4>
-            <ul className="gx-bullet-list mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {current.learnings.map((l) => (
-                <li key={l} className="gx-bullet-item rounded-lg border border-white/15 bg-navy-deep p-3 text-sm text-white">
-                  <span>{l}</span>
+                <li key={l} className="rounded-lg border border-white/15 bg-navy-deep p-3 text-sm text-white">
+                  {l}
                 </li>
               ))}
             </ul>

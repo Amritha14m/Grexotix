@@ -374,16 +374,14 @@ export default function CampusToCorporatePage() {
               A focused, practical training track built to strengthen student confidence across every stage of campus and
               off-campus recruitment drives.
             </p>
-            <ul className="gx-bullet-list mt-5 space-y-2.5">
+            <ul className="mt-5 space-y-2.5">
               {PLACEMENT_CHECKLIST.map((item) => (
                 <li
                   key={item.title}
-                  className="gx-bullet-item rounded-lg border border-white/15 bg-navy-card p-3.5"
+                  className="rounded-lg border border-white/15 bg-navy-card p-3.5"
                 >
-                  <div>
-                    <p className="text-[15.5px] font-bold text-white">{item.title}</p>
-                    <p className="text-sm text-body-muted">{item.desc}</p>
-                  </div>
+                  <p className="text-[15.5px] font-bold text-white">{item.title}</p>
+                  <p className="text-sm text-body-muted">{item.desc}</p>
                 </li>
               ))}
             </ul>

@@ -121,9 +121,9 @@ export default function Footer() {
             <h3 className="font-heading text-[14.5px] font-bold tracking-wider text-white uppercase">
               Quick Links
             </h3>
-            <ul className="gx-bullet-list mt-4 space-y-2.5 text-[15px]">
+            <ul className="mt-4 space-y-2.5 text-[15px]">
               {QUICK_LINKS.map(([label, to]) => (
-                <li key={to} className="gx-bullet-item">
+                <li key={to}>
                   <Link to={to} className="gx-footer-link inline-block text-body-muted hover:text-accent-yellow">
                     {label}
                   </Link>
@@ -137,9 +137,9 @@ export default function Footer() {
             <h3 className="font-heading text-[14.5px] font-bold tracking-wider text-white uppercase">
               Support
             </h3>
-            <ul className="gx-bullet-list mt-4 space-y-2.5 text-[15px]">
+            <ul className="mt-4 space-y-2.5 text-[15px]">
               {SUPPORT_LINKS.map(([label, to]) => (
-                <li key={to} className="gx-bullet-item">
+                <li key={to}>
                   <Link
                     to={to}
                     className="gx-footer-link inline-block text-body-muted hover:text-accent-yellow"
@@ -156,9 +156,9 @@ export default function Footer() {
             <h3 className="font-heading text-[14.5px] font-bold tracking-wider text-white uppercase">
               Education &amp; Contact
             </h3>
-            <ul className="gx-bullet-list mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
               {EDUCATION_AND_SUPPORT_LINKS.map(([label, to]) => (
-                <li key={to} className="gx-bullet-item">
+                <li key={to}>
                   <Link to={to} className="gx-footer-link inline-block text-body-muted hover:text-accent-yellow">
                     {label}
                   </Link>
