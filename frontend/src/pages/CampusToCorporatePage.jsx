@@ -122,7 +122,7 @@ export default function CampusToCorporatePage() {
         title="Campus to Corporate (C2C) - Bridging Education, Skills & Industry"
         description="Explore all 15 Grexotix Campus to Corporate training programs across Career & Employability, Corporate Upskilling, AI & Digital Skills, Entrepreneurship, and Community Empowerment."
         path="/campus-to-corporate"
-        image="/images/photos/c2c-hero-mentor.jpg"
+        image={assetUrl('/images/photos/c2c-hero-mentor.jpg')}
         schema={schema}
       />
 

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { assetUrl } from '../utils/assetUrl';
 
 const SITE_URL = 'https://grexotix.com';
 
@@ -18,7 +19,7 @@ export default function Seo({
   description,
   path = '/',
   noIndex = false,
-  image = '/images/photos/hero-corporate.jpg',
+  image = assetUrl('/images/photos/hero-corporate.jpg'),
   schema = null,
 }) {
   useEffect(() => {

@@ -27,7 +27,7 @@ export default function InnovationLabPage() {
         title="Innovation Lab - Education & Technology Research"
         description="Grexotix Innovation Lab pioneers modern education research alongside hands-on technology R&D in AI, SaaS, automation, IoT, robotics, and EdTech."
         path="/innovation-lab"
-        image="/images/photos/innovation-lab.jpg"
+        image={assetUrl('/images/photos/innovation-lab.jpg')}
       />
       <PageHero
         title="Innovation Lab"

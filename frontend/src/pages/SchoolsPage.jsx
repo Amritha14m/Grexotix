@@ -17,7 +17,7 @@ export default function SchoolsPage() {
         title="Schools Program - Pre-KG to Grade 12 Holistic Curriculum"
         description="Empowering every child to think, create, innovate, and lead through Grexotix's Pre-KG to Grade 12 curriculum integrating academics, coding, AI, life skills, and wellness."
         path="/schools"
-        image="/images/photos/schools-holistic.jpg"
+        image={assetUrl('/images/photos/schools-holistic.jpg')}
       />
       <PageHero
         eyebrow="Grexotix School Education"

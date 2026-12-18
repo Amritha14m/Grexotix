@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { assetUrl } from '../utils/assetUrl';
 
-const FALLBACK_IMAGE = '/images/photos/itformimage.png';
+const FALLBACK_IMAGE = assetUrl('/images/photos/itformimage.png');
 
 export default function EnquirySplitSection({
   id = 'service-enquiry',

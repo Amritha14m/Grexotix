@@ -52,7 +52,7 @@ export default function C2CProgramDetailPage() {
         title={`${program.name} - Campus to Corporate`}
         description={program.objective}
         path={`/campus-to-corporate/${program.slug}`}
-        image="/images/photos/c2c-hero-mentor.jpg"
+        image={assetUrl('/images/photos/c2c-hero-mentor.jpg')}
       />
 
       <PageHero
