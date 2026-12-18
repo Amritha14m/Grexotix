@@ -66,17 +66,17 @@ export default function TechnologyResearchPage() {
       </section>
 
       <section className="gx-section-alt py-12 sm:py-14">
-        <div className="gx-container grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="gx-container gx-domain-grid">
           {TECH_RESEARCH_TRACKS.map((track, idx) => (
             <article
               key={track.title}
-              className="gx-purple-card gx-card-hover flex flex-col rounded-xl p-6"
+              className="gx-purple-card gx-card-hover gx-domain-card rounded-xl p-6"
             >
               <span className="font-heading text-xs font-extrabold tracking-widest text-accent-yellow">
                 DOMAIN {String(idx + 1).padStart(2, '0')}
               </span>
               <h2 className="mt-2 text-lg font-extrabold text-white">{track.title}</h2>
-              <p className="mt-1 text-xs font-semibold text-accent-red-text">{track.tagline}</p>
+              <p className="mt-1 text-xs font-semibold text-[var(--accent-on-dark-soft)]">{track.tagline}</p>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-body-muted">{track.summary}</p>
             </article>
           ))}

@@ -92,7 +92,7 @@ export default function OurAchievementPage() {
                     href={AWARD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="gx-btn-hover inline-flex items-center gap-2 rounded-lg bg-accent-red px-5 py-3 font-heading text-[15px] font-bold text-white hover:bg-accent-red-hover"
+                    className="gx-btn-hover gx-btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-3 font-heading text-[15px] font-bold"
                   >
                     View Official Listing
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />

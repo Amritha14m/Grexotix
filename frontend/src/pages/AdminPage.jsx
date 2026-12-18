@@ -219,7 +219,7 @@ export default function AdminPage() {
                   className={`${INPUT_CLASS} w-full`}
                 />
               </div>
-              <Button type="submit" variant="navy" size="lg" disabled={loggingIn} className="w-full">
+              <Button type="submit" variant="primary" size="lg" disabled={loggingIn} className="w-full">
                 {loggingIn ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Lock className="h-4 w-4" aria-hidden="true" />}
                 Sign In Securely
               </Button>
@@ -268,7 +268,7 @@ export default function AdminPage() {
               {[
                 ['Total Enquiries', stats.totalEnquiries, 'text-white'],
                 ['New', stats.newEnquiries, 'text-accent-yellow'],
-                ['Pending / Active', stats.pendingEnquiries, 'text-accent-red-text'],
+                ['Pending / Active', stats.pendingEnquiries, 'text-[var(--accent-on-dark-soft)]'],
                 ['Resolved', stats.resolvedEnquiries, 'text-emerald-300'],
                 ['Subscribers', stats.activeSubscribers, 'text-white'],
               ].map(([label, val, color]) => (

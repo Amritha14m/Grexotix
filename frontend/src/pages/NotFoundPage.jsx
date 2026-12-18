@@ -25,7 +25,7 @@ export default function NotFoundPage() {
               <Home className="h-4 w-4" aria-hidden="true" />
               Back to Home
             </Button>
-            <Button to="/campus-to-corporate" variant="navy" size="lg">
+            <Button to="/campus-to-corporate" variant="outlineLight" size="lg">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Campus to Corporate
             </Button>

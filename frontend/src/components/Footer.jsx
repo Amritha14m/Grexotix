@@ -39,22 +39,16 @@ const SOCIAL_LINKS = [
     label: 'Facebook',
     href: SITE.social.facebook,
     Icon: FacebookIcon,
-    colorClass: 'text-white',
-    hoverClass: 'hover:border-[#1877F2] hover:bg-[#1877F2] hover:text-white',
   },
   {
     label: 'LinkedIn',
     href: SITE.social.linkedin,
     Icon: LinkedInIcon,
-    colorClass: 'text-white',
-    hoverClass: 'hover:border-[#0A66C2] hover:bg-[#0A66C2] hover:text-white',
   },
   {
     label: 'Instagram',
     href: SITE.social.instagram,
     Icon: InstagramIcon,
-    colorClass: 'text-white',
-    hoverClass: 'hover:border-[#E1306C] hover:bg-[#E1306C] hover:text-white',
   },
 ];
 
@@ -106,7 +100,7 @@ export default function Footer() {
 
             {/* Social Media Icons (WhatsApp shown separately under contact info) */}
             <div className="mt-5 flex items-center gap-2.5" aria-label="Social media links">
-              {SOCIAL_LINKS.map(({ label, href, Icon, colorClass, hoverClass }) => (
+              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
                 <a
                   key={label}
                   href={href}
@@ -114,7 +108,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
-                  className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-navy-card transition-colors duration-200 ${colorClass} ${hoverClass}`}
+                  className="gx-social-icon inline-flex h-10 w-10 items-center justify-center rounded-lg"
                 >
                   <Icon className="h-4.5 w-4.5" />
                 </a>
@@ -224,7 +218,7 @@ export default function Footer() {
                 <button
                   type="submit"
                   disabled={status.state === 'loading'}
-                  className="gx-btn-hover inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-transparent bg-accent-red px-5 py-2.5 font-heading text-[15px] font-bold text-white hover:bg-accent-red-hover disabled:opacity-60"
+                  className="gx-btn-hover gx-btn-primary inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-transparent px-5 py-2.5 font-heading text-[15px] font-bold disabled:opacity-60"
                 >
                   {status.state === 'loading' ? '...' : 'Subscribe'}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -237,7 +231,7 @@ export default function Footer() {
                 </p>
               )}
               {status.state === 'error' && (
-                <p role="alert" className="mt-2 text-sm text-accent-red-text">
+                <p role="alert" className="mt-2 text-sm text-red-300">
                   {status.message}
                 </p>
               )}

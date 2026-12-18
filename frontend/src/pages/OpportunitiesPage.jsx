@@ -43,7 +43,7 @@ export default function OpportunitiesPage() {
             to="/internship"
             className="gx-purple-card gx-card-hover group flex flex-col rounded-2xl p-8"
           >
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-red text-white">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[image:var(--btn-bg)] text-white">
               <GraduationCap className="h-6 w-6" aria-hidden="true" />
             </span>
             <h2 className="mt-5 text-2xl font-extrabold text-white group-hover:text-accent-yellow">Internship Programs</h2>

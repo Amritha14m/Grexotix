@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
+import { scrollToHashTarget } from '../../utils/scrollToHashTarget';
 
 const VARIANTS = {
   primary:
-    'bg-accent-red text-white hover:bg-accent-red-hover shadow-sm border border-transparent',
+    'gx-btn-primary border border-transparent',
   purple:
     'bg-navy-card text-white border border-white/25 hover:bg-navy-card-hover hover:border-accent-yellow/50 shadow-sm',
   navy:
@@ -10,9 +11,9 @@ const VARIANTS = {
   white:
     'bg-white text-navy-midnight hover:bg-body-muted shadow-sm border border-transparent',
   outline:
-    'bg-transparent text-white border border-white/30 hover:border-accent-yellow hover:text-accent-yellow hover:bg-white/10',
+    'gx-btn-secondary',
   outlineLight:
-    'bg-transparent text-white border border-white/30 hover:border-accent-yellow hover:text-accent-yellow hover:bg-white/10',
+    'gx-btn-secondary',
   ghost:
     'bg-transparent text-white hover:bg-white/10 border border-transparent',
 };
@@ -34,13 +35,32 @@ export default function Button({
   ...props
 }) {
   const classes = [
-    'gx-btn-hover inline-flex items-center justify-center gap-2 rounded-lg font-heading font-semibold leading-none whitespace-nowrap cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
+    'gx-btn-hover inline-flex items-center justify-center gap-2 rounded-lg font-heading font-semibold leading-none whitespace-nowrap cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--btn-focus-ring)]',
     VARIANTS[variant] || VARIANTS.primary,
     SIZES[size] || SIZES.md,
     className,
   ].join(' ');
 
+  const handleHashClick = (targetHash) => (e) => {
+    if (typeof props.onClick === 'function') props.onClick(e);
+    if (e.defaultPrevented) return;
+    if (targetHash && targetHash.startsWith('#')) {
+      e.preventDefault();
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${targetHash}`);
+      }
+      scrollToHashTarget(targetHash);
+    }
+  };
+
   if (to) {
+    if (typeof to === 'string' && to.startsWith('#')) {
+      return (
+        <a href={to} className={classes} {...props} onClick={handleHashClick(to)}>
+          {children}
+        </a>
+      );
+    }
     return (
       <Link to={to} className={classes} {...props}>
         {children}
@@ -50,7 +70,12 @@ export default function Button({
 
   if (href) {
     return (
-      <a href={href} className={classes} {...props}>
+      <a
+        href={href}
+        className={classes}
+        {...props}
+        onClick={typeof href === 'string' && href.startsWith('#') ? handleHashClick(href) : props.onClick}
+      >
         {children}
       </a>
     );

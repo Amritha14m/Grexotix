@@ -59,7 +59,7 @@ export default function InnovationLabPage() {
                   <div className="mt-8">
                     <Link
                       to={wing.to}
-                      className="gx-btn-hover inline-flex items-center gap-2 rounded-lg bg-accent-red px-5 py-3 font-heading text-[15px] font-bold text-white hover:bg-accent-red-hover"
+                      className="gx-btn-hover gx-btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-3 font-heading text-[15px] font-bold"
                     >
                       Explore More
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />

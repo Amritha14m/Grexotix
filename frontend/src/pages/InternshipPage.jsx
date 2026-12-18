@@ -228,7 +228,7 @@ export default function InternshipPage() {
                         type="button"
                         onClick={() => toggleSkill(sk)}
                         className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                          checked ? 'border-accent-red bg-accent-red text-white' : 'border-white/15 bg-navy-deep text-white hover:border-accent-yellow/60'
+                          checked ? 'gx-btn-primary border-transparent' : 'border-white/15 bg-navy-deep text-white hover:border-accent-yellow/60'
                         }`}
                       >
                         {sk}

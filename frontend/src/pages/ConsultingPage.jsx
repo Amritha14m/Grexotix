@@ -34,7 +34,7 @@ export default function ConsultingPage() {
           {CONSULTING_PRACTICES.map((cp) => (
             <div key={cp.title} className="gx-purple-card gx-card-hover flex flex-col rounded-2xl p-7">
               <div className="flex items-start gap-4">
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-red text-white">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[image:var(--btn-bg)] text-white">
                   <DynamicIcon name={cp.icon} className="h-6 w-6" />
                 </span>
                 <div>

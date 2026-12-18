@@ -113,7 +113,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     aria-label="Facebook"
                     title="Facebook"
-                    className="gx-btn-hover inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy-card border border-white/20 text-white hover:bg-accent-red hover:border-accent-red"
+                    className="gx-social-icon inline-flex h-10 w-10 items-center justify-center rounded-full"
                   >
                     <FacebookIcon className="h-4.5 w-4.5" />
                   </a>
@@ -123,7 +123,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
                     title="LinkedIn"
-                    className="gx-btn-hover inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy-card border border-white/20 text-white hover:bg-accent-red hover:border-accent-red"
+                    className="gx-social-icon inline-flex h-10 w-10 items-center justify-center rounded-full"
                   >
                     <LinkedInIcon className="h-4.5 w-4.5" />
                   </a>
@@ -133,7 +133,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     aria-label="Instagram"
                     title="Instagram"
-                    className="gx-btn-hover inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy-card border border-white/20 text-white hover:bg-accent-red hover:border-accent-red"
+                    className="gx-social-icon inline-flex h-10 w-10 items-center justify-center rounded-full"
                   >
                     <InstagramIcon className="h-4.5 w-4.5" />
                   </a>

@@ -161,7 +161,7 @@ export default function HomePage() {
                 className="gx-purple-card gx-card-hover group flex min-h-[225px] flex-col justify-between rounded-xl p-6"
               >
                 <div>
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-white/10 text-accent-yellow transition-colors duration-200 group-hover:bg-accent-red group-hover:text-white">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-white/10 text-accent-yellow transition-colors duration-200 group-hover:bg-[image:var(--btn-bg)] group-hover:text-white">
                     <DynamicIcon name={svc.icon} className="h-6 w-6" />
                   </span>
                   <h3 className="mt-5 text-[19px] font-bold text-white transition-colors group-hover:text-accent-yellow sm:text-[21px]">
@@ -202,7 +202,7 @@ export default function HomePage() {
               ))}
             </ul>
             <div className="mt-7 flex flex-wrap gap-3.5">
-              <Button to="/services/it-services" variant="purple" size="lg">
+              <Button to="/services/it-services" variant="primary" size="lg">
                 Explore IT Services
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>

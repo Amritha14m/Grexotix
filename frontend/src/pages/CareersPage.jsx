@@ -182,7 +182,7 @@ export default function CareersPage() {
             {JOB_OPENINGS.map((job) => (
               <div key={job.title} className="gx-glass-light rounded-2xl p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full bg-accent-red px-3 py-1 font-heading text-xs font-bold text-white">{job.type}</span>
+                  <span className="rounded-full bg-[image:var(--btn-bg)] px-3 py-1 font-heading text-xs font-bold text-white">{job.type}</span>
                   <span className="inline-flex items-center gap-1 text-xs text-body-muted">
                     <MapPin className="h-3.5 w-3.5 text-accent-yellow" aria-hidden="true" />
                     {job.location}
@@ -288,7 +288,7 @@ export default function CareersPage() {
                     onClick={triggerReplace}
                     className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-white/20 bg-navy-deep px-4 py-6 text-center transition-colors hover:border-accent-yellow hover:bg-navy-card-hover"
                   >
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-accent-red text-white">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[image:var(--btn-bg)] text-white">
                       <Upload className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span className="text-sm font-bold text-white">Choose PDF, DOC, or DOCX file</span>

@@ -63,7 +63,7 @@ export default function EducationPage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-accent-yellow transition-colors group-hover:bg-accent-red group-hover:text-white">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-accent-yellow transition-colors group-hover:bg-[image:var(--btn-bg)] group-hover:text-white">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>
                     <span className="rounded-full border border-accent-yellow/35 bg-accent-yellow/15 px-3 py-1 text-xs font-bold text-accent-yellow">

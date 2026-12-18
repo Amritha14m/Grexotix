@@ -30,7 +30,7 @@ export default function OurProductsPage() {
               </p>
 
               <div className="gx-purple-card mt-7 rounded-2xl p-6 sm:p-8">
-                <span className="inline-flex items-center rounded-md bg-accent-red px-3.5 py-1.5 font-heading text-xs font-bold tracking-[0.12em] text-white uppercase sm:text-sm">
+                <span className="inline-flex items-center rounded-md bg-[image:var(--btn-bg)] px-3.5 py-1.5 font-heading text-xs font-bold tracking-[0.12em] text-white uppercase sm:text-sm">
                   Coming Soon
                 </span>
 

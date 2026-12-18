@@ -71,7 +71,7 @@ export function WebDevMonitor({ active }) {
               className={`flex gap-2.5 transition-opacity duration-300 ${i < visibleLines ? 'opacity-100' : 'opacity-45'}`}
             >
               <span className="w-4 select-none text-right text-body-muted/65">{i + 1}</span>
-              <span className={i === 0 ? 'text-accent-yellow' : i === 5 ? 'text-accent-red-text' : 'text-white'}>
+              <span className={i === 0 ? 'text-accent-yellow' : i === 5 ? 'text-[var(--accent-on-dark-soft)]' : 'text-white'}>
                 {line}
               </span>
             </div>
@@ -92,7 +92,7 @@ export function WebDevMonitor({ active }) {
               <div className="h-3 w-4/5 rounded-sm bg-white/90" />
               <div className="h-2 w-3/5 rounded-sm bg-body-muted/60" />
               <div className="flex gap-2 pt-1">
-                <span className="h-5 w-16 rounded-sm bg-accent-red" />
+                <span className="h-5 w-16 rounded-sm bg-[var(--accent-on-dark)]" />
                 <span className="h-5 w-16 rounded-sm border border-white/20" />
               </div>
             </div>
@@ -140,7 +140,7 @@ export function GraphicDesignMonitor() {
             <div className="mt-1.5 flex gap-1.5">
               <span className="h-4 w-4 rounded-sm bg-navy-card ring-1 ring-white/30" />
               <span className="h-4 w-4 rounded-sm bg-accent-yellow" />
-              <span className="h-4 w-4 rounded-sm bg-accent-red" />
+              <span className="h-4 w-4 rounded-sm bg-[var(--accent-on-dark)]" />
               <span className="h-4 w-4 rounded-sm bg-white" />
             </div>
           </div>
@@ -153,11 +153,11 @@ export function GraphicDesignMonitor() {
               <p className="font-heading text-lg font-extrabold leading-tight text-white">
                 Brand Visual <span className="text-accent-yellow">Identity</span>
               </p>
-              <div className="mt-2 h-1 w-16 bg-accent-red" />
+              <div className="mt-2 h-1 w-16 bg-[var(--accent-on-dark)]" />
               <p className="mt-2 text-[10px] text-white/90">Grid-aligned typography &amp; campaign art direction</p>
             </div>
             <div className="flex items-center justify-between">
-              <span className="rounded bg-accent-red px-2.5 py-1 font-heading text-[9px] font-bold text-white uppercase">
+              <span className="rounded bg-[var(--accent-on-dark)] px-2.5 py-1 font-heading text-[9px] font-bold text-white uppercase">
                 Campaign
               </span>
               <Layers className="h-4 w-4 text-accent-yellow" aria-hidden="true" />
@@ -171,7 +171,7 @@ export function GraphicDesignMonitor() {
               <div className="mt-1.5 h-2 w-1/2 rounded-sm bg-navy-midnight/50" />
             </div>
             <div className="flex-1 rounded-lg bg-white p-3 text-navy-midnight">
-              <span className="font-mono text-[9px] font-bold text-accent-red">PRINT / DECK</span>
+              <span className="font-mono text-[9px] font-bold text-[var(--accent-on-dark)]">PRINT / DECK</span>
               <p className="mt-1.5 font-heading text-xs font-extrabold">Corporate Profile</p>
               <div className="mt-2 flex gap-1">
                 <span className="h-4 flex-1 rounded-sm bg-navy-card" />
@@ -223,7 +223,7 @@ export function MetaAdsMonitor() {
               />
               <polyline
                 fill="none"
-                stroke="var(--color-accent-red)"
+                stroke="var(--accent-on-dark)"
                 strokeWidth="2"
                 strokeDasharray="4 4"
                 points="4,42 52,38 100,30 148,26 196,18 236,15"
@@ -241,7 +241,7 @@ export function MetaAdsMonitor() {
             </div>
             <div className="mt-2 flex items-center justify-between">
               <span className="h-2 w-20 rounded-sm bg-white/30" />
-              <span className="rounded bg-accent-red px-2 py-0.5 font-heading text-[9px] font-bold text-white">
+              <span className="rounded bg-[var(--accent-on-dark)] px-2 py-0.5 font-heading text-[9px] font-bold text-white">
                 Learn More
               </span>
             </div>
@@ -321,7 +321,7 @@ export function SeoMonitor() {
 export function AiAgentsMonitor() {
   const nodes = [
     { label: 'Trigger', sub: 'Form / Chat', border: 'border-white/20' },
-    { label: 'AI Agent', sub: 'Context & Route', border: 'border-accent-red/80' },
+    { label: 'AI Agent', sub: 'Context & Route', border: 'border-[var(--accent-on-dark-soft)]/80' },
     { label: 'Workflow', sub: 'CRM · MySQL', border: 'border-white/35' },
     { label: 'Action', sub: 'Auto Reply', border: 'border-white/20' },
   ];
@@ -391,7 +391,7 @@ export function ProductMonitor() {
             </div>
             <div className="rounded bg-navy-deep p-2.5">
               <p className="text-[9px] text-body-muted/80 uppercase">Storage</p>
-              <p className="mt-1 font-heading text-[11px] font-bold text-accent-red-text">MySQL DB</p>
+              <p className="mt-1 font-heading text-[11px] font-bold text-[var(--accent-on-dark-soft)]">MySQL DB</p>
             </div>
           </div>
           <div className="mt-auto space-y-2 rounded border border-white/10 bg-navy-deep p-2.5">
@@ -413,7 +413,7 @@ export function ProductMonitor() {
             <p className="text-[9px] text-body-muted/80">Schema · Auth · Integrations</p>
           </div>
           <div className="flex flex-1 flex-col items-center justify-center rounded-lg border border-white/12 bg-navy-midnight p-3 text-center">
-            <Smartphone className="h-6 w-6 text-accent-red-text" aria-hidden="true" />
+            <Smartphone className="h-6 w-6 text-[var(--accent-on-dark-soft)]" aria-hidden="true" />
             <p className="mt-1.5 font-heading text-[11px] font-bold text-white">Companion App</p>
             <p className="text-[9px] text-body-muted/80">Synced iOS &amp; Android</p>
           </div>

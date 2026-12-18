@@ -122,8 +122,8 @@ export default function Header() {
                       setOpenDropdown(isOpen ? null : item.label);
                       setOpenSubMenu(null);
                     }}
-                    className={`gx-nav-link inline-flex cursor-pointer items-center gap-0.5 rounded-md px-2 py-2 font-heading text-[13px] font-semibold whitespace-nowrap 2xl:gap-1 2xl:px-2.5 2xl:text-[14.5px] ${
-                      active ? 'is-active font-bold text-header-accent' : 'text-header-text hover:text-header-accent'
+                    className={`gx-nav-link inline-flex cursor-pointer items-center gap-0.5 rounded-md px-2 py-2 font-heading text-[13px] font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] 2xl:gap-1 2xl:px-2.5 2xl:text-[14.5px] ${
+                      active || isOpen ? 'is-active font-bold text-header-accent hover:text-header-accent-hover' : 'text-header-text hover:text-header-accent-hover'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -153,7 +153,7 @@ export default function Header() {
                                     to={sub.to}
                                     role="menuitem"
                                       className={({ isActive }) =>
-                                        `flex flex-1 items-center justify-between px-4 py-2.5 text-[14px] font-semibold transition-colors ${
+                                        `flex flex-1 items-center justify-between px-4 py-2.5 text-[14px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent)] ${
                                           isActive
                                             ? 'bg-header-hover-bg text-header-accent'
                                             : 'text-header-text hover:bg-header-hover-bg hover:text-header-accent'
@@ -178,7 +178,7 @@ export default function Header() {
                                           to={child.to}
                                           role="menuitem"
                                           className={({ isActive }) =>
-                                            `block px-4 py-2 text-[13.5px] font-medium transition-colors ${
+                                            `block px-4 py-2 text-[13.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent)] ${
                                               isActive
                                                 ? 'bg-header-hover-bg font-semibold text-header-accent'
                                                 : 'text-header-text hover:bg-header-hover-bg hover:text-header-accent'
@@ -201,7 +201,7 @@ export default function Header() {
                               to={sub.to}
                               role="menuitem"
                               className={({ isActive }) =>
-                                `block px-4 py-2.5 text-[14px] font-semibold transition-colors ${
+                                `block px-4 py-2.5 text-[14px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent)] ${
                                   isActive
                                     ? 'bg-header-hover-bg text-header-accent'
                                     : 'text-header-text hover:bg-header-hover-bg hover:text-header-accent'
@@ -224,8 +224,8 @@ export default function Header() {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `gx-nav-link rounded-md px-2 py-2 font-heading text-[13px] font-semibold whitespace-nowrap 2xl:px-2.5 2xl:text-[14.5px] ${
-                    isActive ? 'is-active font-bold text-header-accent' : 'text-header-text hover:text-header-accent'
+                  `gx-nav-link rounded-md px-2 py-2 font-heading text-[13px] font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] 2xl:px-2.5 2xl:text-[14.5px] ${
+                    isActive ? 'is-active font-bold text-header-accent hover:text-header-accent-hover' : 'text-header-text hover:text-header-accent-hover'
                   }`
                 }
               >

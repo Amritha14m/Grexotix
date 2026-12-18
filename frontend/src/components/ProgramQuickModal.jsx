@@ -85,7 +85,7 @@ export default function ProgramQuickModal({ program, category, onClose }) {
         </div>
 
         <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/15 pt-5">
-          <Button to={`/campus-to-corporate/${program.slug}`} variant="navy" onClick={onClose}>
+          <Button to={`/campus-to-corporate/${program.slug}`} variant="primary" onClick={onClose}>
             View Full Program Page
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>

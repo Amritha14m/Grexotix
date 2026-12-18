@@ -7,12 +7,6 @@
   --color-navy-card: #101F47;
   --color-navy-card-hover: #172B5E;
 
-  --color-accent-red: #D92D20;
-  --color-accent-red-hover: #B42318;
-  --color-accent-red-text: #F97066;
-  --color-accent-yellow: #FACC15;
-  --color-accent-yellow-hover: #FDE047;
-
   /* Dark-blue surfaces & borders */
   --color-surface-light: #101F47;
   --color-surface-muted: #0A1433;
@@ -20,11 +14,16 @@
   --color-body: #FFFFFF;
   --color-body-muted: #D5DFF2;
 
+  /* Accent tokens (Indigo & Violet) */
+  --color-accent-yellow: #FACC15;
+  --color-accent-yellow-hover: #FDE047;
+
   /* Header tokens (white bar for dark-ink Grexotix logo legibility) */
   --color-header-bg: #FFFFFF;
   --color-header-text: #050A1F;
-  --color-header-accent: #D92D20;
-  --color-header-hover-bg: #F1F5F9;
+  --color-header-accent: #4F46E5;
+  --color-header-accent-hover: #4338CA;
+  --color-header-hover-bg: rgba(79, 70, 229, 0.08);
 
   /* Semantic compatibility mappings */
   --color-brand-primary: #101F47;
@@ -32,8 +31,6 @@
   --color-brand-dark: #FFFFFF;
   --color-brand-background: #050A1F;
   --color-brand-charcoal: #050A1F;
-  --color-orange-cta: #D92D20;
-  --color-orange-hover: #B42318;
 
   /* Official Typography: Montserrat headings/nav/buttons + Century Gothic / Questrial body */
   --font-heading: "Montserrat", system-ui, -apple-system, sans-serif;
@@ -58,6 +55,20 @@
   --gx-surface-on-dark: #101F47;
   --gx-surface-on-dark-hover: #172B5E;
   --gx-border-on-dark: rgba(255, 255, 255, 0.14);
+
+  /* Indigo/Violet Accent & Button Theme Variables */
+  --accent: #4F46E5;
+  --accent-hover: #4338CA;
+  --accent-on-dark: #8B5CF6;
+  --accent-on-dark-soft: #A5B4FC;
+  --btn-bg: linear-gradient(135deg, #4F46E5, #7C3AED);
+  --btn-bg-hover: linear-gradient(135deg, #6366F1, #8B5CF6);
+  --btn-text: #FFFFFF;
+  --btn-focus-ring: #A5B4FC;
+  --accent-glow: rgba(124, 58, 237, 0.35);
+  --btn-shadow: 0 10px 24px -8px var(--accent-glow);
+  --btn-shadow-hover: 0 14px 28px -8px rgba(124, 58, 237, 0.48);
+  --btn-secondary-hover-bg: rgba(139, 92, 246, 0.15);
 }
 
 @layer base {
@@ -185,9 +196,9 @@
 }
 
 .gx-input:focus {
-  border-color: var(--color-accent-yellow);
+  border-color: var(--accent-on-dark-soft);
   background: var(--color-navy-card);
-  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.18);
+  box-shadow: 0 0 0 3px var(--accent-glow);
   outline: none;
 }
 
@@ -244,13 +255,17 @@
   right: 0.5rem;
   bottom: 0;
   height: 2px;
-  background-color: var(--color-header-accent);
+  background-color: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.gx-nav-link:hover::after,
+.gx-nav-link:hover::after {
+  transform: scaleX(1);
+  background-color: var(--accent-hover);
+}
+
 .gx-nav-link.is-active::after {
   transform: scaleX(1);
 }
@@ -312,6 +327,131 @@
   }
 }
 
+.gx-btn-primary {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  box-shadow: var(--btn-shadow);
+}
+
+.gx-btn-primary:hover:not(:disabled) {
+  background: var(--btn-bg-hover);
+  box-shadow: var(--btn-shadow-hover);
+}
+
+.gx-btn-primary:active:not(:disabled) {
+  background: var(--btn-bg-hover);
+  transform: translateY(0);
+}
+
+.gx-btn-primary:focus-visible {
+  outline: 2px solid var(--btn-focus-ring);
+  outline-offset: 2px;
+}
+
+.gx-btn-secondary {
+  background: transparent;
+  border: 1px solid var(--accent-on-dark-soft);
+  color: var(--btn-text);
+}
+
+.gx-btn-secondary:hover:not(:disabled) {
+  background: var(--btn-secondary-hover-bg);
+  border-color: var(--accent-on-dark);
+}
+
+.gx-btn-secondary:focus-visible {
+  outline: 2px solid var(--accent-on-dark-soft);
+  outline-offset: 2px;
+}
+
+.gx-social-icon {
+  background-color: var(--color-navy-card);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--btn-text);
+  transition:
+    background 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gx-social-icon:hover,
+.gx-social-icon:focus-visible {
+  background: var(--btn-bg);
+  border-color: transparent;
+  color: var(--btn-text);
+  box-shadow: 0 6px 18px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+.gx-social-icon:focus-visible {
+  outline: 2px solid var(--accent-on-dark-soft);
+  outline-offset: 2px;
+}
+
+/* Subgrid alignment for 2-column & 3-column Research Track cards */
+.gx-track-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.gx-track-card {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+  .gx-track-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @supports (grid-template-rows: subgrid) {
+    .gx-track-card {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      align-items: stretch;
+    }
+  }
+}
+
+.gx-domain-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.gx-domain-card {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .gx-domain-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .gx-domain-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  @supports (grid-template-rows: subgrid) {
+    .gx-domain-card {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      align-items: stretch;
+    }
+  }
+}
+
 .gx-btn-hover {
   transition:
     background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -353,7 +493,8 @@
   .gx-img-zoom-wrap img,
   .gx-footer-link,
   .gx-btn-hover,
-  .gx-btn-hover svg {
+  .gx-btn-hover svg,
+  .gx-social-icon {
     transition: none;
   }
 }

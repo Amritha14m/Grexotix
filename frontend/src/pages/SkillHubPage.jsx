@@ -11,7 +11,7 @@ const CATEGORIES = ['All', 'Technical', 'Non-Technical', 'Management'];
 const BADGE_MAP = {
   Technical: 'bg-navy-deep text-white border-white/25',
   'Non-Technical': 'bg-accent-yellow/15 text-accent-yellow border-accent-yellow/35',
-  Management: 'bg-accent-red/20 text-accent-red-text border-accent-red-text/40',
+  Management: 'bg-[var(--accent-on-dark)]/20 text-[var(--accent-on-dark-soft)] border-[var(--accent-on-dark-soft)]/40',
 };
 
 export default function SkillHubPage() {
@@ -67,7 +67,7 @@ export default function SkillHubPage() {
                     aria-selected={active}
                     onClick={() => setCategory(cat)}
                     className={`cursor-pointer rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
-                      active ? 'border border-accent-red bg-accent-red text-white' : 'bg-navy-deep text-white hover:bg-navy-card-hover'
+                      active ? 'gx-btn-primary border border-transparent' : 'bg-navy-deep text-white hover:bg-navy-card-hover'
                     }`}
                   >
                     {cat} ({count})

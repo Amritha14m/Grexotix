@@ -4,6 +4,7 @@ import Seo from '../components/Seo';
 import PageHero from '../components/ui/PageHero';
 import Button from '../components/ui/Button';
 import TrainingEnquiryForm from '../components/TrainingEnquiryForm';
+import EnquirySplitSection from '../components/EnquirySplitSection';
 import CtaBanner from '../components/CtaBanner';
 import NotFoundPage from './NotFoundPage';
 import {
@@ -11,6 +12,29 @@ import {
   getC2CCategoryById,
   getC2CProgramBySlug,
 } from '../data/campusToCorporate';
+
+const C2C_CATEGORY_MEDIA = {
+  'career-employability': {
+    image: '/images/photos/c2c-placement.jpg',
+    alt: 'Students preparing for campus placement and employability skills with mentors',
+  },
+  'corporate-professional': {
+    image: '/images/photos/format-oncampus.jpg',
+    alt: 'Interactive corporate and professional development workshop session',
+  },
+  'digital-technology': {
+    image: '/images/photos/c2c-ai-future.jpg',
+    alt: 'Professionals and students practicing digital technology and AI workflows',
+  },
+  'entrepreneurship-innovation': {
+    image: '/images/photos/c2c-hero-mentor.jpg',
+    alt: 'Mentor guiding learners on entrepreneurship, innovation, and startup strategy',
+  },
+  'education-community': {
+    image: '/images/photos/format-hybrid.jpg',
+    alt: 'Educators and community cohorts collaborating in a hybrid training program',
+  },
+};
 
 export default function C2CProgramDetailPage() {
   const { slug } = useParams();
@@ -155,14 +179,23 @@ export default function C2CProgramDetailPage() {
         </div>
       </section>
 
-      <section id="enquire" className="gx-section-alt scroll-mt-20 border-t border-white/15 py-11 sm:py-14">
-        <div className="gx-container max-w-3xl">
-          <TrainingEnquiryForm
-            defaultProgram={program.name}
-            sourcePage={`/campus-to-corporate/${program.slug}`}
-            heading={`Enquire About ${program.name}`}
-            subheading="Request syllabus customization, dates, and institutional or corporate pricing."
-          />
+      <section className="gx-section-alt border-t border-white/15 py-11 sm:py-14">
+        <div className="gx-container">
+          <EnquirySplitSection
+            id="enquire"
+            className=""
+            image={(C2C_CATEGORY_MEDIA[program.categoryId] || C2C_CATEGORY_MEDIA['career-employability']).image}
+            alt={(C2C_CATEGORY_MEDIA[program.categoryId] || C2C_CATEGORY_MEDIA['career-employability']).alt}
+            label={`CAMPUS TO CORPORATE · ${program.name.toUpperCase()}`}
+            description={program.shortDesc}
+          >
+            <TrainingEnquiryForm
+              defaultProgram={program.name}
+              sourcePage={`/campus-to-corporate/${program.slug}`}
+              heading={`Enquire About ${program.name}`}
+              subheading="Request syllabus customization, dates, and institutional or corporate pricing."
+            />
+          </EnquirySplitSection>
         </div>
       </section>
 

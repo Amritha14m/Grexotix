@@ -93,7 +93,7 @@ export default function SchoolsPage() {
                   onClick={() => setActiveId(g.id)}
                   className={`cursor-pointer rounded-lg border px-4 py-2.5 text-sm font-bold transition-all ${
                     selected
-                      ? 'border-accent-red bg-accent-red text-white shadow-sm'
+                      ? 'gx-btn-primary border-transparent'
                       : 'border-white/15 bg-navy-card text-white hover:border-accent-yellow/60'
                   }`}
                 >

@@ -5,6 +5,7 @@ import PageHero from '../components/ui/PageHero';
 import Button from '../components/ui/Button';
 import DynamicIcon from '../components/DynamicIcon';
 import EnquiryForm from '../components/EnquiryForm';
+import EnquirySplitSection from '../components/EnquirySplitSection';
 import CtaBanner from '../components/CtaBanner';
 import NotFoundPage from './NotFoundPage';
 import { getServiceBySlug, SERVICES_LIST } from '../data/services';
@@ -43,40 +44,44 @@ export default function ServiceDetailPage() {
       />
 
       <section className="py-12 sm:py-16">
-        <div className="gx-container grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="mb-8 text-[17px] leading-relaxed text-white/90 sm:text-[18.5px]">
-              {service.overview}
-            </p>
-            <h2 className="text-[24px] font-extrabold text-white sm:text-[30px]">What We Deliver</h2>
-            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
-              {service.highlights.map((h) => (
-                <div
-                  key={h.title}
-                  className="gx-purple-card gx-card-hover rounded-xl border-l-4 border-l-accent-yellow p-5 sm:p-6"
-                >
-                  <h3 className="text-[19px] font-bold text-white sm:text-[21px]">{h.title}</h3>
-                  <p className="mt-2 text-[15.5px] leading-relaxed text-body-muted sm:text-[16.5px]">{h.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="gx-purple-card mt-9 rounded-2xl p-6 sm:p-8">
-              <h3 className="text-[20px] font-bold text-white sm:text-[22px]">Core Technologies &amp; Capabilities</h3>
-              <div className="mt-4 flex flex-wrap gap-2.5">
-                {service.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-md border border-white/20 bg-white/10 px-3.5 py-1.5 font-heading text-[13.5px] font-semibold text-body-muted"
-                  >
-                    {tech}
-                  </span>
-                ))}
+        <div className="gx-container">
+          <p className="mb-8 max-w-4xl text-[17px] leading-relaxed text-white/90 sm:text-[18.5px]">
+            {service.overview}
+          </p>
+          <h2 className="text-[24px] font-extrabold text-white sm:text-[30px]">What We Deliver</h2>
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {service.highlights.map((h) => (
+              <div
+                key={h.title}
+                className="gx-purple-card gx-card-hover rounded-xl border-l-4 border-l-accent-yellow p-5 sm:p-6"
+              >
+                <h3 className="text-[19px] font-bold text-white sm:text-[21px]">{h.title}</h3>
+                <p className="mt-2 text-[15.5px] leading-relaxed text-body-muted sm:text-[16.5px]">{h.desc}</p>
               </div>
+            ))}
+          </div>
+
+          <div className="gx-purple-card mt-9 rounded-2xl p-6 sm:p-8">
+            <h3 className="text-[20px] font-bold text-white sm:text-[22px]">Core Technologies &amp; Capabilities</h3>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              {service.technologies.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-md border border-white/20 bg-white/10 px-3.5 py-1.5 font-heading text-[13.5px] font-semibold text-body-muted"
+                >
+                  {tech}
+                </span>
+              ))}
             </div>
           </div>
 
-          <aside id="service-enquiry" className="scroll-mt-24 lg:col-span-5">
+          <EnquirySplitSection
+            id="service-enquiry"
+            image={service.enquiryImage || '/images/photos/itformimage.png'}
+            alt={service.enquiryAlt || 'IT engineer working in a server room'}
+            label={service.enquiryLabel || `CORE TECHNOLOGY · ${service.title.toUpperCase()}`}
+            description={service.enquiryDescription || service.shortDesc}
+          >
             <EnquiryForm
               defaultEnquiryType="Technology Services"
               defaultService={service.title}
@@ -84,7 +89,7 @@ export default function ServiceDetailPage() {
               title={`Enquire About ${service.title}`}
               subtitle="Tell us about your project goals, timeline, and scope to receive a tailored proposal."
             />
-          </aside>
+          </EnquirySplitSection>
         </div>
       </section>
 
@@ -109,7 +114,7 @@ export default function ServiceDetailPage() {
                   className="gx-purple-card gx-card-hover group flex flex-col justify-between rounded-xl p-6"
                 >
                   <div>
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-accent-yellow group-hover:bg-accent-red group-hover:text-white">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-accent-yellow group-hover:bg-[image:var(--btn-bg)] group-hover:text-white">
                       <DynamicIcon name={svc.icon} className="h-5 w-5" />
                     </span>
                     <h3 className="mt-4 text-[19px] font-bold text-white group-hover:text-accent-yellow sm:text-[20px]">
@@ -153,7 +158,7 @@ export default function ServiceDetailPage() {
                   className="gx-purple-card gx-card-hover group flex h-full flex-col justify-between rounded-xl p-6"
                 >
                   <div>
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-accent-yellow transition-colors group-hover:bg-accent-red group-hover:text-white">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-accent-yellow transition-colors group-hover:bg-[image:var(--btn-bg)] group-hover:text-white">
                       <DynamicIcon name={r.icon} className="h-5 w-5" />
                     </span>
                     <h3 className="mt-4 text-[18px] font-bold text-white group-hover:text-accent-yellow sm:text-[19px]">{r.title}</h3>

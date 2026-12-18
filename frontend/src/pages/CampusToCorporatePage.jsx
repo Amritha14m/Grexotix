@@ -35,7 +35,7 @@ const AUDIENCE_STYLES = {
   purple: 'bg-navy-deep text-accent-yellow border-white/20',
   plum: 'bg-navy-deep text-white border-white/20',
   emerald: 'bg-navy-deep text-accent-yellow border-white/20',
-  orange: 'bg-accent-red text-white border-accent-red',
+  orange: 'bg-[image:var(--btn-bg)] text-white border-transparent',
 };
 
 const PLACEMENT_CHECKLIST = [
@@ -145,7 +145,7 @@ export default function CampusToCorporatePage() {
               industry-oriented learning.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
-              <Button href="#programs" variant="purple" size="lg">
+              <Button href="#programs" variant="primary" size="lg">
                 Explore Programs
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
@@ -448,7 +448,7 @@ export default function CampusToCorporatePage() {
                 return (
                   <div key={item.title} className="gx-purple-card rounded-xl p-4">
                     <div className="flex items-center gap-2.5">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-red text-white">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[image:var(--btn-bg)] text-white">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <h3 className="text-[16px] font-bold text-white">{item.title}</h3>
@@ -459,7 +459,7 @@ export default function CampusToCorporatePage() {
               })}
             </div>
             <div className="mt-5">
-              <Button to="/campus-to-corporate/ai-awareness-future-technology-program" variant="navy" size="md">
+              <Button to="/campus-to-corporate/ai-awareness-future-technology-program" variant="primary" size="md">
                 Explore AI Awareness Program
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
@@ -497,7 +497,7 @@ export default function CampusToCorporatePage() {
                     <span className="font-heading text-xs font-extrabold tracking-widest text-accent-yellow">
                       STEP {step.number}
                     </span>
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-accent-red text-white">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[image:var(--btn-bg)] text-white">
                       <DynamicIcon name={step.icon} className="h-4 w-4" />
                     </span>
                   </div>

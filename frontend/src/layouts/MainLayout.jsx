@@ -4,17 +4,15 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import BackToTop from '../components/BackToTop';
 import FloatingWhatsApp from '../components/FloatingWhatsApp';
+import { scrollToHashTarget } from '../utils/scrollToHashTarget';
 
 export default function MainLayout() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
     if (hash) {
-      const target = document.getElementById(hash.replace('#', ''));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
+      scrollToHashTarget(hash);
+      return;
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname, hash]);
